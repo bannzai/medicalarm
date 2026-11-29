@@ -254,6 +254,51 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  group('通知の SnackBar (FcmNotificationHandler が MaterialApp.scaffoldMessengerKey から出す)', () {
+    /// MaintenanceResolver を置いた MaterialApp に scaffoldMessengerKey を渡して出し、その key を返す。
+    /// [settle] が false の時は、読み取りが返るのを待たずに戻る (読み終わるまでの画面を試すため)
+    Future<GlobalKey<ScaffoldMessengerState>> pumpWithScaffoldMessengerKey(WidgetTester tester, http.Client client, {bool settle = true}) async {
+      final scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
+      await tester.pumpWidget(
+        MaterialApp(
+          scaffoldMessengerKey: scaffoldMessengerKey,
+          builder: (context, child) =>
+              MaintenanceResolver(stateURL: stateURL, defaultMessage: 'ただいまメンテナンス中です', onOpenURL: (_) {}, client: client, child: child!),
+          home: const Scaffold(body: Text('本来の画面')),
+        ),
+      );
+      if (settle) await tester.pumpAndSettle();
+      return scaffoldMessengerKey;
+    }
+
+    testWidgets('メンテナンス中の画面を出している時に SnackBar を出しても例外にならず、SnackBar が画面に出る', (tester) async {
+      (await pumpWithScaffoldMessengerKey(
+        tester,
+        SwitchableClient(inMaintenanceWithButton).client,
+      )).currentState!.showSnackBar(const SnackBar(content: Text('お薬の時間です')));
+      await tester.pump();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('復旧までお待ちください'), findsOneWidget);
+      expect(find.text('お薬の時間です'), findsOneWidget);
+    });
+
+    testWidgets('状態を読み終わるまでの間に SnackBar を出しても例外にならず、SnackBar が画面に出る', (tester) async {
+      final pendingResponse = Completer<http.Response>();
+      (await pumpWithScaffoldMessengerKey(
+        tester,
+        MockClient((_) => pendingResponse.future),
+        settle: false,
+      )).currentState!.showSnackBar(const SnackBar(content: Text('お薬の時間です')));
+      await tester.pump();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('お薬の時間です'), findsOneWidget);
+      pendingResponse.complete(http.Response.bytes(utf8.encode(jsonEncode(notInMaintenance)), 200));
+      await tester.pumpAndSettle();
+    });
+  });
+
   group('MaintenanceScreen', () {
     testWidgets('小さい画面で文が長い時も、スクロールで文の末尾とボタンを画面の中に出せる', (tester) async {
       tester.view.physicalSize = const Size(320, 480);
