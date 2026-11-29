@@ -170,7 +170,7 @@ void main() {
     expect(resolverApp.childBuildCount, 0);
     expect(find.byType(MaintenanceScreen), findsNothing);
     expect(
-      tester.widget<ColoredBox>(find.descendant(of: find.byType(MaintenanceResolver), matching: find.byType(ColoredBox))).color,
+      tester.widget<Material>(find.descendant(of: find.byType(MaintenanceResolver), matching: find.byType(Material)).first).color,
       appBackgroundColor,
     );
 
