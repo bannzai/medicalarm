@@ -65,7 +65,9 @@ class _MaintenanceResolverState extends State<MaintenanceResolver> {
     // 読み終わるまでは、アプリの背景の色だけを出す。
     // 本来の画面を先に出すと、メンテナンス中の時に本来の画面が一瞬見えて処理も始まる。
     // 読み込み中の表示 (ぐるぐる) は、応答が 0.07〜0.22 秒で返る通常の起動で一瞬だけ出て消えるため出さない (SKILL.md「読む間隔と待つ上限」)
-    if (maintenanceState == null) return ColoredBox(color: Theme.of(context).scaffoldBackgroundColor);
+    // Scaffold にするのは、MaterialApp.scaffoldMessengerKey から出す通知の SnackBar の表示先が要るため。
+    // 本来の画面を作らない間は、配下に Scaffold が無いと showSnackBar が assertion で落ちる (#613)
+    if (maintenanceState == null) return const Scaffold();
     if (!maintenanceState.maintenance) return widget.child;
     return MaintenanceScreen(
       message: maintenanceState.message ?? widget.defaultMessage,
@@ -93,8 +95,9 @@ class MaintenanceScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final button = this.button;
-    return Material(
-      child: SafeArea(
+    // Material でなく Scaffold にするのは、本来の画面を作らない間も、MaterialApp.scaffoldMessengerKey から出す通知の SnackBar の表示先が要るため (#613)
+    return Scaffold(
+      body: SafeArea(
         child: Center(
           // 運営者が設定する文には長さの上限が無いため、長い文でも末尾とボタンまで届くようにスクロールさせる
           child: SingleChildScrollView(
