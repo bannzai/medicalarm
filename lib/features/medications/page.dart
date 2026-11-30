@@ -469,8 +469,8 @@ class MedicineTileScheduleRow extends HookConsumerWidget {
         return take(medicationHistory: medicationHistory, checkedDateTime: checkedDateTime);
       }
       final operationGeneration = checkboxOperationGeneration.value;
-      // フェッチ・ダイアログの待機中にアンチェックや新しいチェック操作が行われた場合、この継続が
-      // 最新のユーザー操作を追い越して記録しないよう、待機明けごとに意図を確認して破棄する
+      /// フェッチ・ダイアログの待機中にアンチェックや新しいチェック操作が行われた場合、この継続が
+      /// 最新のユーザー操作を追い越して記録しないよう、待機明けごとに意図を確認して破棄する
       bool isStale() => checkboxOperationGeneration.value != operationGeneration || !isChecked.value;
       final DateTime? latestTakeRecordedDateTime;
       try {
