@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -48,17 +50,9 @@ class AuthResolver extends HookConsumerWidget {
           data: (user) {
             debugPrint('user.uid: ${user?.uid}');
             if (user == null) {
-              return SignInResolver(
-                firebaseAuth: FirebaseAuth.instance,
-                builder: (context, user) => builder(context, user),
-              );
+              return SignInResolver(firebaseAuth: FirebaseAuth.instance, builder: (context, user) => builder(context, user));
             } else {
-              return ProviderScope(
-                overrides: [
-                  appUserIDProvider.overrideWithValue(user.uid),
-                ],
-                child: builder(context, user),
-              );
+              return ProviderScope(overrides: [appUserIDProvider.overrideWithValue(user.uid)], child: builder(context, user));
             }
           },
           error: (e, st) => RetryPage(exception: e),
@@ -69,8 +63,16 @@ class AuthResolver extends HookConsumerWidget {
   }
 }
 
+/// 匿名サインインを諦めて再試行の画面を出すまでの時間。
+///
+/// 匿名サインインが例外を出さずに返らないまま止まることがある (#618。CI の E2E で起動から 240 秒たっても返らなかった)。
+/// 30 秒は、E2E が起動直後の画面を待つ 240 秒の中で、時間切れと再試行の後のサインインまで収まる長さとして選んだ。
+/// 通常の匿名サインインにかかる時間は計っていない (未確認)。
+const Duration signInAnonymouslyTimeout = Duration(seconds: 30);
+
 /// サインインしていない時に匿名サインインし、サインインしたユーザーで [builder] を描画する。
-/// 匿名サインインが失敗した時は再試行の画面を出し、再試行の操作でサインインをやり直す (#582)。
+/// 匿名サインインが失敗した時と、[signInAnonymouslyTimeout] たっても返らない時は再試行の画面を出し、
+/// 再試行の操作でサインインをやり直す (#582・#618)。
 class SignInResolver extends HookConsumerWidget {
   /// 匿名サインインに使う FirebaseAuth。widget test でモックに差し替えて、失敗と再試行を確かめるために受け取る。
   final FirebaseAuth firebaseAuth;
@@ -90,12 +92,20 @@ class SignInResolver extends HookConsumerWidget {
       void f() async {
         if (userValue == null && signInErrorValue == null) {
           try {
-            final credential = await traceLaunchStage(stage: 'signInAnonymously', operation: firebaseAuth.signInAnonymously);
+            // 時間切れの後に遅れて返った結果はこの widget では使わない (画面を二重に切り替えないため)。遅れて成功した時の画面の切り替えは AuthResolver の userChanges に任せる
+            final credential = await traceLaunchStage(
+              stage: 'signInAnonymously',
+              operation: () => firebaseAuth.signInAnonymously().timeout(signInAnonymouslyTimeout),
+            );
             // サインインの成功で AuthResolver が先の画面へ切り替えると、完了前にこの widget が破棄され state も破棄される
             if (context.mounted) {
               user.value = credential.user;
             }
           } catch (error, stackTrace) {
+            // 先の画面へ切り替わって破棄された後の時間切れは、利用者が止まった記録ではないため記録しない
+            if (error is TimeoutException && !context.mounted) {
+              return;
+            }
             errorLogger.recordError(error, stackTrace);
             if (context.mounted) {
               signInError.value = error;
@@ -110,12 +120,7 @@ class SignInResolver extends HookConsumerWidget {
 
     if (userValue != null) {
       debugPrint('userValue: ${userValue.uid}');
-      return ProviderScope(
-        overrides: [
-          appUserIDProvider.overrideWithValue(userValue.uid),
-        ],
-        child: builder(context, userValue),
-      );
+      return ProviderScope(overrides: [appUserIDProvider.overrideWithValue(userValue.uid)], child: builder(context, userValue));
     }
     if (signInErrorValue != null) {
       return Retry(

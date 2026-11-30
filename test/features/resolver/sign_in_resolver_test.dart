@@ -103,18 +103,78 @@ void main() {
       addTearDown(() => errorLogger = originalErrorLogger);
     });
 
-    testWidgets('signInAnonymously が返らないまま 5 分たつと、再試行の画面を出して時間切れを記録する', (tester) async {
+    testWidgets('signInAnonymously が返らなくても、時間切れの直前まではスピナーのまま何も記録しない', (tester) async {
       final firebaseAuth = MockFirebaseAuth();
       when(firebaseAuth.signInAnonymously()).thenAnswer((_) => Completer<UserCredential>().future);
 
       await _pumpSignInResolver(tester, firebaseAuth: firebaseAuth);
-      // 5 分は、E2E が起動直後の画面を待つ 240 秒より長い時間。これだけ待っても再試行の画面が出なければ利用者は抜け出せない
-      await tester.pump(const Duration(minutes: 5));
+      await tester.pump(signInAnonymouslyTimeout - const Duration(milliseconds: 1));
+
+      expect(find.byType(IndicatorPage), findsOneWidget);
+      expect(find.byType(RetryPage), findsNothing);
+      expect(recordingErrorLogger.recordedErrors, isEmpty);
+
+      // 時間切れのタイマーを発火させてから終える (残ったタイマーでテストが落ちないように)
+      await tester.pump(const Duration(milliseconds: 1));
+      await tester.pump();
+    });
+
+    testWidgets('signInAnonymously が時間切れまで返らないと、再試行の画面を出して時間切れを記録する', (tester) async {
+      final firebaseAuth = MockFirebaseAuth();
+      when(firebaseAuth.signInAnonymously()).thenAnswer((_) => Completer<UserCredential>().future);
+
+      await _pumpSignInResolver(tester, firebaseAuth: firebaseAuth);
+      await tester.pump(signInAnonymouslyTimeout);
       await tester.pump();
 
       expect(find.byType(RetryPage), findsOneWidget);
       expect(find.byType(IndicatorPage), findsNothing);
       expect(recordingErrorLogger.recordedErrors, [isA<TimeoutException>()]);
+      verify(firebaseAuth.signInAnonymously()).called(1);
+    });
+
+    testWidgets('時間切れの後に再試行を押すと匿名サインインをやり直し、成功すれば先の画面を描画する', (tester) async {
+      final firebaseAuth = MockFirebaseAuth();
+      final user = MockUser();
+      when(user.uid).thenReturn('anonymous-user');
+      final userCredential = MockUserCredential();
+      when(userCredential.user).thenReturn(user);
+      var signInCallCount = 0;
+      when(firebaseAuth.signInAnonymously()).thenAnswer((_) {
+        signInCallCount++;
+        if (signInCallCount == 1) {
+          return Completer<UserCredential>().future;
+        }
+        return Future.value(userCredential);
+      });
+
+      await _pumpSignInResolver(tester, firebaseAuth: firebaseAuth);
+      await tester.pump(signInAnonymouslyTimeout);
+      await tester.pump();
+      expect(find.byType(RetryPage), findsOneWidget);
+      expect(signInCallCount, 1);
+
+      await tester.tap(find.text(L.retry));
+      await tester.pump();
+      await tester.pump();
+
+      expect(signInCallCount, 2);
+      expect(find.byType(RetryPage), findsNothing);
+      expect(find.text('signed-in: anonymous-user'), findsOneWidget);
+      expect(recordingErrorLogger.recordedErrors, [isA<TimeoutException>()]);
+    });
+
+    testWidgets('返らないまま破棄された後に時間切れになっても、時間切れを記録せず例外も出ない', (tester) async {
+      final firebaseAuth = MockFirebaseAuth();
+      when(firebaseAuth.signInAnonymously()).thenAnswer((_) => Completer<UserCredential>().future);
+
+      await _pumpSignInResolver(tester, firebaseAuth: firebaseAuth);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(signInAnonymouslyTimeout);
+      await tester.pump();
+
+      expect(recordingErrorLogger.recordedErrors, isEmpty);
+      expect(tester.takeException(), isNull);
     });
   });
 
