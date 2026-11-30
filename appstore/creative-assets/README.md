@@ -4,7 +4,7 @@ castle issue https://github.com/bannzai/castle/issues/1503 の「各リポジト
 
 ## 方針
 
-- 画像内に文字を入れない (Apple は画像内テキストを対応する全言語でローカライズするよう求めるため。検索結果ではアプリ名とサブタイトルが画像の横に出る)
+- 画像内に文字を入れない (Apple は画像内テキストを対応する全言語でローカライズするよう求めるため。出典: `~/.claude/skills/appstore-header-creative/references/asset-spec.md` の「テキストは対応する全言語にローカライズする」。検索結果ではアプリ名とサブタイトルが画像の横に出る)
 - 1 つの訴求 (1 つのアイデア) を、中央に小さく置いた 1 組のモチーフで表す (Apple の header の指針「単一の明確なアイデアに絞る」「視覚的に混雑させない」)
 - 16:9 で 4K 生成した 1 枚から、header (21:9、3840x1646) と search results (3:2、3840x2560) を中央クロップで作る。被写体は両方の Art Safe Area の共通部分 (幅・高さの中央 40% 程度) に収める
 - 避ける見た目は `~/.claude/documents/guides/visual-patterns-to-avoid.md` の「画像」の項目 (グラデーション・ツヤのある 3D・ネオン・金属・パステル・人物・既定の記号の寄せ集め)
@@ -14,7 +14,7 @@ castle issue https://github.com/bannzai/castle/issues/1503 の「各リポジト
 | 訴求 (ディレクトリ) | 用途 | header の IMAGE_ID | search results の IMAGE_ID | 配置先 |
 |---|---|---|---|---|
 | default | 既定の製品ページ | 2b000019-1c25-8dea-802b-b211151fb62b | 46800019-1c25-8dea-802b-518f3a37503f | 未配置 (配置先が承認済みのため、画像の承認後に配置する) |
-| family | CPP family-care-202610 | 7e000019-1c25-8dea-802a-71f6f4f62421 | 0c800019-1c25-8dea-803b-491c846303f9 | 配置 4 件 (ローカライズ x 種別) |
+| family | CPP family-care-202610 | 7e000019-1c25-8dea-802a-71f6f4f62421 | 0c800019-1c25-8dea-803b-491c846303f9 | 配置 4 件 (ja・en-US のローカライズ x header・search results。2026-12-01 に ASC API の読み取りで確認。CPP の状態は `cpp/plan.md` の「ASC の状態」) |
 
 ## 再生成と検証の手順
 
