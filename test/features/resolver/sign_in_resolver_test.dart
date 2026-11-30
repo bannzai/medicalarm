@@ -92,6 +92,32 @@ void main() {
     });
   });
 
+  // 匿名サインインが例外を出さずに返らない時も、スピナーのまま止まらず再試行の画面から抜けられる (#618)。
+  group('SignInResolver の匿名サインインが返らない時', () {
+    late _RecordingErrorLogger recordingErrorLogger;
+
+    setUp(() {
+      final originalErrorLogger = errorLogger;
+      recordingErrorLogger = _RecordingErrorLogger();
+      errorLogger = recordingErrorLogger;
+      addTearDown(() => errorLogger = originalErrorLogger);
+    });
+
+    testWidgets('signInAnonymously が返らないまま 5 分たつと、再試行の画面を出して時間切れを記録する', (tester) async {
+      final firebaseAuth = MockFirebaseAuth();
+      when(firebaseAuth.signInAnonymously()).thenAnswer((_) => Completer<UserCredential>().future);
+
+      await _pumpSignInResolver(tester, firebaseAuth: firebaseAuth);
+      // 5 分は、E2E が起動直後の画面を待つ 240 秒より長い時間。これだけ待っても再試行の画面が出なければ利用者は抜け出せない
+      await tester.pump(const Duration(minutes: 5));
+      await tester.pump();
+
+      expect(find.byType(RetryPage), findsOneWidget);
+      expect(find.byType(IndicatorPage), findsNothing);
+      expect(recordingErrorLogger.recordedErrors, [isA<TimeoutException>()]);
+    });
+  });
+
   // サインインの成功で AuthResolver が先の画面へ切り替えると、signInAnonymously の完了前に SignInResolver が破棄される。
   // 破棄後の完了・失敗を、サインインの失敗として記録したり破棄済みの状態へ書き込んだりしない。
   group('SignInResolver が匿名サインインの完了前に破棄された時', () {
