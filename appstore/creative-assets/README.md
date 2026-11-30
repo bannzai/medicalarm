@@ -7,7 +7,7 @@ castle issue https://github.com/bannzai/castle/issues/1503 の「各リポジト
 - 画像内に文字を入れない (Apple は画像内テキストを対応する全言語でローカライズするよう求めるため。出典: `~/.claude/skills/appstore-header-creative/references/asset-spec.md` の「テキストは対応する全言語にローカライズする」。検索結果ではアプリ名とサブタイトルが画像の横に出る)
 - 1 つの訴求 (1 つのアイデア) を、中央に小さく置いた 1 組のモチーフで表す (Apple の header の指針「単一の明確なアイデアに絞る」「視覚的に混雑させない」)
 - 16:9 で 4K 生成した 1 枚から、header (21:9、3840x1646) と search results (3:2、3840x2560) を中央クロップで作る。被写体は両方の Art Safe Area の共通部分 (幅・高さの中央 40% 程度) に収める
-- 避ける見た目は `~/.claude/documents/guides/visual-patterns-to-avoid.md` の「画像」の項目 (グラデーション・ツヤのある 3D・ネオン・金属・パステル・人物・既定の記号の寄せ集め)
+- 避ける見た目は `~/.claude/documents/guides/visual-patterns-to-avoid.md` の「画像」の項目 (グラデーション・ツヤのある 3D・ネオン・金属・パステル・人物・既定の記号の寄せ集め)。背景の淡いピンク `#FCECEA` だけは例外で、アプリの背景色 (`lib/style/color.dart` の `AppColors.background`) に合わせている
 
 ## 画像と配置
 

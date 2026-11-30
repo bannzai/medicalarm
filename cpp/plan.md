@@ -36,5 +36,5 @@
 ## 次工程
 
 1. owner の確認後に `cpp_submit.sh b878a617-53e0-4c1e-b56d-1cdc74b0ff6d` で提出する (提出の可否は https://github.com/bannzai/castle/issues/1503 で決める)
-2. アプリの新バージョンが承認されるたびに `cpp_apply_config.sh --config cpp/config.json` を再実行し、keywords の割り当てを復元する
+2. アプリの新バージョンを審査に出す前に、config.json の keywords がその新バージョンの同じ locale の Keywords に残っていることを確かめる (残っていない語は割り当てられないため、Keywords に戻すか config.json から外す)。承認されるたびに `cpp_apply_config.sh --config cpp/config.json` を再実行し、keywords の割り当てを復元する
 3. CPP の承認後、App Analytics で CPP ごとの impressions / CVR を計測する (各 CPP の指標は、その CPP 経由の初回ダウンロードが 5 件以上集まってから表示される。出典: `~/.claude/skills/appstore-cpp-planner/references/cpp-planning-guide.md`)
