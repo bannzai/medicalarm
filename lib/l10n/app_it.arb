@@ -146,7 +146,8 @@
   "purchaseErrorTimeout": "Timeout scaduto. Controlla le condizioni di rete e riprova. Se il problema persiste, contattaci tramite Impostazioni > Assistenza. Dettagli: {message}",
   "purchaseErrorNetworkError": "C'è un problema di connessione. Controlla l'ambiente di rete e riprova. Se il problema persiste, contattaci tramite Impostazioni > Contattaci. Dettagli: {message}",
   "sixMonthPlan": "Piano di 6 mesi",
-  "premiumContractPeriod": "Il periodo di contratto è di un mese a partire dalla data di acquisto.",
+  "premiumMonthlyContractPeriod": "La durata contrattuale del piano mensile è di un mese dalla data di acquisto.",
+  "premiumAnnualContractPeriod": "La durata contrattuale del piano annuale è di un anno dalla data di acquisto.",
   "privacyPolicy": "Informativa sulla privacy",
   "termsOfService": "Termini e condizioni",
   "specifiedCommercialTransactionAct": "Dichiarazione ai sensi della legge sulle transazioni commerciali specifiche",
@@ -324,5 +325,6 @@
   "featureRequestEmailFooter": "Potremmo usarlo per chiarire alcuni dettagli. Non possiamo garantire una risposta.",
   "featureRequestEmailInvalid": "Il formato dell'indirizzo email non è valido",
   "featureRequestThanks": "Il tuo suggerimento è stato inviato. Grazie.",
-  "send": "Invia"
+  "send": "Invia",
+  "maintenanceDefaultMessage": "È in corso una manutenzione.\nRiprova tra poco."
 }

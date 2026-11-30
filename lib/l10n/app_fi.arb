@@ -146,7 +146,8 @@
   "purchaseErrorTimeout": "Aikakatkaisu tapahtui. Tarkista verkkoyhteytesi ja yritä uudelleen. Jos ongelma ei ratkeudu, ota yhteyttä kohtaan Asetukset > Ota yhteyttä. Yksityiskohdat: {message}",
   "purchaseErrorNetworkError": "Verkkoyhteys on huono. Tarkista internet-yhteytesi ja yritä uudelleen. Jos ongelma ei ratkea, ota yhteyttä asetusten kautta > Ota yhteyttä. Yksityiskohdat: {message}",
   "sixMonthPlan": "6 kuukauden suunnitelma",
-  "premiumContractPeriod": "Sopimuskausi on ostopäivästä yksi kuukausi.",
+  "premiumMonthlyContractPeriod": "Kuukausitilauksen sopimuskausi on yksi kuukausi ostopäivästä.",
+  "premiumAnnualContractPeriod": "Vuosisopimuksen kesto on yksi vuosi ostopäivästä.",
   "privacyPolicy": "Tietosuojakäytäntö",
   "termsOfService": "Käyttöehdot",
   "specifiedCommercialTransactionAct": "Sisältää tietoja, jotka perustuvat erityiseen kaupankäyntilakiin",
@@ -324,5 +325,6 @@
   "featureRequestEmailFooter": "Voimme käyttää sitä tietojen tarkentamiseen. Emme voi taata vastausta.",
   "featureRequestEmailInvalid": "Sähköpostiosoitteen muoto on virheellinen",
   "featureRequestThanks": "Ehdotuksesi on lähetetty. Kiitos.",
-  "send": "Lähetä"
+  "send": "Lähetä",
+  "maintenanceDefaultMessage": "Huoltotyöt ovat parhaillaan käynnissä.\nYritä hetken kuluttua uudelleen."
 }

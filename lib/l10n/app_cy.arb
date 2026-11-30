@@ -146,7 +146,8 @@
   "purchaseErrorTimeout": "Mae'r amser yn dod i ben. Gwiriwch y cyflyrau cyfathrebu ac rhowch cynnig arall. Os nad yw'n cael ei datrys, cysylltwch â ni drwy Ddewislen > Cwestiynau. Manylion: {message}",
   "purchaseErrorNetworkError": "Mae nameth gysylltiad. Gwiriwch y sefyllfa gysylltu a chymhwyswch eto. Os nad yw hyn yn datrys y broblem, cysylltwch drwy fynd i Ddewisiadau > Cysylltu. Manylion: {message}",
   "sixMonthPlan": "Cynllun 6 mis",
-  "premiumContractPeriod": "Mae cyfnod y cytundeb yn un mis o'r diwrnod prynu.",
+  "premiumMonthlyContractPeriod": "Mae cyfnod y cynllun misol yn un mis o ddyddiad y pryniant.",
+  "premiumAnnualContractPeriod": "Mae cyfnod contract y cynllun blynyddol yn para blwyddyn o ddyddiad y pryniant.",
   "privacyPolicy": "Polisi Preifatrwydd",
   "termsOfService": "Telerau Ddefnyddio",
   "specifiedCommercialTransactionAct": "Nodyn ynghylch y Gyfraith Masnach arbennig",
@@ -324,5 +325,6 @@
   "featureRequestEmailFooter": "Mae’n bosibl y byddwn yn ei ddefnyddio i gadarnhau manylion. Ni allwn warantu ateb.",
   "featureRequestEmailInvalid": "Nid yw fformat y cyfeiriad e-bost yn ddilys",
   "featureRequestThanks": "Mae eich awgrym wedi'i anfon. Diolch.",
-  "send": "Anfon"
+  "send": "Anfon",
+  "maintenanceDefaultMessage": "Mae gwaith cynnal a chadw ar y gweill.\nRhowch gynnig arall arni ymhen ychydig."
 }
