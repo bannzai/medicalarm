@@ -458,10 +458,10 @@ class MedicineTileScheduleRow extends HookConsumerWidget {
       }
     }
 
-    // 最低服用間隔([Medicine.minimumDoseIntervalHours])が空いていない場合に注意ダイアログを挟んでから記録する (#81)。
-    // 記録は無効化せず、続行するかどうかはユーザーに委ねる。
-    // medicationHistory は take と同じ意味で、null なら新しい take の追記、非 null なら既存記録の再書き込み。
-    // checkedDateTime はユーザーがチェックした時刻で、服用間隔の判定と新しい take の服用時刻に使う
+    /// 最低服用間隔([Medicine.minimumDoseIntervalHours])が空いていない場合に注意ダイアログを挟んでから記録する (#81)。
+    /// 記録は無効化せず、続行するかどうかはユーザーに委ねる。
+    /// [medicationHistory] は take と同じ意味で、null なら新しい take の追記、非 null なら既存記録の再書き込み。
+    /// [checkedDateTime] はユーザーがチェックした時刻で、服用間隔の判定と新しい take の服用時刻に使う
     Future<void> takeWithIntervalCheck({required MedicationHistory? medicationHistory, required DateTime checkedDateTime}) async {
       final minimumDoseIntervalHours = scheduleRow.medicine.minimumDoseIntervalHours;
       // 服用間隔の警告は新規の服用記録にだけ出す。既存記録の再書き込み(取消競合からの復元)は服用の追加ではないため対象外
