@@ -95,7 +95,7 @@ class SignInResolver extends HookConsumerWidget {
             // 時間切れの後に遅れて返った結果はこの widget では使わない (画面を二重に切り替えないため)。遅れて成功した時の画面の切り替えは AuthResolver の userChanges に任せる
             final credential = await traceLaunchStage(
               stage: 'signInAnonymously',
-              operation: () => firebaseAuth.signInAnonymously().timeout(signInAnonymouslyTimeout),
+              operation: () => firebaseAuth.signInAnonymously().timeout(signInAnonymouslyTimeout ~/ 2),
             );
             // サインインの成功で AuthResolver が先の画面へ切り替えると、完了前にこの widget が破棄され state も破棄される
             if (context.mounted) {
@@ -103,9 +103,6 @@ class SignInResolver extends HookConsumerWidget {
             }
           } catch (error, stackTrace) {
             // 先の画面へ切り替わって破棄された後の時間切れは、利用者が止まった記録ではないため記録しない
-            if (error is TimeoutException && !context.mounted) {
-              return;
-            }
             errorLogger.recordError(error, stackTrace);
             if (context.mounted) {
               signInError.value = error;
