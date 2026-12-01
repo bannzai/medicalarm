@@ -116,6 +116,9 @@ void main() {
       expect(find.byType(RetryPage), findsOneWidget);
       expect(find.byType(CloseButton), findsOneWidget);
       expect(_recordedErrorMessages(recordingErrorLogger), [contains('customerInfo, offerings')]);
+      // 利用者にはタイムアウトの文言だけを出し、待っていた provider 名 (開発者向けの診断) は出さない
+      expect(find.textContaining(L.purchaseErrorTimeout('')), findsOneWidget);
+      expect(find.textContaining('customerInfo'), findsNothing);
 
       // 閉じるとシートが消え、開く前の画面へ戻れる
       await tester.tap(find.byType(CloseButton));
@@ -140,6 +143,31 @@ void main() {
       expect(find.byType(CloseButton), findsOneWidget);
       expect(_recordedErrorMessages(recordingErrorLogger), [allOf(contains('offerings'), isNot(contains('customerInfo')))]);
     });
+    testWidgets('customerInfo だけが返らない時は、待つ上限を過ぎたら customerInfo だけを原因に記録する', (tester) async {
+      await openSheet(
+        tester,
+        overrides: [
+          customerInfoProvider.overrideWith((ref) => StreamController<CustomerInfo>().stream),
+          offeringsProvider.overrideWith(
+            (ref) => Future.value(
+              _buildOfferings(
+                availablePackages: [
+                  _buildPackage(packageType: PackageType.monthly),
+                  _buildPackage(packageType: PackageType.annual),
+                ],
+              ),
+            ),
+          ),
+        ],
+      );
+
+      await tester.pump(PremiumIntroductionSheet.loadingTimeout);
+      await tester.pump();
+
+      expect(find.byType(RetryPage), findsOneWidget);
+      expect(_recordedErrorMessages(recordingErrorLogger), [allOf(contains('customerInfo'), isNot(contains('offerings')))]);
+    });
+
     testWidgets('再試行すると待ち時間を数え直し、スピナーに戻ってから上限を過ぎるとまた失敗の画面を出す', (tester) async {
       await openSheet(
         tester,
@@ -184,6 +212,7 @@ void main() {
       expect(find.textContaining('offerings failed'), findsOneWidget);
       // エラーの文字列が画面からあふれず、再試行のボタンを押せる
       expect(find.text(L.retry).hitTestable(), findsOneWidget);
+      expect(_recordedErrorMessages(recordingErrorLogger), [contains('load error: Exception: offerings failed')]);
 
       await tester.tap(find.byType(CloseButton));
       await tester.pumpAndSettle();
@@ -224,6 +253,22 @@ void main() {
       expect(find.byType(RetryPage), findsOneWidget);
       expect(find.byType(CloseButton), findsOneWidget);
       expect(_recordedErrorMessages(recordingErrorLogger), [allOf(contains('monthly=true'), contains('annual=false'))]);
+      expect(find.textContaining(L.purchaseErrorProductUnavailable), findsOneWidget);
+    });
+
+    testWidgets('読み込みは終わったが月額・年額のプランがどちらも無い時も、待たずに閉じる・再試行できる画面を出して原因を記録する', (tester) async {
+      await openSheet(
+        tester,
+        overrides: [
+          customerInfoProvider.overrideWith((ref) => Stream.value(_buildFreeCustomerInfo())),
+          offeringsProvider.overrideWith((ref) => Future.value(_buildOfferings(availablePackages: []))),
+        ],
+      );
+      await tester.pump();
+
+      expect(find.byType(RetryPage), findsOneWidget);
+      expect(find.byType(CloseButton), findsOneWidget);
+      expect(_recordedErrorMessages(recordingErrorLogger), [allOf(contains('monthly=false'), contains('annual=false'))]);
     });
 
     testWidgets('月額・年額のプランが揃っていれば、プレミアム紹介を表示して何も記録しない', (tester) async {

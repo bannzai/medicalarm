@@ -46,6 +46,7 @@ class PremiumIntroductionSheet extends HookConsumerWidget {
       AsyncData(value: (final loadedCustomerInfo, final loadedOfferings)) when monthlyPackage == null || annualPackage == null =>
         'packages not found: monthly=${monthlyPackage != null}, annual=${annualPackage != null}, '
             'offering=${loadedCustomerInfo.currentOfferingType.identifier}, offerings=${loadedOfferings.all.keys.join(',')}',
+      AsyncError(:final error) => 'load error: $error',
       AsyncLoading() when loadingTimedOut.value =>
         'loading over ${loadingTimeout.inSeconds}s: ${[if (customerInfo.isLoading) 'customerInfo', if (offerings.isLoading) 'offerings'].join(', ')}',
       _ => null,
@@ -65,8 +66,7 @@ class PremiumIntroductionSheet extends HookConsumerWidget {
         ref.invalidate(offeringsProvider);
       },
       child: customerInfoAndOfferings.when(
-        data: (customerInfoAndOfferings) {
-          final (loadedCustomerInfo, loadedOfferings) = customerInfoAndOfferings;
+        data: (loadedCustomerInfoAndOfferings) {
           if (loadFailureCause != null) {
             return _LoadFailurePage(exception: FormatException(L.purchaseErrorProductUnavailable));
           }
@@ -74,7 +74,11 @@ class PremiumIntroductionSheet extends HookConsumerWidget {
             initialChildSize: 1,
             minChildSize: 1,
             builder: (context, scrollController) {
-              return _Body(customerInfo: loadedCustomerInfo, offerings: loadedOfferings, scrollController: scrollController);
+              return _Body(
+                customerInfo: loadedCustomerInfoAndOfferings.$1,
+                offerings: loadedCustomerInfoAndOfferings.$2,
+                scrollController: scrollController,
+              );
             },
           );
         },
