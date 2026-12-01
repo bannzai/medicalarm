@@ -12,8 +12,8 @@ AsyncValue<(T1, T2)> groupAsyncValues2<T1, T2>({required AsyncValue<T1> first, r
   // 包んだまま RetryPage 等に表示すると、スタックトレースが画面からあふれて再試行のボタンが見えなくなるため、値を持たないエラーはそのまま返す (#622)。
   // 前の値を持つエラーは、requireValue がその値を返すため変更前と同じく値の組にする
   return switch ((first, second)) {
-    (AsyncError(hasValue: false, :final error, :final stackTrace), _) ||
-    (_, AsyncError(hasValue: false, :final error, :final stackTrace)) => AsyncError(error, stackTrace),
+    (_, AsyncError(:final error, :final stackTrace)) ||
+    (AsyncError(:final error, :final stackTrace), _) => AsyncError(error, stackTrace),
     _ => AsyncData((first.requireValue, second.requireValue)),
   };
 }
