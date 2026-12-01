@@ -103,7 +103,7 @@ class SignInResolver extends HookConsumerWidget {
             }
           } catch (error, stackTrace) {
             // 先の画面へ切り替わって破棄された後の時間切れは、利用者が止まった記録ではないため記録しない
-            if (error is TimeoutException && !context.mounted) {
+            if (!context.mounted) {
               return;
             }
             errorLogger.recordError(error, stackTrace);
