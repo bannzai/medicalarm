@@ -33,6 +33,9 @@ class PremiumIntroductionSheet extends HookConsumerWidget {
     final offerings = ref.watch(offeringsProvider);
     final monthlyPackage = ref.watch(monthlyPackageProvider);
     final annualPackage = ref.watch(annualPackageProvider);
+    // 一度 true になると再試行まで戻らない。customerInfoProvider・offeringsProvider は一度値かエラーを持つと、読み直しの間も
+    // AsyncLoading 型に戻らない (riverpod 3 の invalidate の既定 asReload: false) ため、揃った後にこの値で時間切れの画面にはならない。
+    // 2 つの provider に ref.watch を足す・asReload: true で invalidate する時は、開いてから 10 秒を過ぎたシートが待たずに時間切れになるため見直す
     final loadingTimedOut = useState(false);
     // 再試行のたびに待ち時間を数え直すためのトリガー
     final retryCount = useState(0);
