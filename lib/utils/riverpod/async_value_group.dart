@@ -8,9 +8,12 @@ AsyncValue<(T1, T2)> groupAsyncValues2<T1, T2>({required AsyncValue<T1> first, r
   if (first is AsyncLoading || second is AsyncLoading) {
     return const AsyncLoading();
   }
-  try {
-    return AsyncData((first.requireValue, second.requireValue));
-  } catch (error, stackTrace) {
-    return AsyncError(error, stackTrace);
-  }
+  // riverpod 3 の requireValue は値を持たないエラーを ProviderException (スタックトレースを含む文字列) に包んで投げる (riverpod 3.0.0-dev.16 の CHANGELOG の Breaking)。
+  // 包んだまま RetryPage 等に表示すると、スタックトレースが画面からあふれて再試行のボタンが見えなくなるため、値を持たないエラーはそのまま返す (#622)。
+  // 前の値を持つエラーは、requireValue がその値を返すため変更前と同じく値の組にする
+  return switch ((first, second)) {
+    (AsyncError(hasValue: false, :final error, :final stackTrace), _) ||
+    (_, AsyncError(hasValue: false, :final error, :final stackTrace)) => AsyncError(error, stackTrace),
+    _ => AsyncData((first.requireValue, second.requireValue)),
+  };
 }
