@@ -208,17 +208,20 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('破棄の後にサインインが失敗しても、破棄済みの状態へ書き込まない', (tester) async {
+    // 破棄の後に記録しないのは時間切れだけ (#618)。時間切れでない失敗は、破棄の後でも従来どおり記録する
+    testWidgets('破棄の後にサインインが時間切れでない理由で失敗しても、破棄済みの状態へ書き込まず、失敗は記録する', (tester) async {
       final firebaseAuth = MockFirebaseAuth();
       final signInCompleter = Completer<UserCredential>();
       when(firebaseAuth.signInAnonymously()).thenAnswer((_) => signInCompleter.future);
+      final signInException = FirebaseAuthException(code: 'network-request-failed');
 
       await _pumpSignInResolver(tester, firebaseAuth: firebaseAuth);
       await tester.pumpWidget(const SizedBox());
-      signInCompleter.completeError(FirebaseAuthException(code: 'network-request-failed'));
+      signInCompleter.completeError(signInException);
       await tester.pump();
 
       expect(tester.takeException(), isNull);
+      expect(recordingErrorLogger.recordedErrors, [signInException]);
     });
   });
 
