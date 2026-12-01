@@ -29,9 +29,9 @@ function slackResponse(body: { ok: boolean; error?: string }, status = 200) {
   return { ok: status >= 200 && status < 300, status, json: async () => body };
 }
 
-/** n 回目の fetch で送った chat.postMessage の本文 */
-function postedBody(n = 0): { channel: string; text: string } {
-  return JSON.parse(mockFetch.mock.calls[n][1].body);
+/** 1 回目の fetch で送った chat.postMessage の本文 */
+function postedBody(): { channel: string; text: string } {
+  return JSON.parse(mockFetch.mock.calls[0][1].body);
 }
 
 const mockReport = jest.fn();

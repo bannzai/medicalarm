@@ -24,11 +24,12 @@ import type {
 /**
  * 投稿先の Slack チャンネル。slack-notification-setup skill の規約で作った「サービス名-notification」。
  * Crashlytics のアラートは Firebase が起動しテスト用の引数を渡せないため、実行中のプロジェクトを問わず本番のチャンネルに送る
- * (規約: bannzai/castle の home/.claude/documents/rules/slack-test-notification-channel.md)
+ * (規約: bannzai/castle の home/.claude/documents/rules/slack-test-notification-channel.md)。
+ * postToSlack の投稿先で、機能要望 (functions/submitFeatureRequest) も同じチャンネルに送る (本番のプロジェクト medicalarm-prod だけで動く)
  */
 export const CRASHLYTICS_SLACK_CHANNEL = "#medicalarm-notification";
 
-/** slack-notification-setup skill の通知 bot の bot token (chat:write)。Secret Manager から起動時に読む */
+/** slack-notification-setup skill の通知 bot の bot token (chat:write)。Secret Manager から起動時に読む。postToSlack を使う関数は secrets にこれを渡す */
 export const SLACK_BOT_TOKEN = defineSecret("SLACK_BOT_TOKEN");
 
 /**
@@ -132,7 +133,7 @@ const NON_RETRYABLE_SLACK_ERRORS = new Set([
 export class SlackPermanentError extends Error {}
 
 /**
- * Slack Web API の chat.postMessage で 1 件投稿する。
+ * Slack Web API の chat.postMessage で CRASHLYTICS_SLACK_CHANNEL に 1 件投稿する。Crashlytics の 3 つの関数と機能要望 (functions/submitFeatureRequest) が使う。
  * 一時的な失敗 (レート制限・5xx・タイムアウト・ネットワーク) は Error、設定起因の失敗は SlackPermanentError にする
  */
 export async function postToSlack(text: string): Promise<void> {

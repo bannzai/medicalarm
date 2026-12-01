@@ -3,6 +3,7 @@ import { onCall } from "firebase-functions/v2/https";
 import { z } from "zod";
 import { OnCallResponse } from "../../core/response";
 import { report } from "../../core/slack";
+// 通知 bot での Slack への投稿は lib/crashlyticsAlert の 1 か所にまとめている (同じ bot token・同じ #medicalarm-notification に送る)
 import { postToSlack, SLACK_BOT_TOKEN } from "../../lib/crashlyticsAlert";
 
 /** 本文の文字数の上限。アプリのフォーム (lib/features/feature_request/page.dart の maxLength) と同じ値にする。 */
