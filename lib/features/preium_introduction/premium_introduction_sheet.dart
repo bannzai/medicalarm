@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:medicalarm/utils/riverpod/async_value_group.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -13,36 +15,90 @@ import 'package:medicalarm/features/preium_introduction/components/premium_intro
 import 'package:medicalarm/features/preium_introduction/components/premium_user_thanks.dart';
 import 'package:medicalarm/features/preium_introduction/components/purchase_buttons.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
+import 'package:medicalarm/utils/analytics/error.dart';
+import 'package:medicalarm/features/localization/l.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
 
 class PremiumIntroductionSheet extends HookConsumerWidget {
+  /// 料金プランの表示に要る値 (customerInfo・offerings) の読み込みを待つ上限。
+  /// 読み込みが返らないとスピナーのまま閉じる手段も無く、オンボーディングの利用者が先へ進めなくなった (#622。E2E で 10 秒以上スピナーのまま止まった)。
+  /// 回線が遅い時でも読み込みが終わる余裕を持たせつつ、利用者がスピナーを見続けて諦める前に抜け出す手段を出す長さとして 10 秒にした
+  static const loadingTimeout = Duration(seconds: 10);
+
   const PremiumIntroductionSheet({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final customerInfo = ref.watch(customerInfoProvider);
+    final offerings = ref.watch(offeringsProvider);
+    final monthlyPackage = ref.watch(monthlyPackageProvider);
+    final annualPackage = ref.watch(annualPackageProvider);
+    final loadingTimedOut = useState(false);
+    // 再試行のたびに待ち時間を数え直すためのトリガー
+    final retryCount = useState(0);
+    useEffect(() {
+      // 再試行・unmount 時に cancel されるため、破棄済みの ValueNotifier へ書き込まない
+      return Timer(loadingTimeout, () => loadingTimedOut.value = true).cancel;
+    }, [retryCount.value]);
+    final values = groupAsyncValues2(first: customerInfo, second: offerings);
+    // 表示に要る値が揃わないまま待っても揃わない理由。Crashlytics に記録し、利用者には閉じる・再試行できる画面を出す。null は揃ったか、まだ待つ状態
+    final loadFailureCause = switch (values) {
+      AsyncData(:final value) when monthlyPackage == null || annualPackage == null =>
+        'packages not found: monthly=${monthlyPackage != null}, annual=${annualPackage != null}, '
+            'offering=${value.$1.currentOfferingType.identifier}, offerings=${value.$2.all.keys.join(',')}',
+      AsyncLoading() when loadingTimedOut.value =>
+        'loading over ${loadingTimeout.inSeconds}s: ${[if (customerInfo.isLoading) 'customerInfo', if (offerings.isLoading) 'offerings'].join(', ')}',
+      _ => null,
+    };
+    useEffect(() {
+      if (loadFailureCause != null) {
+        errorLogger.recordError(StateError(loadFailureCause), StackTrace.current);
+      }
+      return null;
+    }, [loadFailureCause]);
+
     return Retry(
       retry: () {
+        loadingTimedOut.value = false;
+        retryCount.value++;
         ref.invalidate(customerInfoProvider);
         ref.invalidate(offeringsProvider);
       },
-      child: groupAsyncValues2(
-        first: ref.watch(customerInfoProvider),
-        second: ref.watch(offeringsProvider),
-      ).when(
-        data: (data) => DraggableScrollableSheet(
-          initialChildSize: 1,
-          minChildSize: 1,
-          builder: (context, scrollController) {
-            return _Body(
-              customerInfo: data.$1,
-              offerings: data.$2,
-              scrollController: scrollController,
-            );
-          },
-        ),
-        error: (error, stackTrace) => RetryPage(exception: error),
-        loading: () => const IndicatorPage(),
+      child: values.when(
+        data: (data) {
+          if (loadFailureCause != null) {
+            return _LoadFailurePage(exception: FormatException(L.purchaseErrorProductUnavailable));
+          }
+          return DraggableScrollableSheet(
+            initialChildSize: 1,
+            minChildSize: 1,
+            builder: (context, scrollController) {
+              return _Body(customerInfo: data.$1, offerings: data.$2, scrollController: scrollController);
+            },
+          );
+        },
+        error: (error, stackTrace) => _LoadFailurePage(exception: error),
+        loading: () =>
+            loadFailureCause != null ? _LoadFailurePage(exception: FormatException(L.purchaseErrorTimeout(loadFailureCause))) : const IndicatorPage(),
       ),
+    );
+  }
+}
+
+/// プレミアム紹介シートの表示に要る値を読み込めない時の画面。再試行に加えて、シートを閉じて開く前の画面へ戻れる
+class _LoadFailurePage extends StatelessWidget {
+  /// 利用者に見せる失敗の内容
+  final Object exception;
+
+  const _LoadFailurePage({required this.exception});
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        RetryPage(exception: exception),
+        const SafeArea(child: CloseButton()),
+      ],
     );
   }
 }
@@ -52,11 +108,7 @@ class _Body extends HookConsumerWidget {
   final Offerings offerings;
   final ScrollController scrollController;
 
-  const _Body({
-    required this.customerInfo,
-    required this.offerings,
-    required this.scrollController,
-  });
+  const _Body({required this.customerInfo, required this.offerings, required this.scrollController});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -90,17 +142,8 @@ class _Body extends HookConsumerWidget {
                 color: AppColors.primaryFilled,
                 child: const Stack(
                   children: [
-                    SizedBox(
-                      width: double.infinity,
-                      child: PremiumIntroductionHeader(),
-                    ),
-                    Positioned(
-                      left: 0,
-                      top: 0,
-                      child: CloseButton(
-                        color: Colors.white,
-                      ),
-                    ),
+                    SizedBox(width: double.infinity, child: PremiumIntroductionHeader()),
+                    Positioned(left: 0, top: 0, child: CloseButton(color: Colors.white)),
                   ],
                 ),
               ),
@@ -111,10 +154,7 @@ class _Body extends HookConsumerWidget {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (customerInfo.isPremium) ...[
-                        const SizedBox(height: 32),
-                        const Center(child: PremiumUserThanksRow()),
-                      ],
+                      if (customerInfo.isPremium) ...[const SizedBox(height: 32), const Center(child: PremiumUserThanksRow())],
                       if (!customerInfo.isPremium) ...[
                         const PremiumFeatures(),
                         const SizedBox(height: 12),
@@ -126,9 +166,7 @@ class _Body extends HookConsumerWidget {
                         ),
                       ],
                       const SizedBox(height: 24),
-                      PremiumIntroductionFotter(
-                        isLoading: isLoading,
-                      ),
+                      PremiumIntroductionFotter(isLoading: isLoading),
                     ],
                   ),
                 ),
@@ -144,8 +182,5 @@ class _Body extends HookConsumerWidget {
 Future<void> showPremiumIntroductionSheet(BuildContext context) async {
   analytics.setCurrentScreen(screenName: 'PremiumIntroductionSheet');
 
-  await showFullScreenModalBottomSheet(
-    context: context,
-    builder: (_) => const PremiumIntroductionSheet(),
-  );
+  await showFullScreenModalBottomSheet(context: context, builder: (_) => const PremiumIntroductionSheet());
 }
