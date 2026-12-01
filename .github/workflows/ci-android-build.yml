@@ -1,0 +1,42 @@
+# Android の Release ビルドが通ることを確かめる。依存の更新 (Android Gradle Plugin・Gradle・native を持つ plugin) は
+# dart analyze と flutter test では壊れたことが分からないため、ビルドまでを見る。
+# release の buildType は debug の鍵で署名する設定 (android/app/build.gradle) のため、Secrets は要らない。
+# ビルドツールの更新の前後で出力 (dex 等) を比べられるよう、APK を短い保存期間で artifact に上げる。
+# PR の check にするとマージを止める検査が増えるため、落ちる割合を見るまでは workflow_dispatch だけで起動する。
+name: CI Android Release ビルド
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: "3.47.8"
+          channel: stable
+          cache: true
+      - name: 依存関係を取得する
+        run: flutter pub get
+      # ビルドの成否と出力だけを見て成果物は配布しないため、git 管理外の設定の代わりにサンプルを置く
+      - name: ビルド用の設定の代わりを置く
+        run: cp lib/secret/secret.dart.sample lib/secret/secret.dart
+      - name: Release でビルドする
+        run: flutter build apk --release
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 3
