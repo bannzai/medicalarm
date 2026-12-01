@@ -38,13 +38,7 @@ class PremiumIntroductionSheet extends HookConsumerWidget {
     final retryCount = useState(0);
     useEffect(() {
       // 再試行・unmount 時に cancel されるため、破棄済みの ValueNotifier へ書き込まない
-      // 再試行の後、次の build で cancel される前に前の回のタイマーが発火しても、新しい回の待ち時間を縮めないよう、前の回のタイマーは無視する
-      final timerRetryCount = retryCount.value;
-      return Timer(loadingTimeout, () {
-        if (timerRetryCount == retryCount.value) {
-          loadingTimedOut.value = true;
-        }
-      }).cancel;
+      return Timer(loadingTimeout, () => loadingTimedOut.value = true).cancel;
     }, [retryCount.value]);
     final customerInfoAndOfferings = groupAsyncValues2(first: customerInfo, second: offerings);
     // 表示に要る値が揃わないまま待っても揃わない理由。開発者向けの診断なので Crashlytics にだけ記録し、利用者には閉じる・再試行できる画面を出す。null は揃ったか、まだ待つ状態
