@@ -39,11 +39,11 @@ class PremiumIntroductionSheet extends HookConsumerWidget {
     useEffect(() {
       // 再試行・unmount 時に cancel されるため、破棄済みの ValueNotifier へ書き込まない
       return Timer(loadingTimeout, () => loadingTimedOut.value = true).cancel;
-    }, [retryCount.value]);
+    }, const []);
     final customerInfoAndOfferings = groupAsyncValues2(first: customerInfo, second: offerings);
     // 表示に要る値が揃わないまま待っても揃わない理由。開発者向けの診断なので Crashlytics にだけ記録し、利用者には閉じる・再試行できる画面を出す。null は揃ったか、まだ待つ状態
     final loadFailureCause = switch (customerInfoAndOfferings) {
-      AsyncData(value: (final loadedCustomerInfo, final loadedOfferings)) when monthlyPackage == null || annualPackage == null =>
+      AsyncData(value: (final loadedCustomerInfo, final loadedOfferings)) when annualPackage == null =>
         'packages not found: monthly=${monthlyPackage != null}, annual=${annualPackage != null}, '
             'offering=${loadedCustomerInfo.currentOfferingType.identifier}, offerings=${loadedOfferings.all.keys.join(',')}',
       AsyncLoading() when loadingTimedOut.value =>
@@ -78,7 +78,7 @@ class PremiumIntroductionSheet extends HookConsumerWidget {
             },
           );
         },
-        error: (error, stackTrace) => _LoadFailurePage(exception: error),
+        error: (error, stackTrace) => RetryPage(exception: error),
         loading: () => loadFailureCause != null ? _LoadFailurePage(exception: FormatException(L.purchaseErrorTimeout(''))) : const IndicatorPage(),
       ),
     );
