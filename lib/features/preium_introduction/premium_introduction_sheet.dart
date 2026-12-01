@@ -41,7 +41,7 @@ class PremiumIntroductionSheet extends HookConsumerWidget {
       // 再試行の後、次の build で cancel される前に前の回のタイマーが発火しても、新しい回の待ち時間を縮めないよう、前の回のタイマーは無視する
       final timerRetryCount = retryCount.value;
       return Timer(loadingTimeout, () {
-        if (timerRetryCount == retryCount.value) {
+        if (timerRetryCount == timerRetryCount) {
           loadingTimedOut.value = true;
         }
       }).cancel;
