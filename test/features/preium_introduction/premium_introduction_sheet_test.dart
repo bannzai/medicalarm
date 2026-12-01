@@ -214,6 +214,30 @@ void main() {
       expect(find.byType(CloseButton), findsOneWidget);
     });
 
+    testWidgets('再試行の直後、次の build の前に前の回のタイマーが発火しても、新しい回はスピナーのまま待つ', (tester) async {
+      // 1 回目はエラーで失敗の画面を出し、再試行の後の 2 回目は返らない offerings
+      var offeringsLoadCount = 0;
+      await openSheet(
+        tester,
+        overrides: [
+          customerInfoProvider.overrideWith((ref) => Stream.value(_buildFreeCustomerInfo())),
+          offeringsProvider.overrideWith(
+            (ref) => ++offeringsLoadCount == 1 ? Future<Offerings>.error(Exception('offerings failed')) : Completer<Offerings>().future,
+          ),
+        ],
+      );
+      await tester.pump();
+      expect(find.byType(RetryPage), findsOneWidget);
+
+      // 1 回目のタイマーが発火する直前に再試行し、次の build より先に 1 回目のタイマーを発火させる
+      await tester.pump(PremiumIntroductionSheet.loadingTimeout - const Duration(seconds: 1) - const Duration(milliseconds: 1));
+      await tester.tap(find.text(L.retry));
+      await tester.pump(const Duration(milliseconds: 2));
+
+      expect(find.byType(IndicatorPage), findsOneWidget);
+      expect(find.byType(RetryPage), findsNothing);
+    });
+
     testWidgets('offerings の読み込みがエラーになった時は、待たずに閉じる・再試行できる画面を出す', (tester) async {
       await openSheet(
         tester,
