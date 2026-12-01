@@ -48,7 +48,13 @@ class PremiumIntroductionSheet extends HookConsumerWidget {
             'offering=${loadedCustomerInfo.currentOfferingType.identifier}, offerings=${loadedOfferings.all.keys.join(',')}',
       AsyncError(:final error) => 'load error: $error',
       AsyncLoading() when loadingTimedOut.value =>
-        'loading over ${loadingTimeout.inSeconds}s: ${[if (customerInfo.isLoading) 'customerInfo', if (offerings.isLoading) 'offerings'].join(', ')}',
+        'loading over ${loadingTimeout.inSeconds}s: ${[
+          if (customerInfo.isLoading) 'customerInfo',
+          if (offerings.isLoading) 'offerings',
+          // 片方が loading の間は groupAsyncValues2 が loading を返し、もう片方のエラーが記録から落ちるため加える
+          if (customerInfo case AsyncError(:final error)) 'customerInfo error: $error',
+          if (offerings case AsyncError(:final error)) 'offerings error: $error',
+        ].join(', ')}',
       _ => null,
     };
     useEffect(() {

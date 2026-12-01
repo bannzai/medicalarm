@@ -168,6 +168,24 @@ void main() {
       expect(_recordedErrorMessages(recordingErrorLogger), [allOf(contains('customerInfo'), isNot(contains('offerings')))]);
     });
 
+    testWidgets('offerings がエラーで customerInfo が返らない時は、待つ上限を過ぎたら offerings のエラーも原因に記録する', (tester) async {
+      await openSheet(
+        tester,
+        overrides: [
+          customerInfoProvider.overrideWith((ref) => StreamController<CustomerInfo>().stream),
+          offeringsProvider.overrideWith((ref) => Future<Offerings>.error(Exception('offerings failed'))),
+        ],
+      );
+
+      await tester.pump(PremiumIntroductionSheet.loadingTimeout);
+      await tester.pump();
+
+      expect(find.byType(RetryPage), findsOneWidget);
+      expect(_recordedErrorMessages(recordingErrorLogger), [
+        allOf(contains('customerInfo'), contains('offerings error: Exception: offerings failed')),
+      ]);
+    });
+
     testWidgets('再試行すると待ち時間を数え直し、スピナーに戻ってから上限を過ぎるとまた失敗の画面を出す', (tester) async {
       await openSheet(
         tester,
