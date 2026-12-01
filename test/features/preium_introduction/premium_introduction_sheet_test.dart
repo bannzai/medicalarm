@@ -70,6 +70,8 @@ void main() {
   Future<void> openSheet(WidgetTester tester, {required List<Override> overrides}) async {
     await tester.pumpWidget(
       ProviderScope(
+        // アプリと同じく Riverpod の自動の再試行を止める (lib/main.dart の ProviderScope)。止めないとエラーの provider が再試行の間 loading のままになる
+        retry: (retryCount, error) => null,
         overrides: overrides,
         child: MaterialApp(
           home: Builder(
