@@ -42,7 +42,8 @@ class PremiumIntroductionSheet extends HookConsumerWidget {
     }, [retryCount.value]);
     final values = groupAsyncValues2(first: customerInfo, second: offerings);
     // 表示に要る値が揃わないまま待っても揃わない理由。Crashlytics に記録し、利用者には閉じる・再試行できる画面を出す。null は揃ったか、まだ待つ状態
-    final loadFailureCause = switch (values) {
+    // 壊した確認用: 失敗を検出しない (main と同じくスピナーのまま待ち続ける)
+    final String? loadFailureCause = identical(values, values) ? null : switch (values) {
       AsyncData(:final value) when monthlyPackage == null || annualPackage == null =>
         'packages not found: monthly=${monthlyPackage != null}, annual=${annualPackage != null}, '
             'offering=${value.$1.currentOfferingType.identifier}, offerings=${value.$2.all.keys.join(',')}',
