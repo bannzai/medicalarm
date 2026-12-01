@@ -1,5 +1,5 @@
-// submitFeatureRequest のユニットテスト。axios と Slack のエラー通知をモックしてハンドラを直接実行し、
-// Slack Incoming Webhook へ送る本文の形式を確かめる。
+// submitFeatureRequest のユニットテスト。fetch と Slack のエラー通知をモックしてハンドラを直接実行し、
+// Slack の chat.postMessage へ送る本文の形式を確かめる。
 
 import type { OnCallResponse } from "../../core/response";
 
@@ -18,11 +18,21 @@ jest.mock("firebase-functions", () => ({
 }));
 
 jest.mock("firebase-functions/params", () => ({
-  defineSecret: () => ({ value: () => "https://hooks.slack.test/feature-request" }),
+  defineSecret: () => ({ value: () => "test-bot-token" }),
 }));
 
-const mockPost = jest.fn();
-jest.mock("axios", () => ({ __esModule: true, default: { post: mockPost } }));
+const mockFetch = jest.fn();
+global.fetch = mockFetch;
+
+/** chat.postMessage の応答を作る。Slack は失敗も HTTP 200 で返し、本文の ok と error で知らせる */
+function slackResponse(body: { ok: boolean; error?: string }, status = 200) {
+  return { ok: status >= 200 && status < 300, status, json: async () => body };
+}
+
+/** 1 回目の fetch で送った chat.postMessage の本文 */
+function postedBody(): { channel: string; text: string } {
+  return JSON.parse(mockFetch.mock.calls[0][1].body);
+}
 
 const mockReport = jest.fn();
 jest.mock("../../core/slack", () => ({ report: mockReport }));
@@ -32,12 +42,12 @@ const handler = require("./function") as Handler;
 
 describe("submitFeatureRequest", () => {
   beforeEach(() => {
-    mockPost.mockReset();
+    mockFetch.mockReset();
     mockReport.mockReset();
   });
 
   it("全項目を指定した時、Slack に区切り線で囲んだ内容と付帯情報を送る", async () => {
-    mockPost.mockResolvedValue({ status: 200 });
+    mockFetch.mockResolvedValue(slackResponse({ ok: true }));
 
     const response = await handler({
       auth: { uid: "user-1" },
@@ -45,46 +55,50 @@ describe("submitFeatureRequest", () => {
     });
 
     expect(response).toEqual({ result: "OK", statusCode: 200, data: { ok: true } });
-    expect(mockPost).toHaveBeenCalledWith(
-      "https://hooks.slack.test/feature-request",
-      {
-        text: [
-          "💡 新規機能要望",
-          "",
-          "[UserID] user-1",
-          "[Email] test@example.com",
-          "[AppVersion] 1.2.3",
-          "[Platform] iOS",
-          "━━━━━━━━━━━━━━━━━━━━",
-          "内容:",
-          "通知音を選びたい",
-          "━━━━━━━━━━━━━━━━━━━━",
-        ].join("\n"),
-      },
-      { timeout: 10000 }
+    expect(mockFetch).toHaveBeenCalledWith(
+      "https://slack.com/api/chat.postMessage",
+      expect.objectContaining({
+        method: "POST",
+        headers: expect.objectContaining({ authorization: "Bearer test-bot-token" }),
+      })
     );
+    expect(postedBody()).toEqual({
+      channel: "#medicalarm-notification",
+      text: [
+        "💡 新規機能要望",
+        "",
+        "[UserID] user-1",
+        "[Email] test@example.com",
+        "[AppVersion] 1.2.3",
+        "[Platform] iOS",
+        "━━━━━━━━━━━━━━━━━━━━",
+        "内容:",
+        "通知音を選びたい",
+        "━━━━━━━━━━━━━━━━━━━━",
+      ].join("\n"),
+    });
   });
 
   it("メールアドレスが空文字の時、[Email] の行を送らない", async () => {
-    mockPost.mockResolvedValue({ status: 200 });
+    mockFetch.mockResolvedValue(slackResponse({ ok: true }));
 
     await handler({ auth: { uid: "user-1" }, data: { content: "要望", emailAddress: "" } });
 
-    expect(mockPost.mock.calls[0][1].text).toBe(
+    expect(postedBody().text).toBe(
       ["💡 新規機能要望", "", "[UserID] user-1", "━━━━━━━━━━━━━━━━━━━━", "内容:", "要望", "━━━━━━━━━━━━━━━━━━━━"].join("\n")
     );
   });
 
   it("内容のメンション・リンクの記法を Slack の制御構文として解釈させないようエスケープして送る", async () => {
-    mockPost.mockResolvedValue({ status: 200 });
+    mockFetch.mockResolvedValue(slackResponse({ ok: true }));
 
     await handler({ auth: { uid: "user-1" }, data: { content: "<!channel> A&B <https://example.com|x>" } });
 
-    expect(mockPost.mock.calls[0][1].text).toContain("&lt;!channel&gt; A&amp;B &lt;https://example.com|x&gt;");
+    expect(postedBody().text).toContain("&lt;!channel&gt; A&amp;B &lt;https://example.com|x&gt;");
   });
 
   it("絵文字だけで 5000 文字の本文は、アプリの文字数の数え方と同じく上限内として受け付ける", async () => {
-    mockPost.mockResolvedValue({ status: 200 });
+    mockFetch.mockResolvedValue(slackResponse({ ok: true }));
 
     const response = await handler({ auth: { uid: "user-1" }, data: { content: "😀".repeat(5000) } });
 
@@ -95,11 +109,11 @@ describe("submitFeatureRequest", () => {
     const response = await handler({ auth: { uid: "user-1" }, data: { content: "あ".repeat(5001) } });
 
     expect(response.statusCode).toBe(400);
-    expect(mockPost).not.toHaveBeenCalled();
+    expect(mockFetch).not.toHaveBeenCalled();
   });
 
   it("アプリの判定を通るメールアドレス (末尾が 1 文字) は受け付ける", async () => {
-    mockPost.mockResolvedValue({ status: 200 });
+    mockFetch.mockResolvedValue(slackResponse({ ok: true }));
 
     const response = await handler({ auth: { uid: "user-1" }, data: { content: "要望", emailAddress: "a@b.c" } });
 
@@ -116,18 +130,18 @@ describe("submitFeatureRequest", () => {
     const response = await handler({ auth: null, data: { content: "要望" } });
 
     expect(response.statusCode).toBe(401);
-    expect(mockPost).not.toHaveBeenCalled();
+    expect(mockFetch).not.toHaveBeenCalled();
   });
 
   it("内容が空の時、Slack に送らず 400 を返す", async () => {
     const response = await handler({ auth: { uid: "user-1" }, data: { content: "" } });
 
     expect(response.statusCode).toBe(400);
-    expect(mockPost).not.toHaveBeenCalled();
+    expect(mockFetch).not.toHaveBeenCalled();
   });
 
   it("Slack への送信に失敗した時、エラーチャンネルへ通知して 500 を返す", async () => {
-    mockPost.mockRejectedValue(new Error("webhook down"));
+    mockFetch.mockRejectedValue(new Error("webhook down"));
 
     const response = await handler({ auth: { uid: "user-1" }, data: { content: "要望" } });
 
@@ -135,8 +149,29 @@ describe("submitFeatureRequest", () => {
     expect(mockReport).toHaveBeenCalledWith("user-1", "submitFeatureRequest", expect.any(Error));
   });
 
+  it("Slack が ok: false を返した時 (bot がチャンネルにいない等)、エラーチャンネルへ通知して 500 を返す", async () => {
+    mockFetch.mockResolvedValue(slackResponse({ ok: false, error: "not_in_channel" }));
+
+    expect(await handler({ auth: { uid: "user-1" }, data: { content: "要望" } })).toEqual({
+      result: "NG",
+      statusCode: 500,
+      error: { message: "Slack chat.postMessage に失敗しました (設定を直すまで再試行しない): not_in_channel" },
+    });
+    expect(mockReport).toHaveBeenCalledWith("user-1", "submitFeatureRequest", expect.any(Error));
+  });
+
+  it("Slack が HTTP のエラーを返した時、500 を返す", async () => {
+    mockFetch.mockResolvedValue(slackResponse({ ok: false }, 503));
+
+    expect(await handler({ auth: { uid: "user-1" }, data: { content: "要望" } })).toEqual({
+      result: "NG",
+      statusCode: 500,
+      error: { message: "Slack chat.postMessage に失敗しました: HTTP 503" },
+    });
+  });
+
   it("エラーチャンネルへの通知も失敗した時も、500 を返す", async () => {
-    mockPost.mockRejectedValue(new Error("webhook down"));
+    mockFetch.mockRejectedValue(new Error("webhook down"));
     mockReport.mockRejectedValue(new Error("report down"));
 
     const response = await handler({ auth: { uid: "user-1" }, data: { content: "要望" } });
@@ -146,7 +181,7 @@ describe("submitFeatureRequest", () => {
 
   it("エラーチャンネルへの通知が応答しない時も、10 秒で待つのをやめて 500 を返す", async () => {
     jest.useFakeTimers();
-    mockPost.mockRejectedValue(new Error("webhook down"));
+    mockFetch.mockRejectedValue(new Error("webhook down"));
     mockReport.mockReturnValue(new Promise(() => undefined));
 
     const responsePromise = handler({ auth: { uid: "user-1" }, data: { content: "要望" } });
