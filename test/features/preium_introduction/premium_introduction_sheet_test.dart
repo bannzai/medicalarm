@@ -182,6 +182,8 @@ void main() {
       expect(find.byType(RetryPage), findsOneWidget);
       expect(find.byType(CloseButton), findsOneWidget);
       expect(find.textContaining('offerings failed'), findsOneWidget);
+      // エラーの文字列が画面からあふれず、再試行のボタンを押せる
+      expect(find.text(L.retry).hitTestable(), findsOneWidget);
 
       await tester.tap(find.byType(CloseButton));
       await tester.pumpAndSettle();
