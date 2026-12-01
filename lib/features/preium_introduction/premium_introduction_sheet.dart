@@ -40,12 +40,12 @@ class PremiumIntroductionSheet extends HookConsumerWidget {
       // 再試行・unmount 時に cancel されるため、破棄済みの ValueNotifier へ書き込まない
       return Timer(loadingTimeout, () => loadingTimedOut.value = true).cancel;
     }, [retryCount.value]);
-    final values = groupAsyncValues2(first: customerInfo, second: offerings);
-    // 表示に要る値が揃わないまま待っても揃わない理由。Crashlytics に記録し、利用者には閉じる・再試行できる画面を出す。null は揃ったか、まだ待つ状態
-    final loadFailureCause = switch (values) {
-      AsyncData(:final value) when monthlyPackage == null || annualPackage == null =>
+    final customerInfoAndOfferings = groupAsyncValues2(first: customerInfo, second: offerings);
+    // 表示に要る値が揃わないまま待っても揃わない理由。開発者向けの診断なので Crashlytics にだけ記録し、利用者には閉じる・再試行できる画面を出す。null は揃ったか、まだ待つ状態
+    final loadFailureCause = switch (customerInfoAndOfferings) {
+      AsyncData(value: (final loadedCustomerInfo, final loadedOfferings)) when monthlyPackage == null || annualPackage == null =>
         'packages not found: monthly=${monthlyPackage != null}, annual=${annualPackage != null}, '
-            'offering=${value.$1.currentOfferingType.identifier}, offerings=${value.$2.all.keys.join(',')}',
+            'offering=${loadedCustomerInfo.currentOfferingType.identifier}, offerings=${loadedOfferings.all.keys.join(',')}',
       AsyncLoading() when loadingTimedOut.value =>
         'loading over ${loadingTimeout.inSeconds}s: ${[if (customerInfo.isLoading) 'customerInfo', if (offerings.isLoading) 'offerings'].join(', ')}',
       _ => null,
@@ -64,8 +64,9 @@ class PremiumIntroductionSheet extends HookConsumerWidget {
         ref.invalidate(customerInfoProvider);
         ref.invalidate(offeringsProvider);
       },
-      child: values.when(
-        data: (data) {
+      child: customerInfoAndOfferings.when(
+        data: (customerInfoAndOfferings) {
+          final (loadedCustomerInfo, loadedOfferings) = customerInfoAndOfferings;
           if (loadFailureCause != null) {
             return _LoadFailurePage(exception: FormatException(L.purchaseErrorProductUnavailable));
           }
@@ -73,13 +74,12 @@ class PremiumIntroductionSheet extends HookConsumerWidget {
             initialChildSize: 1,
             minChildSize: 1,
             builder: (context, scrollController) {
-              return _Body(customerInfo: data.$1, offerings: data.$2, scrollController: scrollController);
+              return _Body(customerInfo: loadedCustomerInfo, offerings: loadedOfferings, scrollController: scrollController);
             },
           );
         },
         error: (error, stackTrace) => _LoadFailurePage(exception: error),
-        loading: () =>
-            loadFailureCause != null ? _LoadFailurePage(exception: FormatException(L.purchaseErrorTimeout(loadFailureCause))) : const IndicatorPage(),
+        loading: () => loadFailureCause != null ? _LoadFailurePage(exception: FormatException(L.purchaseErrorTimeout(''))) : const IndicatorPage(),
       ),
     );
   }

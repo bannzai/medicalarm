@@ -8,6 +8,7 @@ import 'package:medicalarm/components/loading/indicator.dart';
 import 'package:medicalarm/components/premium/premium_features.dart';
 import 'package:medicalarm/components/retry/page.dart';
 import 'package:medicalarm/components/sheet/full_screen_modal_bottom_sheet.dart';
+import 'package:medicalarm/features/localization/l.dart';
 import 'package:medicalarm/features/preium_introduction/premium_introduction_sheet.dart';
 import 'package:medicalarm/utils/analytics/error.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
@@ -137,9 +138,72 @@ void main() {
       expect(find.byType(CloseButton), findsOneWidget);
       expect(_recordedErrorMessages(recordingErrorLogger), [allOf(contains('offerings'), isNot(contains('customerInfo')))]);
     });
+    testWidgets('再試行すると待ち時間を数え直し、スピナーに戻ってから上限を過ぎるとまた失敗の画面を出す', (tester) async {
+      await openSheet(
+        tester,
+        overrides: [
+          customerInfoProvider.overrideWith((ref) => StreamController<CustomerInfo>().stream),
+          offeringsProvider.overrideWith((ref) => Completer<Offerings>().future),
+        ],
+      );
+      await tester.pump(PremiumIntroductionSheet.loadingTimeout);
+      await tester.pump();
+      expect(find.byType(RetryPage), findsOneWidget);
+
+      await tester.tap(find.text(L.retry));
+      await tester.pump();
+      // 再試行の直後は、待ち時間を数え直してスピナーに戻る
+      expect(find.byType(IndicatorPage), findsOneWidget);
+      expect(find.byType(RetryPage), findsNothing);
+
+      // 数え直した上限の直前まではスピナーのまま
+      await tester.pump(PremiumIntroductionSheet.loadingTimeout - const Duration(seconds: 2));
+      expect(find.byType(IndicatorPage), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump();
+      expect(find.byType(RetryPage), findsOneWidget);
+      expect(find.byType(CloseButton), findsOneWidget);
+    });
+
+    testWidgets('offerings の読み込みがエラーになった時は、待たずに閉じる・再試行できる画面を出す', (tester) async {
+      await openSheet(
+        tester,
+        overrides: [
+          customerInfoProvider.overrideWith((ref) => Stream.value(_buildFreeCustomerInfo())),
+          offeringsProvider.overrideWith((ref) => Future<Offerings>.error(Exception('offerings failed'))),
+        ],
+      );
+      await tester.pump();
+
+      expect(find.byType(IndicatorPage), findsNothing);
+      expect(find.byType(RetryPage), findsOneWidget);
+      expect(find.byType(CloseButton), findsOneWidget);
+      expect(find.textContaining('offerings failed'), findsOneWidget);
+
+      await tester.tap(find.byType(CloseButton));
+      await tester.pumpAndSettle();
+      expect(find.text('open'), findsOneWidget);
+    });
   });
 
   group('PremiumIntroductionSheet の料金プランが揃わない時', () {
+    testWidgets('読み込みは終わったが月額のプランが無い時も、待たずに閉じる・再試行できる画面を出して原因を記録する', (tester) async {
+      await openSheet(
+        tester,
+        overrides: [
+          customerInfoProvider.overrideWith((ref) => Stream.value(_buildFreeCustomerInfo())),
+          offeringsProvider.overrideWith((ref) => Future.value(_buildOfferings(availablePackages: [_buildPackage(packageType: PackageType.annual)]))),
+        ],
+      );
+      await tester.pump();
+
+      expect(find.byType(IndicatorPage), findsNothing);
+      expect(find.byType(RetryPage), findsOneWidget);
+      expect(find.byType(CloseButton), findsOneWidget);
+      expect(_recordedErrorMessages(recordingErrorLogger), [allOf(contains('monthly=false'), contains('annual=true'))]);
+    });
+
     testWidgets('読み込みは終わったが年額のプランが無い時は、待たずに閉じる・再試行できる画面を出して原因を記録する', (tester) async {
       await openSheet(
         tester,
