@@ -1,13 +1,9 @@
 import functions = require("firebase-functions");
 import { onCall } from "firebase-functions/v2/https";
-import { defineSecret } from "firebase-functions/params";
-import axios from "axios";
 import { z } from "zod";
 import { OnCallResponse } from "../../core/response";
 import { report } from "../../core/slack";
-
-/** 機能要望通知用 Slack Incoming Webhook の URL。チャンネルは URL 側で固定されるため Channel ID は不要。 */
-const slackWebhookUrlSecret = defineSecret("SLACK_FEATURE_REQUEST_WEBHOOK_URL");
+import { postToSlack, SLACK_BOT_TOKEN } from "../../lib/crashlyticsAlert";
 
 /** 本文の文字数の上限。アプリのフォーム (lib/features/feature_request/page.dart の maxLength) と同じ値にする。 */
 const contentMaxLength = 5000;
@@ -66,7 +62,7 @@ module.exports = onCall(
     // Firestore を読まず Slack への HTTP 送信 1 回だけの処理のため、他の関数 (1GiB) より小さい Cloud Functions の既定値で足りる
     memory: "256MiB",
     region: "asia-northeast1",
-    secrets: [slackWebhookUrlSecret],
+    secrets: [SLACK_BOT_TOKEN],
   },
   async (req): Promise<OnCallResponse> => {
     const userID = req.auth?.uid;
@@ -97,8 +93,7 @@ module.exports = onCall(
     lines.push("━━━━━━━━━━━━━━━━━━━━", "内容:", escapeSlackText(content), "━━━━━━━━━━━━━━━━━━━━");
 
     try {
-      // Slack が応答しない時に関数の既定のタイムアウト (60 秒) まで待たないよう、Incoming Webhook の通常の応答 (1 秒未満) に十分な余裕を持たせた 10 秒で切る
-      await axios.post(slackWebhookUrlSecret.value(), { text: lines.join("\n") }, { timeout: 10000 });
+      await postToSlack(lines.join("\n"));
       functions.logger.info("feature request notified", { userID });
       return { result: "OK", statusCode: 200, data: { ok: true } };
     } catch (error) {

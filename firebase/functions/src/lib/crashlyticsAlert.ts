@@ -29,7 +29,7 @@ import type {
 export const CRASHLYTICS_SLACK_CHANNEL = "#medicalarm-notification";
 
 /** slack-notification-setup skill の通知 bot の bot token (chat:write)。Secret Manager から起動時に読む */
-const SLACK_BOT_TOKEN = defineSecret("SLACK_BOT_TOKEN");
+export const SLACK_BOT_TOKEN = defineSecret("SLACK_BOT_TOKEN");
 
 /**
  * 3 つの関数に共通のオプション。region を省略すると firebase-functions の global options (無ければ us-east1) になる。
@@ -135,7 +135,7 @@ export class SlackPermanentError extends Error {}
  * Slack Web API の chat.postMessage で 1 件投稿する。
  * 一時的な失敗 (レート制限・5xx・タイムアウト・ネットワーク) は Error、設定起因の失敗は SlackPermanentError にする
  */
-async function postToSlack(text: string): Promise<void> {
+export async function postToSlack(text: string): Promise<void> {
   const response = await fetch("https://slack.com/api/chat.postMessage", {
     method: "POST",
     headers: {
