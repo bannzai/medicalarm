@@ -92,6 +92,92 @@ void main() {
     });
   });
 
+  // 匿名サインインが例外を出さずに返らない時も、スピナーのまま止まらず再試行の画面から抜けられる (#618)。
+  group('SignInResolver の匿名サインインが返らない時', () {
+    late _RecordingErrorLogger recordingErrorLogger;
+
+    setUp(() {
+      final originalErrorLogger = errorLogger;
+      recordingErrorLogger = _RecordingErrorLogger();
+      errorLogger = recordingErrorLogger;
+      addTearDown(() => errorLogger = originalErrorLogger);
+    });
+
+    testWidgets('signInAnonymously が返らなくても、時間切れの直前まではスピナーのまま何も記録しない', (tester) async {
+      final firebaseAuth = MockFirebaseAuth();
+      when(firebaseAuth.signInAnonymously()).thenAnswer((_) => Completer<UserCredential>().future);
+
+      await _pumpSignInResolver(tester, firebaseAuth: firebaseAuth);
+      await tester.pump(signInAnonymouslyTimeout - const Duration(milliseconds: 1));
+
+      expect(find.byType(IndicatorPage), findsOneWidget);
+      expect(find.byType(RetryPage), findsNothing);
+      expect(recordingErrorLogger.recordedErrors, isEmpty);
+
+      // 時間切れのタイマーを発火させてから終える (残ったタイマーでテストが落ちないように)
+      await tester.pump(const Duration(milliseconds: 1));
+      await tester.pump();
+    });
+
+    testWidgets('signInAnonymously が時間切れまで返らないと、再試行の画面を出して時間切れを記録する', (tester) async {
+      final firebaseAuth = MockFirebaseAuth();
+      when(firebaseAuth.signInAnonymously()).thenAnswer((_) => Completer<UserCredential>().future);
+
+      await _pumpSignInResolver(tester, firebaseAuth: firebaseAuth);
+      await tester.pump(signInAnonymouslyTimeout);
+      await tester.pump();
+
+      expect(find.byType(RetryPage), findsOneWidget);
+      expect(find.byType(IndicatorPage), findsNothing);
+      expect(recordingErrorLogger.recordedErrors, [isA<TimeoutException>()]);
+      verify(firebaseAuth.signInAnonymously()).called(1);
+    });
+
+    testWidgets('時間切れの後に再試行を押すと匿名サインインをやり直し、成功すれば先の画面を描画する', (tester) async {
+      final firebaseAuth = MockFirebaseAuth();
+      final user = MockUser();
+      when(user.uid).thenReturn('anonymous-user');
+      final userCredential = MockUserCredential();
+      when(userCredential.user).thenReturn(user);
+      var signInCallCount = 0;
+      when(firebaseAuth.signInAnonymously()).thenAnswer((_) {
+        signInCallCount++;
+        if (signInCallCount == 1) {
+          return Completer<UserCredential>().future;
+        }
+        return Future.value(userCredential);
+      });
+
+      await _pumpSignInResolver(tester, firebaseAuth: firebaseAuth);
+      await tester.pump(signInAnonymouslyTimeout);
+      await tester.pump();
+      expect(find.byType(RetryPage), findsOneWidget);
+      expect(signInCallCount, 1);
+
+      await tester.tap(find.text(L.retry));
+      await tester.pump();
+      await tester.pump();
+
+      expect(signInCallCount, 2);
+      expect(find.byType(RetryPage), findsNothing);
+      expect(find.text('signed-in: anonymous-user'), findsOneWidget);
+      expect(recordingErrorLogger.recordedErrors, [isA<TimeoutException>()]);
+    });
+
+    testWidgets('返らないまま破棄された後に時間切れになっても、時間切れを記録せず例外も出ない', (tester) async {
+      final firebaseAuth = MockFirebaseAuth();
+      when(firebaseAuth.signInAnonymously()).thenAnswer((_) => Completer<UserCredential>().future);
+
+      await _pumpSignInResolver(tester, firebaseAuth: firebaseAuth);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(signInAnonymouslyTimeout);
+      await tester.pump();
+
+      expect(recordingErrorLogger.recordedErrors, isEmpty);
+      expect(tester.takeException(), isNull);
+    });
+  });
+
   // サインインの成功で AuthResolver が先の画面へ切り替えると、signInAnonymously の完了前に SignInResolver が破棄される。
   // 破棄後の完了・失敗を、サインインの失敗として記録したり破棄済みの状態へ書き込んだりしない。
   group('SignInResolver が匿名サインインの完了前に破棄された時', () {
@@ -122,17 +208,20 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('破棄の後にサインインが失敗しても、破棄済みの状態へ書き込まない', (tester) async {
+    // 破棄の後に記録しないのは時間切れだけ (#618)。時間切れでない失敗は、破棄の後でも従来どおり記録する
+    testWidgets('破棄の後にサインインが時間切れでない理由で失敗しても、破棄済みの状態へ書き込まず、失敗は記録する', (tester) async {
       final firebaseAuth = MockFirebaseAuth();
       final signInCompleter = Completer<UserCredential>();
       when(firebaseAuth.signInAnonymously()).thenAnswer((_) => signInCompleter.future);
+      final signInException = FirebaseAuthException(code: 'network-request-failed');
 
       await _pumpSignInResolver(tester, firebaseAuth: firebaseAuth);
       await tester.pumpWidget(const SizedBox());
-      signInCompleter.completeError(FirebaseAuthException(code: 'network-request-failed'));
+      signInCompleter.completeError(signInException);
       await tester.pump();
 
       expect(tester.takeException(), isNull);
+      expect(recordingErrorLogger.recordedErrors, [signInException]);
     });
   });
 
