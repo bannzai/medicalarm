@@ -119,6 +119,7 @@ describe("submitFeatureRequest", () => {
     ["公開チャンネル", slackResponse({ ok: true, channel: { is_private: false } })],
     ["is_private の無い応答", slackResponse({ ok: true, channel: {} })],
     ["scope の不足 (missing_scope)", slackResponse({ ok: false, error: "missing_scope" })],
+    ["ok が false の応答 (channel.is_private は true)", slackResponse({ ok: false, error: "missing_scope", channel: { is_private: true } })],
     ["HTTP のエラー", slackResponse({ ok: true, channel: { is_private: true } }, 503)],
   ])("投稿先が非公開と確かめられない時 (%s)、要望を Slack に投稿せずエラーチャンネルへ通知して 500 を返す", async (_label, conversationsInfo) => {
     mockSlack({ postMessage: slackResponse({ ok: true }), conversationsInfo });
