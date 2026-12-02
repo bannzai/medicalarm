@@ -4,7 +4,7 @@ import { z } from "zod";
 import { OnCallResponse } from "../../core/response";
 import { report } from "../../core/slack";
 // 通知 bot での Slack への投稿は lib/crashlyticsAlert の 1 か所にまとめている (同じ bot token・同じ #medicalarm-notification に送る)
-import { postToSlack, SLACK_BOT_TOKEN } from "../../lib/crashlyticsAlert";
+import { CRASHLYTICS_SLACK_CHANNEL, postToSlack, SLACK_BOT_TOKEN, SLACK_REQUEST_TIMEOUT_MS } from "../../lib/crashlyticsAlert";
 
 /** 本文の文字数の上限。アプリのフォーム (lib/features/feature_request/page.dart の maxLength) と同じ値にする。 */
 const contentMaxLength = 5000;
@@ -58,9 +58,24 @@ function escapeSlackText(text: string): string {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+/**
+ * 投稿先の CRASHLYTICS_SLACK_CHANNEL が非公開チャンネルだと conversations.info で確かめられた時だけ true を返す。
+ * 要望の本文・メールアドレス・利用者の ID を、ワークスペースの参加者なら誰でも入って読める公開チャンネルへ送らないために使う。
+ * 公開チャンネル・scope の不足 (missing_scope)・HTTP のエラーなど、非公開と確かめられない時はすべて false にする
+ * (https://docs.slack.dev/reference/methods/conversations.info 。応答の channel.is_private で判定する)。
+ */
+async function isSlackChannelPrivate(): Promise<boolean> {
+  const response = await fetch(`https://slack.com/api/conversations.info?channel=${CRASHLYTICS_SLACK_CHANNEL}`, {
+    headers: { authorization: `Bearer ${SLACK_BOT_TOKEN.value()}` },
+    signal: AbortSignal.timeout(SLACK_REQUEST_TIMEOUT_MS),
+  });
+  const body = (await response.json().catch(() => ({}))) as { ok?: boolean; channel?: { is_private?: boolean } };
+  return response.ok && body.ok === true && body.channel?.is_private === true;
+}
+
 module.exports = onCall(
   {
-    // Firestore を読まず Slack への HTTP 送信 1 回だけの処理のため、他の関数 (1GiB) より小さい Cloud Functions の既定値で足りる
+    // Firestore を読まず Slack への HTTP の要求 2 回 (conversations.info と chat.postMessage) だけの処理のため、他の関数 (1GiB) より小さい Cloud Functions の既定値で足りる
     memory: "256MiB",
     region: "asia-northeast1",
     secrets: [SLACK_BOT_TOKEN],
@@ -94,6 +109,9 @@ module.exports = onCall(
     lines.push("━━━━━━━━━━━━━━━━━━━━", "内容:", escapeSlackText(content), "━━━━━━━━━━━━━━━━━━━━");
 
     try {
+      if (!(await isSlackChannelPrivate())) {
+        throw new Error(`Slack の送り先 ${CRASHLYTICS_SLACK_CHANNEL} が非公開チャンネルだと確かめられないため、機能要望を送りませんでした`);
+      }
       await postToSlack(lines.join("\n"));
       functions.logger.info("feature request notified", { userID });
       return { result: "OK", statusCode: 200, data: { ok: true } };
