@@ -359,23 +359,22 @@ void main() {
   group('fetchMaintenanceState', () {
     test('client を渡さずに時間切れになった時は、自分で作った client を閉じて、メンテナンス中でない状態を返す', () async {
       final unansweredClient = UnansweredClient();
-      final maintenanceState = await http.runWithClient(
-        () => fetchMaintenanceState(stateURL, timeout: const Duration(milliseconds: 10)),
-        () => unansweredClient,
+      expect(
+        (await http.runWithClient(
+          () => fetchMaintenanceState(stateURL, timeout: const Duration(milliseconds: 10)),
+          () => unansweredClient,
+        )).maintenance,
+        false,
       );
-
       expect(unansweredClient.requestedURLs, [stateURL]);
       expect(unansweredClient.closed, true);
-      expect(maintenanceState.maintenance, false);
     });
 
     test('client を渡された時は、時間切れになってもその client を閉じない (渡した側が使い続けるため)', () async {
       final unansweredClient = UnansweredClient();
-      final maintenanceState = await fetchMaintenanceState(stateURL, client: unansweredClient, timeout: const Duration(milliseconds: 10));
-
+      expect((await fetchMaintenanceState(stateURL, client: unansweredClient, timeout: const Duration(milliseconds: 10))).maintenance, false);
       expect(unansweredClient.requestedURLs, [stateURL]);
       expect(unansweredClient.closed, false);
-      expect(maintenanceState.maintenance, false);
     });
   });
 
