@@ -31,7 +31,7 @@ import type {
  */
 export const CRASHLYTICS_SLACK_CHANNEL = "C0C0LRV6CHX";
 
-/** slack-notification-setup skill の通知 bot の bot token (chat:write)。Secret Manager から起動時に読む。postToSlack を使う関数は secrets にこれを渡す */
+/** slack-notification-setup skill の通知 bot の bot token。postToSlack の投稿に chat:write、機能要望の送り先の確かめ (conversations.info) に channels:read か groups:read が要る (https://docs.slack.dev/reference/methods/conversations.info の bot token の scope)。Secret Manager から起動時に読む。postToSlack を使う関数は secrets にこれを渡す */
 export const SLACK_BOT_TOKEN = defineSecret("SLACK_BOT_TOKEN");
 
 /**

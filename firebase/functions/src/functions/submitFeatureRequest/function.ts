@@ -75,7 +75,7 @@ async function isSlackChannelPrivate(): Promise<boolean> {
 
 module.exports = onCall(
   {
-    // Firestore を読まず Slack への HTTP 送信 1 回だけの処理のため、他の関数 (1GiB) より小さい Cloud Functions の既定値で足りる
+    // Firestore を読まず Slack への HTTP の要求 2 回 (conversations.info と chat.postMessage) だけの処理のため、他の関数 (1GiB) より小さい Cloud Functions の既定値で足りる
     memory: "256MiB",
     region: "asia-northeast1",
     secrets: [SLACK_BOT_TOKEN],
