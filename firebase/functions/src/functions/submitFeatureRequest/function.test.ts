@@ -142,6 +142,7 @@ describe("submitFeatureRequest", () => {
       error: { message: "network down" },
     });
     expect(postMessageCallCount()).toBe(0);
+    expect(mockReport).toHaveBeenCalledWith("user-1", "submitFeatureRequest", expect.any(Error));
   });
 
   it("メールアドレスが空文字の時、[Email] の行を送らない", async () => {
