@@ -25,9 +25,11 @@ import type {
  * 投稿先の Slack チャンネル。slack-notification-setup skill の規約で作った「サービス名-notification」。
  * Crashlytics のアラートは Firebase が起動しテスト用の引数を渡せないため、実行中のプロジェクトを問わず本番のチャンネルに送る
  * (規約: bannzai/castle の home/.claude/documents/rules/slack-test-notification-channel.md)。
- * postToSlack の投稿先で、機能要望 (functions/submitFeatureRequest) も同じチャンネルに送る (本番のプロジェクト medicalarm-prod だけで動く)
+ * postToSlack の投稿先で、機能要望 (functions/submitFeatureRequest) も同じチャンネルに送る (本番のプロジェクト medicalarm-prod だけで動く)。
+ * #medicalarm-notification のチャンネル ID。機能要望が投稿の前に conversations.info で非公開かを確かめ、conversations.info は
+ * チャンネル名ではなく ID だけを受け付けるため、確かめる先と投稿先を同じ値にするよう ID で持つ
  */
-export const CRASHLYTICS_SLACK_CHANNEL = "#medicalarm-notification";
+export const CRASHLYTICS_SLACK_CHANNEL = "C0C0LRV6CHX";
 
 /** slack-notification-setup skill の通知 bot の bot token (chat:write)。Secret Manager から起動時に読む。postToSlack を使う関数は secrets にこれを渡す */
 export const SLACK_BOT_TOKEN = defineSecret("SLACK_BOT_TOKEN");
@@ -41,7 +43,7 @@ export const SLACK_BOT_TOKEN = defineSecret("SLACK_BOT_TOKEN");
 const FUNCTION_OPTIONS = { secrets: [SLACK_BOT_TOKEN], retry: true };
 
 /** Slack API の応答は通常 1 秒以内のため、停滞の検知には 10 秒あれば足りる */
-const SLACK_REQUEST_TIMEOUT_MS = 10_000;
+export const SLACK_REQUEST_TIMEOUT_MS = 10_000;
 
 export type CrashlyticsAlertKind = "newFatalIssue" | "regression" | "velocity";
 
