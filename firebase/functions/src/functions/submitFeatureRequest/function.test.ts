@@ -70,6 +70,7 @@ describe("submitFeatureRequest", () => {
   beforeEach(() => {
     mockFetch.mockReset();
     mockReport.mockReset();
+    jest.requireMock("firebase-functions").logger.error.mockClear();
   });
 
   it("全項目を指定した時、Slack に区切り線で囲んだ内容と付帯情報を送る", async () => {
@@ -127,10 +128,17 @@ describe("submitFeatureRequest", () => {
     expect(await handler({ auth: { uid: "user-1" }, data: { content: "要望", emailAddress: "test@example.com" } })).toEqual({
       result: "NG",
       statusCode: 500,
-      error: { message: "Slack の送り先 C0C0LRV6CHX が非公開チャンネルだと確かめられないため、機能要望を送りませんでした" },
+      error: { message: "機能要望を送れませんでした" },
     });
     expect(postMessageCallCount()).toBe(0);
     expect(mockReport).toHaveBeenCalledWith("user-1", "submitFeatureRequest", expect.any(Error));
+    // 送れなかった理由の詳細 (送り先のチャンネル ID) は画面に出さず、ログとエラーチャンネルへの通知にだけ残す
+    const detailMessage = "Slack の送り先 C0C0LRV6CHX が非公開チャンネルだと確かめられないため、機能要望を送りませんでした";
+    expect(jest.requireMock("firebase-functions").logger.error).toHaveBeenCalledWith(
+      "slack post failed",
+      expect.objectContaining({ message: detailMessage })
+    );
+    expect(mockReport.mock.calls[0][2].message).toBe(detailMessage);
   });
 
   it("conversations.info への通信が失敗した時、要望を Slack に投稿せず 500 を返す", async () => {
@@ -139,7 +147,7 @@ describe("submitFeatureRequest", () => {
     expect(await handler({ auth: { uid: "user-1" }, data: { content: "要望" } })).toEqual({
       result: "NG",
       statusCode: 500,
-      error: { message: "network down" },
+      error: { message: "機能要望を送れませんでした" },
     });
     expect(postMessageCallCount()).toBe(0);
     expect(mockReport).toHaveBeenCalledWith("user-1", "submitFeatureRequest", expect.any(Error));
@@ -211,7 +219,7 @@ describe("submitFeatureRequest", () => {
 
     const response = await handler({ auth: { uid: "user-1" }, data: { content: "要望" } });
 
-    expect(response).toEqual({ result: "NG", statusCode: 500, error: { message: "webhook down" } });
+    expect(response).toEqual({ result: "NG", statusCode: 500, error: { message: "機能要望を送れませんでした" } });
     expect(mockReport).toHaveBeenCalledWith("user-1", "submitFeatureRequest", expect.any(Error));
   });
 
@@ -221,9 +229,10 @@ describe("submitFeatureRequest", () => {
     expect(await handler({ auth: { uid: "user-1" }, data: { content: "要望" } })).toEqual({
       result: "NG",
       statusCode: 500,
-      error: { message: "Slack chat.postMessage に失敗しました (設定を直すまで再試行しない): not_in_channel" },
+      error: { message: "機能要望を送れませんでした" },
     });
-    expect(mockReport).toHaveBeenCalledWith("user-1", "submitFeatureRequest", expect.any(Error));
+    // Slack の API のエラーは画面に出さず、エラーチャンネルへの通知にだけ残す
+    expect(mockReport.mock.calls[0][2].message).toBe("Slack chat.postMessage に失敗しました (設定を直すまで再試行しない): not_in_channel");
   });
 
   it("Slack が HTTP のエラーを返した時、500 を返す", async () => {
@@ -232,7 +241,7 @@ describe("submitFeatureRequest", () => {
     expect(await handler({ auth: { uid: "user-1" }, data: { content: "要望" } })).toEqual({
       result: "NG",
       statusCode: 500,
-      error: { message: "Slack chat.postMessage に失敗しました: HTTP 503" },
+      error: { message: "機能要望を送れませんでした" },
     });
   });
 
@@ -242,7 +251,7 @@ describe("submitFeatureRequest", () => {
 
     const response = await handler({ auth: { uid: "user-1" }, data: { content: "要望" } });
 
-    expect(response).toEqual({ result: "NG", statusCode: 500, error: { message: "webhook down" } });
+    expect(response).toEqual({ result: "NG", statusCode: 500, error: { message: "機能要望を送れませんでした" } });
   });
 
   it("エラーチャンネルへの通知が応答しない時も、10 秒で待つのをやめて 500 を返す", async () => {
@@ -253,7 +262,7 @@ describe("submitFeatureRequest", () => {
     const responsePromise = handler({ auth: { uid: "user-1" }, data: { content: "要望" } });
     await jest.advanceTimersByTimeAsync(10000);
 
-    expect(await responsePromise).toEqual({ result: "NG", statusCode: 500, error: { message: "webhook down" } });
+    expect(await responsePromise).toEqual({ result: "NG", statusCode: 500, error: { message: "機能要望を送れませんでした" } });
     jest.useRealTimers();
   });
 });

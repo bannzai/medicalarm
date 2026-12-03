@@ -131,9 +131,9 @@ module.exports = onCall(
       return {
         result: "NG",
         statusCode: 500,
-        error: {
-          message: error instanceof Error ? error.message : String(error),
-        },
+        // 送れなかった理由 (Slack のチャンネル ID・API のエラー) は利用者の行動に関係しないため画面に出さず、
+        // 上のログとエラーチャンネルへの通知 (report) にだけ残す
+        error: { message: "機能要望を送れませんでした" },
       };
     }
   }
