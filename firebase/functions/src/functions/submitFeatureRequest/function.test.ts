@@ -70,6 +70,7 @@ describe("submitFeatureRequest", () => {
   beforeEach(() => {
     mockFetch.mockReset();
     mockReport.mockReset();
+    jest.requireMock("firebase-functions").logger.error.mockClear();
   });
 
   it("全項目を指定した時、Slack に区切り線で囲んだ内容と付帯情報を送る", async () => {
@@ -131,10 +132,13 @@ describe("submitFeatureRequest", () => {
     });
     expect(postMessageCallCount()).toBe(0);
     expect(mockReport).toHaveBeenCalledWith("user-1", "submitFeatureRequest", expect.any(Error));
-    // 送れなかった理由の詳細 (送り先のチャンネル ID) は画面に出さず、エラーチャンネルへの通知にだけ残す
-    expect(mockReport.mock.calls[0][2].message).toBe(
-      "Slack の送り先 C0C0LRV6CHX が非公開チャンネルだと確かめられないため、機能要望を送りませんでした"
+    // 送れなかった理由の詳細 (送り先のチャンネル ID) は画面に出さず、ログとエラーチャンネルへの通知にだけ残す
+    const detailMessage = "Slack の送り先 C0C0LRV6CHX が非公開チャンネルだと確かめられないため、機能要望を送りませんでした";
+    expect(jest.requireMock("firebase-functions").logger.error).toHaveBeenCalledWith(
+      "slack post failed",
+      expect.objectContaining({ message: detailMessage })
     );
+    expect(mockReport.mock.calls[0][2].message).toBe(detailMessage);
   });
 
   it("conversations.info への通信が失敗した時、要望を Slack に投稿せず 500 を返す", async () => {
