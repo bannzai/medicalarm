@@ -110,7 +110,9 @@ module.exports = onCall(
 
     try {
       if (!(await isSlackChannelPrivate())) {
-        throw new Error(`Slack の送り先 ${CRASHLYTICS_SLACK_CHANNEL} が非公開チャンネルだと確かめられないため、機能要望を送りませんでした`);
+        // 送り先のチャンネル ID と非公開の確かめは利用者の行動に関係しないため、画面に出す文言には含めずログにだけ残す
+        functions.logger.error("feature request channel is not confirmed private", { channel: CRASHLYTICS_SLACK_CHANNEL });
+        throw new Error("機能要望を送れませんでした");
       }
       await postToSlack(lines.join("\n"));
       functions.logger.info("feature request notified", { userID });

@@ -127,7 +127,7 @@ describe("submitFeatureRequest", () => {
     expect(await handler({ auth: { uid: "user-1" }, data: { content: "要望", emailAddress: "test@example.com" } })).toEqual({
       result: "NG",
       statusCode: 500,
-      error: { message: "機能要望を送れませんでした。時間をおいてもう一度お試しください" },
+      error: { message: "機能要望を送れませんでした" },
     });
     expect(postMessageCallCount()).toBe(0);
     expect(mockReport).toHaveBeenCalledWith("user-1", "submitFeatureRequest", expect.any(Error));
