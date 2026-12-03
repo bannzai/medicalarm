@@ -127,10 +127,15 @@ describe("submitFeatureRequest", () => {
     expect(await handler({ auth: { uid: "user-1" }, data: { content: "要望", emailAddress: "test@example.com" } })).toEqual({
       result: "NG",
       statusCode: 500,
-      error: { message: "Slack の送り先 C0C0LRV6CHX が非公開チャンネルだと確かめられないため、機能要望を送りませんでした" },
+      error: { message: "機能要望を送れませんでした。時間をおいてもう一度お試しください" },
     });
     expect(postMessageCallCount()).toBe(0);
     expect(mockReport).toHaveBeenCalledWith("user-1", "submitFeatureRequest", expect.any(Error));
+    // 送れなかった理由の詳細 (送り先のチャンネル ID) は画面に出さず、ログにだけ残す
+    expect(jest.requireMock("firebase-functions").logger.error).toHaveBeenCalledWith(
+      "feature request channel is not confirmed private",
+      { channel: "C0C0LRV6CHX" }
+    );
   });
 
   it("conversations.info への通信が失敗した時、要望を Slack に投稿せず 500 を返す", async () => {
