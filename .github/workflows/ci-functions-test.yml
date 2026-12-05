@@ -43,3 +43,5 @@ jobs:
         run: npm run build
       - name: 単体テストを実行する
         run: npm test
+      - name: Emulator で関数を読み込み、callable を呼ぶ
+        run: bash scripts/emulator-smoke-test.sh

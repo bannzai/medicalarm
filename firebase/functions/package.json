@@ -11,7 +11,8 @@
     "start": "npm run shell",
     "deploy": "firebase deploy --only functions",
     "logs": "firebase functions:log",
-    "test": "jest"
+    "test": "jest",
+    "test:emulator": "npm run build && bash scripts/emulator-smoke-test.sh"
   },
   "engines": {
     "node": "22"
@@ -36,6 +37,7 @@
     "eslint-config-google": "^0.14.0",
     "eslint-plugin-import": "^2.32.0",
     "firebase-functions-test": "^3.5.0",
+    "firebase-tools": "^15.27.0",
     "jest": "^30.4.2",
     "ts-jest": "^29.4.12",
     "typescript": "^5.1.6"
