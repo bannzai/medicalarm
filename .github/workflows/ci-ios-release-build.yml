@@ -4,13 +4,10 @@
 # 実行するため、ログにその行が出たら失敗させる。
 name: CI iOS Release ビルド
 
+# この job は macOS の runner を 5 分以上使うため PR の push では動かさない。次の行の印がある workflow は、
+# auto-merge-pr.sh がマージの前に PR の head で起動して成功を確かめる (条件は元の pull_request の paths を写したもの)
+# dispatch-before-merge: paths=^(ios/|pubspec\.(yaml|lock)$|\.github/workflows/ci-ios-release-build\.yml$)
 on:
-  pull_request:
-    paths:
-      - "ios/**"
-      - "pubspec.yaml"
-      - "pubspec.lock"
-      - ".github/workflows/ci-ios-release-build.yml"
   workflow_dispatch:
 
 permissions:
