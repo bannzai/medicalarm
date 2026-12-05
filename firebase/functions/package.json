@@ -11,8 +11,7 @@
     "start": "npm run shell",
     "deploy": "firebase deploy --only functions",
     "logs": "firebase functions:log",
-    "test": "jest",
-    "test:emulator": "npm run build && bash scripts/emulator-smoke-test.sh"
+    "test": "jest"
   },
   "engines": {
     "node": "22"

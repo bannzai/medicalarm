@@ -9,6 +9,8 @@ set -euo pipefail
 functions_dir="$(cd "$(dirname "$0")/.." && pwd)"
 
 if [ "${1:-}" = "--call" ]; then
+  # emulators:exec は関数の読み込みを終えてから呼ぶため、応答は起動待ちを含まない。callable の初回の呼び出しの
+  # ワーカー起動を待てる長さとして、QA の再現スクリプト (run-20261203-030044-16956/check-create-group.sh) と同じ 40 秒にする。
   response="$(curl --max-time 40 -sS -H 'Content-Type: application/json' --data '{"data":{}}' \
     "http://127.0.0.1:5001/demo-medicalarm/asia-northeast1/createGroup")"
   echo "createGroup の応答: ${response}"
