@@ -43,3 +43,8 @@ jobs:
         run: npm run build
       - name: 単体テストを実行する
         run: npm test
+      - name: Emulator で関数を読み込み、callable を呼ぶ
+        # 関数を読み込めない時、Emulator は失敗を返さずに止まり続ける (firebase-tools 14.1.0 で job の 20 分の上限まで止まった)。
+        # 通る時は約 20 秒で終わる (2026-12-05 の run 47569747631 の実測) ため、待ちすぎずに落とす上限として 5 分にする。
+        timeout-minutes: 5
+        run: bash scripts/emulator-smoke-test.sh
