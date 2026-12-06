@@ -1,0 +1,28 @@
+# 準備用の helper。設定画面から DEBUG の「Local Notifications」行までスクロールし、予約中の通知の一覧画面へ遷移する。
+# 設定画面 (下のタブの「設定」) が出ている状態で呼び出す。
+# 遷移先の画面は root の Navigator に push されて下のタブを覆うため、「設定」のタブが見えなくなったことで遷移を確かめる。
+# 遷移を確かめずに続けると、タップがアプリで処理されなかった時 (#552) に、後続の通知 ID の assertNotVisible が設定画面のまま通ってしまう。
+# helpers/ 配下は `maestro test maestro/flows` の実行対象に含まれない (allow_notification.yaml の先頭コメントを参照)。
+appId: com.bannzai.medicalarm
+---
+- retry:
+    maxRetries: 3
+    commands:
+      # 遅れて処理された 1 回目のタップで遷移済みの時に、遷移先の画面でスクロールしないよう、設定画面が出ている間だけ操作する
+      - runFlow:
+          when:
+            visible: "(?s)設定.*"
+          commands:
+            # 2026-12-06 の nightly (#651) では、画面上部に OS の通知バナーが出ている間、Maestro が swipe の前に画面の静止を
+            # 約 16 秒待ち、既定の 20000ms の間に swipe が 1 回しか行われず、行がタブバーの手前まで届かずに落ちた。
+            # 通った回 (2026-12-05) は swipe 1 回・約 3 秒で届いている。静止待ちが長い回でも swipe を数回行えるよう 60000ms にする
+            - scrollUntilVisible:
+                element:
+                  text: "Local Notifications"
+                direction: DOWN
+                timeout: 60000
+            - tapOn: "Local Notifications"
+      # 画面遷移のアニメーションと一覧の読み込みに十分な長さとして、open_medicines_page.yaml と同じ 15000ms を使う
+      - extendedWaitUntil:
+          notVisible: "(?s)設定.*"
+          timeout: 15000

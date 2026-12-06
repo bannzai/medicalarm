@@ -1,0 +1,21 @@
+# TAP_TEXT のテキストをタップし、次の画面の NEXT_TEXT が見えるまでタップからやり直す helper。
+# CI の runner では、タップがアプリで処理されないまま tapOn が完了することがある (#552・#583・#651)。
+# 遅れて処理された 1 回目のタップで次の画面へ進んだ後に押す対象が無いまま失敗しないよう、TAP_TEXT が見えている間だけタップする。
+# 引数 (runFlow の env):
+#   TAP_TEXT: タップするテキスト
+#   NEXT_TEXT: タップが処理された後の画面に出るテキスト
+#   NEXT_TIMEOUT: NEXT_TEXT を待つミリ秒
+# helpers/ 配下は `maestro test maestro/flows` の実行対象に含まれない (allow_notification.yaml の先頭コメントを参照)。
+appId: com.bannzai.medicalarm
+---
+- retry:
+    maxRetries: 3
+    commands:
+      - runFlow:
+          when:
+            visible: ${TAP_TEXT}
+          commands:
+            - tapOn: ${TAP_TEXT}
+      - extendedWaitUntil:
+          visible: ${NEXT_TEXT}
+          timeout: ${NEXT_TIMEOUT}

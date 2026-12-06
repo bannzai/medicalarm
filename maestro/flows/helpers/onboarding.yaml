@@ -4,27 +4,39 @@
 # helpers/ 配下は `maestro test maestro/flows` の実行対象に含まれない (allow_notification.yaml の先頭コメントを参照)。
 appId: com.bannzai.medicalarm
 ---
-# CI の runner では、タップがアプリで処理されないまま tapOn が完了することがある (#552・#583)。次の画面の選択肢が出るまでタップからやり直す。
-# 遅れて処理された 1 回目のタップで次の画面へ進んだ後に押す対象が無いまま失敗しないよう、「はじめる」が見えている間だけタップする
-- retry:
-    maxRetries: 3
-    commands:
-      - runFlow:
-          when:
-            visible: "はじめる"
-          commands:
-            - tapOn: "はじめる"
-      - extendedWaitUntil:
-          visible: "たまにある"
-          timeout: 5000
-- tapOn: "たまにある"
-- tapOn: "自分"
-- tapOn: "2回"
-- tapOn: "1〜2種類"
-# プラン生成演出 (約 2.4 秒) の後に結果画面が出る
-- extendedWaitUntil:
-    visible: "プランを始める"
-    timeout: 10000
+# 各画面のタップは、次の画面の選択肢が出るまでタップからやり直す (理由は tap_until_visible.yaml の先頭コメント)。
+# 質問の画面の切り替えは 250ms (OnboardingPage.transitionDuration) で、待ちの 5000ms は #583 で「はじめる」に使い通っていた値をそのまま使う
+- runFlow:
+    file: tap_until_visible.yaml
+    env:
+      TAP_TEXT: "はじめる"
+      NEXT_TEXT: "たまにある"
+      NEXT_TIMEOUT: "5000"
+- runFlow:
+    file: tap_until_visible.yaml
+    env:
+      TAP_TEXT: "たまにある"
+      NEXT_TEXT: "自分"
+      NEXT_TIMEOUT: "5000"
+- runFlow:
+    file: tap_until_visible.yaml
+    env:
+      TAP_TEXT: "自分"
+      NEXT_TEXT: "2回"
+      NEXT_TIMEOUT: "5000"
+- runFlow:
+    file: tap_until_visible.yaml
+    env:
+      TAP_TEXT: "2回"
+      NEXT_TEXT: "1〜2種類"
+      NEXT_TIMEOUT: "5000"
+# プラン生成演出 (約 2.4 秒) の後に結果画面が出るため、変更前に結果画面を待っていた 10000ms を使う
+- runFlow:
+    file: tap_until_visible.yaml
+    env:
+      TAP_TEXT: "1〜2種類"
+      NEXT_TEXT: "プランを始める"
+      NEXT_TIMEOUT: "10000"
 - tapOn: "プランを始める"
 # 既存のプレミアム紹介シート。左上の閉じるボタン (CloseButton のツールチップ「閉じる」) で閉じる
 - extendedWaitUntil:

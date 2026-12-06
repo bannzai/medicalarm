@@ -45,11 +45,7 @@ appId: com.bannzai.medicalarm
           optional: true
       - tapOn: "(?s)設定.*"
       - assertVisible: "グループの管理"
-- scrollUntilVisible:
-    element:
-      text: "Local Notifications"
-    direction: DOWN
-- tapOn: "Local Notifications"
+- runFlow: helpers/open_local_notifications_page.yaml
 - assertNotVisible: "(?s).*900000001.*"
 - assertNotVisible: "(?s).*900000002.*"
 - assertNotVisible: "(?s).*900000003.*"
