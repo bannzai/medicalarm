@@ -1,6 +1,6 @@
 # 準備用の helper。設定画面から DEBUG の「Local Notifications」行までスクロールし、予約中の通知の一覧画面へ遷移する。
 # 設定画面 (下のタブの「設定」) が出ている状態で呼び出す。
-# 遷移先の画面は root の Navigator に push されて下のタブを覆うため、「設定」のタブが見えなくなったことで遷移を確かめる。
+# 遷移先の画面は root の Navigator に push されて下のタブを覆うため、「設定」のタブが見えなくなったことと、遷移先の AppBar のタイトルで遷移を確かめる。
 # 遷移を確かめずに続けると、タップがアプリで処理されなかった時 (#552) に、後続の通知 ID の assertNotVisible が設定画面のまま通ってしまう。
 # helpers/ 配下は `maestro test maestro/flows` の実行対象に含まれない (allow_notification.yaml の先頭コメントを参照)。
 appId: com.bannzai.medicalarm
@@ -22,7 +22,10 @@ appId: com.bannzai.medicalarm
                 direction: DOWN
                 timeout: 60000
             - tapOn: "Local Notifications"
-      # 画面遷移のアニメーションと一覧の読み込みに十分な長さとして、open_medicines_page.yaml と同じ 15000ms を使う
+      # 待ちの 15000ms は、画面遷移を待つ open_medicines_page.yaml と同じ値
       - extendedWaitUntil:
           notVisible: "(?s)設定.*"
           timeout: 15000
+# 設定画面の行が消えた後に見える「Local Notifications」は遷移先の AppBar のタイトルで、白画面・エラー画面ではないことを確かめる。
+# 一覧の項目は、呼び出し元が「予約が残っていないこと」を確かめる場面では 0 件になるため、項目の表示は待てない
+- assertVisible: "Local Notifications"

@@ -37,19 +37,36 @@ appId: com.bannzai.medicalarm
       TAP_TEXT: "1〜2種類"
       NEXT_TEXT: "プランを始める"
       NEXT_TIMEOUT: "10000"
-- tapOn: "プランを始める"
-# 既存のプレミアム紹介シート。左上の閉じるボタン (CloseButton のツールチップ「閉じる」) で閉じる
-- extendedWaitUntil:
-    visible: "プレミアムプラン"
-    timeout: 10000
-- tapOn: "閉じる"
-- extendedWaitUntil:
-    notVisible: "プレミアムプラン"
-    timeout: 5000
-- extendedWaitUntil:
-    visible: "最初のお薬を登録しましょう"
-    timeout: 15000
+# 既存のプレミアム紹介シート。待ちの 10000ms は変更前にシートを待っていた値
+- runFlow:
+    file: tap_until_visible.yaml
+    env:
+      TAP_TEXT: "プランを始める"
+      NEXT_TEXT: "プレミアムプラン"
+      NEXT_TIMEOUT: "10000"
+# 左上の閉じるボタン (CloseButton のツールチップ「閉じる」) で閉じると、薬登録の案内の画面が出る。
+# 待ちの 15000ms は変更前に案内の画面を待っていた値
+- runFlow:
+    file: tap_until_visible.yaml
+    env:
+      TAP_TEXT: "閉じる"
+      NEXT_TEXT: "最初のお薬を登録しましょう"
+      NEXT_TIMEOUT: "15000"
+- assertNotVisible: "プレミアムプラン"
 - assertVisible: "08:00"
 - assertVisible: "19:00"
 - takeScreenshot: tmp/onboarding-followup-registration
-- tapOn: "あとで"
+# 案内の画面を閉じた後は、開発ビルドの AdMob のポップアップ (allow_notification.yaml が閉じる) が服薬画面に重なることがあり、
+# 次の画面に必ず見える要素が無い。そのため tap_until_visible.yaml を使わず、案内の画面が消えるまでタップからやり直す。
+# 待ちの 15000ms は上の案内の画面の待ちと同じ値
+- retry:
+    maxRetries: 3
+    commands:
+      - runFlow:
+          when:
+            visible: "あとで"
+          commands:
+            - tapOn: "あとで"
+      - extendedWaitUntil:
+          notVisible: "最初のお薬を登録しましょう"
+          timeout: 15000
