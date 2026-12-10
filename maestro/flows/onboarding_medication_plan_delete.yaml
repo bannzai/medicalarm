@@ -31,9 +31,10 @@ appId: com.bannzai.medicalarm
     clearState: false
 # 再起動直後は Firebase 初期化と Remote Config の取得 (タイムアウト 60 秒) で白画面が続く。
 # 白画面では notVisible が空振りで真になるため、タブバーが出るまで待ってから判定する
-- extendedWaitUntil:
-    visible: "(?s)設定.*"
-    timeout: 240000
+- runFlow:
+    file: helpers/wait_for_launch_screen.yaml
+    env:
+      LAUNCH_TEXT: "設定.*"
 - assertNotVisible: "お薬が未登録です"
 # 再起動後に読み込まれるネイティブ広告の「AdMob native ad validator」のポップアップが設定タブのタップを吸い、
 # 服薬タブのまま Local Notifications を探して失敗したことがある (#387)。ポップアップを閉じてから設定画面が出るまでやり直す

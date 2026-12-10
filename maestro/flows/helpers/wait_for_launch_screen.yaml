@@ -1,0 +1,40 @@
+# 起動直後に操作できる画面 (LAUNCH_TEXT) が出るまで待つ helper。
+# 匿名サインインが返らないと、起動時の画面 (lib/features/resolver/auth.dart の SignInResolver) が時間切れで再試行の画面
+# (「再試行」のボタン) を出す。nightly E2E は誰も押さないまま 240 秒待って落ち、アプリの回帰による失敗と見分けられなかった (#658)。
+# 待ちの途中で再試行の画面が出たら、上限の回数まで「再試行」を押して待ち直す。
+# 上限まで押しても再試行の画面のままなら、最後の assertVisible で落ちる (再試行の画面は時間切れ以外の失敗でも出るため、無制限に押すとアプリの回帰を隠す)。
+# 引数 (runFlow の env):
+#   LAUNCH_TEXT: 起動直後に待つ画面のテキストの正規表現 (「|」で並べてよい。この helper が (?s)( ) で囲む)
+# helpers/ 配下は `maestro test maestro/flows` の実行対象に含まれない (allow_notification.yaml の先頭コメントを参照)。
+appId: com.bannzai.medicalarm
+---
+# 初回起動の Firebase 初期化中は白画面になる。240 秒は従来の起動直後の待ちと同じ長さ
+- extendedWaitUntil:
+    visible: "(?s)(${LAUNCH_TEXT}|再試行)"
+    timeout: 240000
+# 押す回数の上限 3 回: 匿名サインインの一時的な停止が続けて 2 度起きても抜けられ、かつ時間切れの再試行の画面は
+# signInAnonymouslyTimeout (30 秒) ごとに出るため、上限まで押しても 2 分ほどで失敗の判定がつく回数として選んだ。停止が続けて起きる頻度は計っていない (未確認)
+- repeat:
+    while:
+      visible: "再試行"
+    times: 3
+    commands:
+      # CI の runner ではタップがアプリで処理されないまま tapOn が完了することがある (#552・#583・#651)。
+      # 再試行の画面が消える (サインインをやり直してスピナーになる) までタップからやり直し、
+      # 消える前の画面を次の待ちが拾って押した回数だけを使い切らないようにする。遅れて処理されたタップの後に押す対象が無いまま失敗しないよう、見えている間だけ押す
+      - retry:
+          maxRetries: 2
+          commands:
+            - runFlow:
+                when:
+                  visible: "再試行"
+                commands:
+                  - tapOn: "再試行"
+            # 10 秒: 押した直後の再描画は 1 フレームで済み、待つのはタップが処理されるまでの時間だけのため
+            - extendedWaitUntil:
+                notVisible: "再試行"
+                timeout: 10000
+      - extendedWaitUntil:
+          visible: "(?s)(${LAUNCH_TEXT}|再試行)"
+          timeout: 240000
+- assertVisible: "(?s)(${LAUNCH_TEXT})"

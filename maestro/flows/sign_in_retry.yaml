@@ -1,0 +1,43 @@
+# 起動直後の待ち (helpers/wait_for_launch_screen.yaml) が、匿名サインインの時間切れで出る再試行の画面で「再試行」を押し、
+# 匿名サインインをやり直して先の画面へ進むことを確かめる (#658)。
+# DEBUG ビルドの開発者メニューで次の匿名サインインを時間切れにする予約をし、Keychain (Firebase Auth の匿名ユーザーの保持先) だけを消して起動し直す。
+# 予約は SharedPreferences に置くため clearState は使わない。起動し直すと新規の匿名ユーザーで始まるため、config.yaml の executionOrder の末尾で走らせる。
+appId: com.bannzai.medicalarm
+---
+- runFlow: helpers/allow_notification.yaml
+# 広告の検証ポップアップが設定タブのタップを吸うことがあるため、設定画面が出るまでやり直す (onboarding_medication_plan_delete.yaml と同じ)
+- retry:
+    maxRetries: 3
+    commands:
+      - tapOn:
+          text: "Dismiss"
+          optional: true
+      - tapOn: "(?s)設定.*"
+      - assertVisible: "グループの管理"
+- scrollUntilVisible:
+    element:
+      text: "(?s)Time out next anonymous sign-in.*"
+    direction: DOWN
+- runFlow:
+    file: helpers/tap_until_visible.yaml
+    env:
+      TAP_TEXT: "(?s)Time out next anonymous sign-in.*"
+      NEXT_TEXT: "(?s).*Reserved.*"
+      # 10 秒: 予約は SharedPreferences への書き込みだけで、待つのはタップが処理されるまでの時間だけのため
+      NEXT_TIMEOUT: 10000
+- stopApp
+- launchApp:
+    clearState: false
+    clearKeychain: true
+# 予約した時間切れ (signInAnonymouslyTimeout の 30 秒) の後に再試行の画面が出ることを確かめてから helper に渡す。
+# 出ないまま helper が先の画面を見つけると、再試行の分岐を通らずに成功してしまうため。240 秒は helper の起動直後の待ちと同じ長さ
+- extendedWaitUntil:
+    visible: "再試行"
+    timeout: 240000
+- takeScreenshot: tmp/sign-in-retry-page
+- runFlow:
+    file: helpers/wait_for_launch_screen.yaml
+    env:
+      LAUNCH_TEXT: "はじめる|設定.*|許可|今はしない|アプリにトラッキングしないように要求|Dismiss"
+- assertNotVisible: "再試行"
+- takeScreenshot: tmp/sign-in-retry-passed
