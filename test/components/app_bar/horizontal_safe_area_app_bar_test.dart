@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
@@ -51,6 +52,34 @@ void main() {
       // 帯の左端と中身の左端が一致する (AppBar の内側の SafeArea が左の safe area をもう一度足していない)
       expect(tester.getRect(find.byType(AppBar)).left, 180 / devicePixelRatio);
       expect(tester.getTopLeft(find.byType(NavigationToolbar)).dx, tester.getRect(find.byType(AppBar)).left);
+    });
+  });
+
+  group('時刻・電波の表示の色', () {
+    /// 色の濃い帯の AppBar を [padding] の画面に置き、AppBar が OS に渡す時刻・電波の表示の色を返す。
+    Future<SystemUiOverlayStyle> pumpDarkAppBar(WidgetTester tester, {required FakeViewPadding padding}) async {
+      await setUpView(tester, physicalSize: const Size(2853, 2007), padding: padding);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            appBar: HorizontalSafeAreaAppBar(appBar: AppBar(backgroundColor: Colors.red.shade900)),
+          ),
+        ),
+      );
+      return tester
+          .widget<AnnotatedRegion<SystemUiOverlayStyle>>(
+            find.descendant(of: find.byType(AppBar), matching: find.byType(AnnotatedRegion<SystemUiOverlayStyle>)),
+          )
+          .value;
+    }
+
+    testWidgets('iPhone Duo の内側 (上の safe area が無い): 明るい背景の上の表示が読めるよう濃い色にする', (tester) async {
+      // iOS は statusBarBrightness が light の時に濃い色の表示にする
+      expect((await pumpDarkAppBar(tester, padding: const FakeViewPadding(right: 180, bottom: 63))).statusBarBrightness, Brightness.light);
+    });
+
+    testWidgets('上の safe area がある (ステータスバーが帯の上にある): 今までどおり帯の色に合わせて白にする', (tester) async {
+      expect((await pumpDarkAppBar(tester, padding: const FakeViewPadding(top: 1))).statusBarBrightness, Brightness.dark);
     });
   });
 
