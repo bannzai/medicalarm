@@ -7,6 +7,7 @@ import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart'
 import 'package:medicalarm/entity/dose_receiver.dart';
 import 'package:medicalarm/features/dose_receiver_form/page.dart';
 import 'package:medicalarm/features/medicines/page.dart';
+import 'package:medicalarm/features/resolver/database.dart';
 import 'package:medicalarm/provider/app_user.dart';
 import 'package:medicalarm/provider/dose_receiver.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
@@ -30,10 +31,12 @@ void main() {
     addTearDown(tester.view.reset);
   }
 
-  /// Firebase と課金の SDK に触れないよう、画面が読む利用者の ID と課金の状態を差し替えた ProviderScope で [child] を包む。
+  /// Firebase と課金の SDK に触れないよう、画面が読む Firestore の参照先・利用者の ID・課金の状態を差し替えた ProviderScope で [child] を包む。
   Widget providerScope({required List<Override> overrides, required Widget child}) {
     return ProviderScope(
       overrides: [
+        userDatabaseProvider.overrideWith((ref) => UserDatabase(userID: 'test-user')),
+        currentGroupDatabaseProvider.overrideWith((ref) => GroupDatabase(groupID: 'test-group')),
         appUserIDProvider.overrideWith((ref) => 'test-user'),
         customerInfoProvider.overrideWith((ref) => const Stream<CustomerInfo>.empty()),
         ...overrides,
