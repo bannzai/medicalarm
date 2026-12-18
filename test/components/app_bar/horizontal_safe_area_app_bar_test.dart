@@ -20,6 +20,11 @@ void main() {
   // iPhone Duo の内側ディスプレイのスクリーンショットの大きさ (3x)。右端の列と下の余白の幅は仮の値
   const duoInnerPhysicalSize = Size(2853, 2007);
   const duoInnerPadding = FakeViewPadding(right: 180, bottom: 63);
+  // 画面の小さい機種 (iPhone SE 第 3 世代、2x) と大きい機種 (iPhone 17 Pro Max、3x) の物理ピクセルの画面・倍率・ステータスバーの高さ
+  const portraitDevices = {
+    'iPhone SE': (Size(750, 1334), 2.0, FakeViewPadding(top: 40)),
+    'iPhone 17 Pro Max': (Size(1320, 2868), 3.0, FakeViewPadding(top: 186, bottom: 102)),
+  };
 
   /// テストの画面の大きさ (物理ピクセル)・倍率・safe area を端末に合わせ、テストの終わりに元へ戻す。
   ///
@@ -35,6 +40,15 @@ void main() {
     tester.view.padding = padding;
     tester.view.viewPadding = padding;
     addTearDown(tester.view.reset);
+  }
+
+  /// 描画した AppBar が OS に渡す時刻・電波の表示の色を返す。
+  SystemUiOverlayStyle appBarOverlayStyle(WidgetTester tester) {
+    return tester
+        .widget<AnnotatedRegion<SystemUiOverlayStyle>>(
+          find.descendant(of: find.byType(AppBar), matching: find.byType(AnnotatedRegion<SystemUiOverlayStyle>)),
+        )
+        .value;
   }
 
   /// Firebase と課金の SDK に触れないよう、画面が読む Firestore の参照先・利用者の ID・課金の状態を差し替えた ProviderScope で [child] を包む。
@@ -92,7 +106,7 @@ void main() {
         tester,
         physicalSize: duoInnerPhysicalSize,
         devicePixelRatio: duoDevicePixelRatio,
-        padding: const FakeViewPadding(left: 180, right: 180),
+        padding: FakeViewPadding(left: duoInnerPadding.right, right: duoInnerPadding.right),
       );
       await tester.pumpWidget(
         MaterialApp(
@@ -119,11 +133,7 @@ void main() {
           ),
         ),
       );
-      return tester
-          .widget<AnnotatedRegion<SystemUiOverlayStyle>>(
-            find.descendant(of: find.byType(AppBar), matching: find.byType(AnnotatedRegion<SystemUiOverlayStyle>)),
-          )
-          .value;
+      return appBarOverlayStyle(tester);
     }
 
     testWidgets('iPhone Duo の内側 (上の safe area が無い): 明るい背景の上の表示が読めるよう濃い色にする', (tester) async {
@@ -132,7 +142,8 @@ void main() {
     });
 
     testWidgets('シートの中 (MediaQuery の上の safe area を外した所) でも、端末に上の safe area があれば白のままにする', (tester) async {
-      await setUpView(tester, physicalSize: const Size(750, 1334), devicePixelRatio: 2.0, padding: const FakeViewPadding(top: 40));
+      final (physicalSize, devicePixelRatio, padding) = portraitDevices['iPhone SE']!;
+      await setUpView(tester, physicalSize: physicalSize, devicePixelRatio: devicePixelRatio, padding: padding);
       await tester.pumpWidget(
         MaterialApp(
           home: Builder(
@@ -148,15 +159,7 @@ void main() {
         ),
       );
 
-      expect(
-        tester
-            .widget<AnnotatedRegion<SystemUiOverlayStyle>>(
-              find.descendant(of: find.byType(AppBar), matching: find.byType(AnnotatedRegion<SystemUiOverlayStyle>)),
-            )
-            .value
-            .statusBarBrightness,
-        Brightness.dark,
-      );
+      expect(appBarOverlayStyle(tester).statusBarBrightness, Brightness.dark);
     });
 
     testWidgets('上の safe area がある (ステータスバーが帯の上にある): 今までどおり帯の色に合わせて白にする', (tester) async {
@@ -166,11 +169,7 @@ void main() {
   });
 
   group('iPhone の縦向き (左右の safe area が無い)', () {
-    // 画面の小さい機種 (iPhone SE 第 3 世代、2x) と大きい機種 (iPhone 17 Pro Max、3x) の物理ピクセルの画面・倍率・ステータスバーの高さ
-    for (final MapEntry(key: name, value: (physicalSize, devicePixelRatio, padding)) in const {
-      'iPhone SE': (Size(750, 1334), 2.0, FakeViewPadding(top: 40)),
-      'iPhone 17 Pro Max': (Size(1320, 2868), 3.0, FakeViewPadding(top: 186, bottom: 102)),
-    }.entries) {
+    for (final MapEntry(key: name, value: (physicalSize, devicePixelRatio, padding)) in portraitDevices.entries) {
       testWidgets('$name: AppBar の帯は画面の幅いっぱいで、ステータスバーの下まで塗る', (tester) async {
         await setUpView(tester, physicalSize: physicalSize, devicePixelRatio: devicePixelRatio, padding: padding);
         await tester.pumpWidget(
