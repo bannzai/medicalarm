@@ -14,7 +14,7 @@ class HorizontalSafeAreaAppBar extends StatelessWidget implements PreferredSizeW
   const HorizontalSafeAreaAppBar({super.key, required this.appBar});
 
   @override
-  Size get preferredSize => appBar.preferredSize;
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +27,7 @@ class HorizontalSafeAreaAppBar extends StatelessWidget implements PreferredSizeW
     return SafeArea(
       top: false,
       bottom: false,
-      child: View.of(context).viewPadding.top == 0
+      child: MediaQuery.viewPaddingOf(context).top == 0
           ? Theme(
               data: theme.copyWith(appBarTheme: theme.appBarTheme.copyWith(systemOverlayStyle: SystemUiOverlayStyle.dark)),
               child: appBar,
