@@ -81,14 +81,14 @@ class DiaryPostPageBody extends HookConsumerWidget {
                     text: L.save,
                     onPressed: () async {
                       analytics.logEvent(name: 'diary_post_button_tapped');
-  
+
                       final navigator = Navigator.of(context);
                       await diaryPost.call(
                         diary: diary,
                         diaryDate: diaryDate,
                         memo: memo.value,
                       );
-  
+
                       navigator.pop();
                     }),
               ],

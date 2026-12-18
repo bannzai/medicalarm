@@ -141,6 +141,11 @@ void main() {
       expect((await pumpDarkAppBar(tester, padding: duoInnerPadding)).statusBarBrightness, Brightness.light);
     });
 
+    testWidgets('iPhone Duo の内側 (上の safe area が無い): ナビゲーションバーの色は渡さない', (tester) async {
+      // Android は画面の下端に別の指定が無い時、上端の値をナビゲーションバーにも使うため、黒く塗らないよう空のままにする
+      expect((await pumpDarkAppBar(tester, padding: duoInnerPadding)).systemNavigationBarColor, isNull);
+    });
+
     testWidgets('シートの中 (MediaQuery の上の safe area を外した所) でも、端末に上の safe area があれば白のままにする', (tester) async {
       final (physicalSize, devicePixelRatio, padding) = portraitDevices['iPhone SE']!;
       await setUpView(tester, physicalSize: physicalSize, devicePixelRatio: devicePixelRatio, padding: padding);
