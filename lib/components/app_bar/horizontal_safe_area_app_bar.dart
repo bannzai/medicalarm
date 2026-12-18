@@ -25,20 +25,13 @@ class HorizontalSafeAreaAppBar extends StatelessWidget implements PreferredSizeW
     // MediaQuery の viewPadding の上端も 0 にするため、MediaQuery だけで見ると縦向きの iPhone でも無いと判定してしまう。
     // MediaQuery も読むのは、View.of は端末の向き・余白が変わっても build をやり直させず、MediaQuery の viewPadding だけが
     // 変化を知らせるため (View.of のドキュメント: 返す FlutterView が別のものに替わった時だけ依存先を作り直す)。
-    // 渡すのはステータスバーの項目だけにする。SystemUiOverlayStyle.dark はナビゲーションバーの色 (黒) も持ち、Android で画面の下端に
-    // 別の AnnotatedRegion が無い時は上端の値がナビゲーションバーにも使われる (RenderView._updateSystemChrome)。
-    // AppBar の既定の値もステータスバーの項目だけを持つ (AppBar._systemOverlayStyleForBrightness)。
     final theme = Theme.of(context);
     return SafeArea(
       top: false,
       bottom: false,
       child: MediaQuery.viewPaddingOf(context).top == 0 && View.of(context).viewPadding.top == 0
           ? Theme(
-              data: theme.copyWith(appBarTheme: theme.appBarTheme.copyWith(systemOverlayStyle: SystemUiOverlayStyle(
-                  statusBarBrightness: SystemUiOverlayStyle.dark.statusBarBrightness,
-                  statusBarIconBrightness: SystemUiOverlayStyle.dark.statusBarIconBrightness,
-                ),
-              )),
+              data: theme.copyWith(appBarTheme: theme.appBarTheme.copyWith(systemOverlayStyle: SystemUiOverlayStyle.dark)),
               child: appBar,
             )
           : appBar,
