@@ -3,32 +3,51 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
+import 'package:medicalarm/entity/dose_receiver.dart';
+import 'package:medicalarm/features/dose_receiver_form/page.dart';
 import 'package:medicalarm/features/medicines/page.dart';
+import 'package:medicalarm/provider/app_user.dart';
+import 'package:medicalarm/provider/dose_receiver.dart';
+import 'package:medicalarm/utils/purchase/purchase.dart';
+import 'package:purchases_flutter/purchases_flutter.dart';
 
 /// 端末の safe area を模した画面で、AppBar の帯と本文 (SafeArea の内側) の左右の端を測る (#664)。
 void main() {
   const devicePixelRatio = 3.0;
+  // iPhone Duo の内側ディスプレイのスクリーンショットの大きさ (3x)。右端の列と下の余白の幅は仮の値
+  const duoInnerPhysicalSize = Size(2853, 2007);
+  const duoInnerPadding = FakeViewPadding(right: 180, bottom: 63);
 
   /// テストの画面の大きさ・safe area を端末に合わせ、テストの終わりに元へ戻す。
+  ///
+  /// SafeArea が読む padding と、HorizontalSafeAreaAppBar が上の safe area の有無を見る viewPadding の両方に [padding] を入れる。
   Future<void> setUpView(WidgetTester tester, {required Size physicalSize, required FakeViewPadding padding}) async {
     tester.view.devicePixelRatio = devicePixelRatio;
     tester.view.physicalSize = physicalSize;
     tester.view.padding = padding;
+    tester.view.viewPadding = padding;
     addTearDown(tester.view.reset);
   }
 
-  group('iPhone Duo の内側 (横向き。右端にステータス表示の列がある)', () {
-    // iPhone Duo の内側ディスプレイのスクリーンショットの大きさ (3x)。右端の列の幅は仮の値
-    const physicalSize = Size(2853, 2007);
-    const padding = FakeViewPadding(left: 0, top: 0, right: 180, bottom: 63);
-    const screenWidth = 2853 / devicePixelRatio;
-    const rightInset = 180 / devicePixelRatio;
+  /// Firebase と課金の SDK に触れないよう、画面が読む利用者の ID と課金の状態を差し替えた ProviderScope で [child] を包む。
+  Widget providerScope({required List<Override> overrides, required Widget child}) {
+    return ProviderScope(
+      overrides: [
+        appUserIDProvider.overrideWith((ref) => 'test-user'),
+        customerInfoProvider.overrideWith((ref) => const Stream<CustomerInfo>.empty()),
+        ...overrides,
+      ],
+      child: child,
+    );
+  }
 
+  group('iPhone Duo の内側 (横向き。右端にステータス表示の列がある)', () {
     testWidgets('お薬一覧の AppBar の帯が本文と同じ右端で止まり、ステータス表示の列に重ならない', (tester) async {
-      await setUpView(tester, physicalSize: physicalSize, padding: padding);
+      await setUpView(tester, physicalSize: duoInnerPhysicalSize, padding: duoInnerPadding);
       await tester.pumpWidget(
-        const ProviderScope(
-          child: MaterialApp(home: MedicinesPageBody(medicines: [])),
+        providerScope(
+          overrides: [],
+          child: const MaterialApp(home: MedicinesPageBody(medicines: [])),
         ),
       );
 
@@ -36,11 +55,30 @@ void main() {
       final bodyRect = tester.getRect(find.byType(ListView));
       expect(appBarRect.left, bodyRect.left);
       expect(appBarRect.right, bodyRect.right);
-      expect(appBarRect.right, screenWidth - rightInset);
+      expect(appBarRect.right, (duoInnerPhysicalSize.width - duoInnerPadding.right) / devicePixelRatio);
+    });
+
+    testWidgets('服用者の AppBar の帯が本文と同じ右端で止まり、ステータス表示の列に重ならない', (tester) async {
+      await setUpView(tester, physicalSize: duoInnerPhysicalSize, padding: duoInnerPadding);
+      await tester.pumpWidget(
+        providerScope(
+          overrides: [
+            doseReceiversProvider.overrideWith((ref) => Stream.value([const DoseReceiver(id: 'firstUser', userID: 'test-user', name: '自分')])),
+          ],
+          child: MaterialApp(home: DoseReceiverFormPage(doseReceiver: ValueNotifier(null))),
+        ),
+      );
+      await tester.pump();
+
+      final appBarRect = tester.getRect(find.byType(AppBar));
+      final bodyRect = tester.getRect(find.byType(SingleChildScrollView));
+      expect(appBarRect.left, bodyRect.left);
+      expect(appBarRect.right, bodyRect.right);
+      expect(appBarRect.right, (duoInnerPhysicalSize.width - duoInnerPadding.right) / devicePixelRatio);
     });
 
     testWidgets('AppBar の中身 (見出し) は左右の safe area を二重に避けない', (tester) async {
-      await setUpView(tester, physicalSize: physicalSize, padding: const FakeViewPadding(left: 180, top: 0, right: 180, bottom: 0));
+      await setUpView(tester, physicalSize: duoInnerPhysicalSize, padding: const FakeViewPadding(left: 180, right: 180));
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -49,8 +87,8 @@ void main() {
         ),
       );
 
-      // 帯の左端と中身の左端が一致する (AppBar の内側の SafeArea が左の safe area をもう一度足していない)
-      expect(tester.getRect(find.byType(AppBar)).left, 180 / devicePixelRatio);
+      // 帯の左端は左の safe area の内側で、中身の左端は帯の左端と一致する (AppBar の内側の SafeArea が左の safe area をもう一度足していない)
+      expect(tester.getRect(find.byType(AppBar)).left, tester.view.padding.left / devicePixelRatio);
       expect(tester.getTopLeft(find.byType(NavigationToolbar)).dx, tester.getRect(find.byType(AppBar)).left);
     });
   });
@@ -58,7 +96,7 @@ void main() {
   group('時刻・電波の表示の色', () {
     /// 色の濃い帯の AppBar を [padding] の画面に置き、AppBar が OS に渡す時刻・電波の表示の色を返す。
     Future<SystemUiOverlayStyle> pumpDarkAppBar(WidgetTester tester, {required FakeViewPadding padding}) async {
-      await setUpView(tester, physicalSize: const Size(2853, 2007), padding: padding);
+      await setUpView(tester, physicalSize: duoInnerPhysicalSize, padding: padding);
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -75,10 +113,11 @@ void main() {
 
     testWidgets('iPhone Duo の内側 (上の safe area が無い): 明るい背景の上の表示が読めるよう濃い色にする', (tester) async {
       // iOS は statusBarBrightness が light の時に濃い色の表示にする
-      expect((await pumpDarkAppBar(tester, padding: const FakeViewPadding(right: 180, bottom: 63))).statusBarBrightness, Brightness.light);
+      expect((await pumpDarkAppBar(tester, padding: duoInnerPadding)).statusBarBrightness, Brightness.light);
     });
 
     testWidgets('上の safe area がある (ステータスバーが帯の上にある): 今までどおり帯の色に合わせて白にする', (tester) async {
+      // 上の safe area が最も小さい 1 物理ピクセルの時も、帯の上にステータスバーがあるとみなす境界
       expect((await pumpDarkAppBar(tester, padding: const FakeViewPadding(top: 1))).statusBarBrightness, Brightness.dark);
     });
   });
