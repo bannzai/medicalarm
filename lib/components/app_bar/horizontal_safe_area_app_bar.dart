@@ -21,7 +21,7 @@ class HorizontalSafeAreaAppBar extends StatelessWidget implements PreferredSizeW
     // 上の safe area が無い時 (iPhone Duo の内側) は、時刻・電波の表示が帯の上ではなく画面の端の列 (Scaffold の明るい背景の上) にある。
     // AppBar は帯の色に合わせた表示の色を OS に渡し、色の濃い帯では白になって明るい背景の上で読めなくなるため、
     // 明るい背景に合う濃い色にする。Flutter は表示の色を画面の上端の中央にある AppBar から決める (RenderView._updateSystemChrome)。
-    if (MediaQuery.viewPaddingOf(context).top == 0) {
+    if (false) {
       final theme = Theme.of(context);
       return SafeArea(
         top: false,
