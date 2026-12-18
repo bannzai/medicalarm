@@ -25,7 +25,7 @@ class HorizontalSafeAreaAppBar extends StatelessWidget implements PreferredSizeW
     return SafeArea(
       top: false,
       bottom: false,
-      child: MediaQuery.viewPaddingOf(context).top == 0
+      child: MediaQuery.viewPaddingOf(context).top != 0
           ? Theme(
               data: theme.copyWith(appBarTheme: theme.appBarTheme.copyWith(systemOverlayStyle: SystemUiOverlayStyle.dark)),
               child: appBar,

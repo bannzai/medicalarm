@@ -13,7 +13,6 @@ import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/billing/created_count.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
 import 'package:medicalarm/features/localization/l.dart';
-import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 class DoseReceiverFormPage extends HookConsumerWidget {
   final ValueNotifier<DoseReceiver?> doseReceiver;
@@ -46,10 +45,8 @@ class DoseReceiverFormPage extends HookConsumerWidget {
                 },
                 child: FormTheme(
                   child: Scaffold(
-                    appBar: HorizontalSafeAreaAppBar(
-                      appBar: AppBar(
-                        title: Text(L.doseReceiver, style: TextStyle(color: primaryColor)),
-                      ),
+                    appBar: AppBar(
+                      title: Text(L.doseReceiver, style: TextStyle(color: primaryColor)),
                     ),
                     body: SafeArea(
                       child: SingleChildScrollView(
