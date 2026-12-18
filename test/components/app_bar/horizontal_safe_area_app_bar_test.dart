@@ -162,6 +162,18 @@ void main() {
       expect(appBarOverlayStyle(tester).statusBarBrightness, Brightness.dark);
     });
 
+    testWidgets('同じ画面のまま端末の余白が変わったら (Duo の内側から縦向きへ)、表示の色を選び直す', (tester) async {
+      expect((await pumpDarkAppBar(tester, padding: duoInnerPadding)).statusBarBrightness, Brightness.light);
+
+      // 画面を作り直さず、端末の余白だけを縦向きの iPhone の値に変える (回転・Duo を閉じた時と同じ)
+      final (_, _, portraitPadding) = portraitDevices['iPhone SE']!;
+      tester.view.padding = portraitPadding;
+      tester.view.viewPadding = portraitPadding;
+      await tester.pump();
+
+      expect(appBarOverlayStyle(tester).statusBarBrightness, Brightness.dark);
+    });
+
     testWidgets('上の safe area がある (ステータスバーが帯の上にある): 今までどおり帯の色に合わせて白にする', (tester) async {
       // 上の safe area が最も小さい 1 物理ピクセルの時も、帯の上にステータスバーがあるとみなす境界
       expect((await pumpDarkAppBar(tester, padding: const FakeViewPadding(top: 1))).statusBarBrightness, Brightness.dark);
