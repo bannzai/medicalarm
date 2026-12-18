@@ -16,6 +16,7 @@ import 'package:medicalarm/provider/group_user_profile.dart';
 import 'package:medicalarm/theme/form.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/functions/firebase_functions.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 /// グループ設定画面。名前編集（オーナーのみ）・メンバー一覧・メンバー削除（オーナーのみ）・
 /// 自分の表示名編集・招待コード発行を行う。
@@ -70,7 +71,7 @@ class GroupSettingPageBody extends HookConsumerWidget {
       },
       child: FormTheme(
         child: Scaffold(
-          appBar: AppBar(title: Text(L.groupSettings, style: TextStyle(color: primaryColor))),
+          appBar: HorizontalSafeAreaAppBar(appBar: AppBar(title: Text(L.groupSettings, style: TextStyle(color: primaryColor)))),
           body: SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0),

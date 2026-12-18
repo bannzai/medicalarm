@@ -16,6 +16,7 @@ import 'package:medicalarm/theme/form.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/date_time/date_time_ext.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 /// カレンダーの日付タップで開く、その日の服薬記録の振り返りと日記の閲覧・投稿をまとめたシート (#62)
 class CalendarDayDetailSheet extends HookConsumerWidget {
@@ -39,8 +40,10 @@ class CalendarDayDetailSheet extends HookConsumerWidget {
       builder: (context, scrollController) {
         return FormTheme(
           child: Scaffold(
-            appBar: AppBar(
-              title: Text(DateFormat(DateFormat.YEAR_MONTH_DAY).format(date), style: TextStyle(color: primaryColor)),
+            appBar: HorizontalSafeAreaAppBar(
+              appBar: AppBar(
+                title: Text(DateFormat(DateFormat.YEAR_MONTH_DAY).format(date), style: TextStyle(color: primaryColor)),
+              ),
             ),
             body: SafeArea(
               child: SingleChildScrollView(
