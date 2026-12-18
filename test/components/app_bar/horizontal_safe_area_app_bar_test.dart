@@ -15,15 +15,21 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 
 /// 端末の safe area を模した画面で、AppBar の帯と本文 (SafeArea の内側) の左右の端を測る (#664)。
 void main() {
-  const devicePixelRatio = 3.0;
+  // iPhone Duo の内側ディスプレイのスクリーンショットが 3x で撮れたため、Duo の画面はこの倍率で測る
+  const duoDevicePixelRatio = 3.0;
   // iPhone Duo の内側ディスプレイのスクリーンショットの大きさ (3x)。右端の列と下の余白の幅は仮の値
   const duoInnerPhysicalSize = Size(2853, 2007);
   const duoInnerPadding = FakeViewPadding(right: 180, bottom: 63);
 
-  /// テストの画面の大きさ・safe area を端末に合わせ、テストの終わりに元へ戻す。
+  /// テストの画面の大きさ (物理ピクセル)・倍率・safe area を端末に合わせ、テストの終わりに元へ戻す。
   ///
   /// SafeArea が読む padding と、HorizontalSafeAreaAppBar が上の safe area の有無を見る viewPadding の両方に [padding] を入れる。
-  Future<void> setUpView(WidgetTester tester, {required Size physicalSize, required FakeViewPadding padding}) async {
+  Future<void> setUpView(
+    WidgetTester tester, {
+    required Size physicalSize,
+    required double devicePixelRatio,
+    required FakeViewPadding padding,
+  }) async {
     tester.view.devicePixelRatio = devicePixelRatio;
     tester.view.physicalSize = physicalSize;
     tester.view.padding = padding;
@@ -47,7 +53,7 @@ void main() {
 
   group('iPhone Duo の内側 (横向き。右端にステータス表示の列がある)', () {
     testWidgets('お薬一覧の AppBar の帯が本文と同じ右端で止まり、ステータス表示の列に重ならない', (tester) async {
-      await setUpView(tester, physicalSize: duoInnerPhysicalSize, padding: duoInnerPadding);
+      await setUpView(tester, physicalSize: duoInnerPhysicalSize, devicePixelRatio: duoDevicePixelRatio, padding: duoInnerPadding);
       await tester.pumpWidget(
         providerScope(
           overrides: [],
@@ -59,11 +65,11 @@ void main() {
       final bodyRect = tester.getRect(find.byType(ListView));
       expect(appBarRect.left, bodyRect.left);
       expect(appBarRect.right, bodyRect.right);
-      expect(appBarRect.right, (duoInnerPhysicalSize.width - duoInnerPadding.right) / devicePixelRatio);
+      expect(appBarRect.right, (duoInnerPhysicalSize.width - duoInnerPadding.right) / duoDevicePixelRatio);
     });
 
     testWidgets('服用者の AppBar の帯が本文と同じ右端で止まり、ステータス表示の列に重ならない', (tester) async {
-      await setUpView(tester, physicalSize: duoInnerPhysicalSize, padding: duoInnerPadding);
+      await setUpView(tester, physicalSize: duoInnerPhysicalSize, devicePixelRatio: duoDevicePixelRatio, padding: duoInnerPadding);
       await tester.pumpWidget(
         providerScope(
           overrides: [
@@ -78,11 +84,16 @@ void main() {
       final bodyRect = tester.getRect(find.byType(SingleChildScrollView));
       expect(appBarRect.left, bodyRect.left);
       expect(appBarRect.right, bodyRect.right);
-      expect(appBarRect.right, (duoInnerPhysicalSize.width - duoInnerPadding.right) / devicePixelRatio);
+      expect(appBarRect.right, (duoInnerPhysicalSize.width - duoInnerPadding.right) / duoDevicePixelRatio);
     });
 
     testWidgets('AppBar の中身 (見出し) は左右の safe area を二重に避けない', (tester) async {
-      await setUpView(tester, physicalSize: duoInnerPhysicalSize, padding: const FakeViewPadding(left: 180, right: 180));
+      await setUpView(
+        tester,
+        physicalSize: duoInnerPhysicalSize,
+        devicePixelRatio: duoDevicePixelRatio,
+        padding: const FakeViewPadding(left: 180, right: 180),
+      );
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -92,7 +103,7 @@ void main() {
       );
 
       // 帯の左端は左の safe area の内側で、中身の左端は帯の左端と一致する (AppBar の内側の SafeArea が左の safe area をもう一度足していない)
-      expect(tester.getRect(find.byType(AppBar)).left, tester.view.padding.left / devicePixelRatio);
+      expect(tester.getRect(find.byType(AppBar)).left, tester.view.padding.left / duoDevicePixelRatio);
       expect(tester.getTopLeft(find.byType(NavigationToolbar)).dx, tester.getRect(find.byType(AppBar)).left);
     });
   });
@@ -100,7 +111,7 @@ void main() {
   group('時刻・電波の表示の色', () {
     /// 色の濃い帯の AppBar を [padding] の画面に置き、AppBar が OS に渡す時刻・電波の表示の色を返す。
     Future<SystemUiOverlayStyle> pumpDarkAppBar(WidgetTester tester, {required FakeViewPadding padding}) async {
-      await setUpView(tester, physicalSize: duoInnerPhysicalSize, padding: padding);
+      await setUpView(tester, physicalSize: duoInnerPhysicalSize, devicePixelRatio: duoDevicePixelRatio, padding: padding);
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -120,6 +131,34 @@ void main() {
       expect((await pumpDarkAppBar(tester, padding: duoInnerPadding)).statusBarBrightness, Brightness.light);
     });
 
+    testWidgets('シートの中 (MediaQuery の上の safe area を外した所) でも、端末に上の safe area があれば白のままにする', (tester) async {
+      await setUpView(tester, physicalSize: const Size(750, 1334), devicePixelRatio: 2.0, padding: const FakeViewPadding(top: 40));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            // showModalBottomSheet と同じく、シートの中身の MediaQuery から上の safe area を外す
+            builder: (context) => MediaQuery.removePadding(
+              context: context,
+              removeTop: true,
+              child: Scaffold(
+                appBar: HorizontalSafeAreaAppBar(appBar: AppBar(backgroundColor: Colors.red.shade900)),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(
+        tester
+            .widget<AnnotatedRegion<SystemUiOverlayStyle>>(
+              find.descendant(of: find.byType(AppBar), matching: find.byType(AnnotatedRegion<SystemUiOverlayStyle>)),
+            )
+            .value
+            .statusBarBrightness,
+        Brightness.dark,
+      );
+    });
+
     testWidgets('上の safe area がある (ステータスバーが帯の上にある): 今までどおり帯の色に合わせて白にする', (tester) async {
       // 上の safe area が最も小さい 1 物理ピクセルの時も、帯の上にステータスバーがあるとみなす境界
       expect((await pumpDarkAppBar(tester, padding: const FakeViewPadding(top: 1))).statusBarBrightness, Brightness.dark);
@@ -127,13 +166,13 @@ void main() {
   });
 
   group('iPhone の縦向き (左右の safe area が無い)', () {
-    // 画面の小さい機種 (iPhone SE 第 3 世代) と大きい機種 (iPhone 17 Pro Max) の画面とステータスバーの高さ
-    for (final MapEntry(key: name, value: (physicalSize, padding)) in const {
-      'iPhone SE': (Size(750, 1334), FakeViewPadding(top: 40)),
-      'iPhone 17 Pro Max': (Size(1320, 2868), FakeViewPadding(top: 186, bottom: 102)),
+    // 画面の小さい機種 (iPhone SE 第 3 世代、2x) と大きい機種 (iPhone 17 Pro Max、3x) の物理ピクセルの画面・倍率・ステータスバーの高さ
+    for (final MapEntry(key: name, value: (physicalSize, devicePixelRatio, padding)) in const {
+      'iPhone SE': (Size(750, 1334), 2.0, FakeViewPadding(top: 40)),
+      'iPhone 17 Pro Max': (Size(1320, 2868), 3.0, FakeViewPadding(top: 186, bottom: 102)),
     }.entries) {
       testWidgets('$name: AppBar の帯は画面の幅いっぱいで、ステータスバーの下まで塗る', (tester) async {
-        await setUpView(tester, physicalSize: physicalSize, padding: padding);
+        await setUpView(tester, physicalSize: physicalSize, devicePixelRatio: devicePixelRatio, padding: padding);
         await tester.pumpWidget(
           MaterialApp(
             home: Scaffold(
@@ -147,6 +186,18 @@ void main() {
         expect(appBarRect.right, physicalSize.width / devicePixelRatio);
         expect(appBarRect.top, 0);
         expect(appBarRect.height, padding.top / devicePixelRatio + kToolbarHeight);
+      });
+
+      testWidgets('$name: 見出しの段の無い AppBar (toolbarHeight: 0) は、帯の高さがステータスバーの分だけになる', (tester) async {
+        await setUpView(tester, physicalSize: physicalSize, devicePixelRatio: devicePixelRatio, padding: padding);
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(appBar: HorizontalSafeAreaAppBar(appBar: AppBar(toolbarHeight: 0))),
+          ),
+        );
+
+        // 課金の紹介のシートは見出しの段を持たない AppBar を包む。部品の高さが元の AppBar と食い違うと本文が下にずれる
+        expect(tester.getRect(find.byType(AppBar)).height, padding.top / devicePixelRatio);
       });
     }
   });
