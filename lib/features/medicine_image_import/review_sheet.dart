@@ -4,6 +4,7 @@ import 'package:medicalarm/entity/medicine.dart';
 import 'package:medicalarm/features/localization/l.dart';
 import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/theme/form.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 // AI が画像から抽出した薬の登録候補。
 // Firestore 未保存の一時データで対応する entity が存在しないため、
@@ -92,8 +93,10 @@ class MedicineImageImportReviewSheet extends HookWidget {
           },
           child: FormTheme(
             child: Scaffold(
-              appBar: AppBar(
-                title: Text(L.medicineImageImportReviewTitle, style: TextStyle(color: primaryColor)),
+              appBar: HorizontalSafeAreaAppBar(
+                appBar: AppBar(
+                  title: Text(L.medicineImageImportReviewTitle, style: TextStyle(color: primaryColor)),
+                ),
               ),
               body: SafeArea(
                 child: candidates.isEmpty

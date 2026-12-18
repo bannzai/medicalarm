@@ -46,6 +46,7 @@ import 'package:medicalarm/utils/purchase/purchase.dart';
 import 'package:purchases_flutter/models/customer_info_wrapper.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 class MedicationsPage extends HookConsumerWidget {
   const MedicationsPage({super.key});
@@ -108,26 +109,28 @@ class MedicationsPageBody extends HookConsumerWidget {
     });
 
     return Scaffold(
-      appBar: AppBar(
-        title: Column(
-          children: [
-            Text(L.medicine, style: const TextStyle(fontSize: 20)),
-            Text(_displayMonth(page.value), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+      appBar: HorizontalSafeAreaAppBar(
+        appBar: AppBar(
+          title: Column(
+            children: [
+              Text(L.medicine, style: const TextStyle(fontSize: 20)),
+              Text(_displayMonth(page.value), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+            ],
+          ),
+          actions: [
+            IconButton(
+              tooltip: L.medicineEditTooltip,
+              onPressed: () {
+                analytics.logEvent(name: 'medications_edit_list_pressed');
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const MedicinesPage()),
+                );
+              },
+              icon: const Icon(Icons.edit),
+            ),
           ],
         ),
-        actions: [
-          IconButton(
-            tooltip: L.medicineEditTooltip,
-            onPressed: () {
-              analytics.logEvent(name: 'medications_edit_list_pressed');
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const MedicinesPage()),
-              );
-            },
-            icon: const Icon(Icons.edit),
-          ),
-        ],
       ),
       body: FloatingActionButtonLayout(
         scaffoldBody: SafeArea(

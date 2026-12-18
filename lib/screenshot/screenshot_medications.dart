@@ -19,6 +19,7 @@ import 'package:medicalarm/features/medications/entity/grouped.dart';
 import 'package:medicalarm/features/medications/page.dart';
 import 'package:medicalarm/utils/date_time/date_time_ext.dart';
 import 'package:medicalarm/utils/date_time/weekday.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 class ScreenshotMedicationsPage extends HookWidget {
   const ScreenshotMedicationsPage({super.key});
@@ -36,19 +37,21 @@ class ScreenshotMedicationsPage extends HookWidget {
     final date = useState(DateTime.now());
 
     return Scaffold(
-      appBar: AppBar(
-        title: Column(
-          children: [
-            Text(L.medicine, style: const TextStyle(fontSize: 20)),
-            Text(_displayMonth(page.value), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+      appBar: HorizontalSafeAreaAppBar(
+        appBar: AppBar(
+          title: Column(
+            children: [
+              Text(L.medicine, style: const TextStyle(fontSize: 20)),
+              Text(_displayMonth(page.value), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+            ],
+          ),
+          actions: [
+            IconButton(
+              onPressed: () {},
+              icon: const Icon(Icons.edit),
+            ),
           ],
         ),
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.edit),
-          ),
-        ],
       ),
       body: FloatingActionButtonLayout(
         scaffoldBody: SafeArea(

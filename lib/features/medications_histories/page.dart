@@ -19,6 +19,7 @@ import 'package:medicalarm/utils/date_time/date_time_ext.dart';
 import 'package:medicalarm/utils/member/operator_member_display_name.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
 import 'package:medicalarm/features/localization/l.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 class MedicationHistoriesPage extends HookConsumerWidget {
   const MedicationHistoriesPage({super.key});
@@ -79,8 +80,10 @@ class MedicationsHistoryPageBody extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final customerInfo = ref.watch(customerInfoProvider).asData?.value;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(L.medicationHistory),
+      appBar: HorizontalSafeAreaAppBar(
+        appBar: AppBar(
+          title: Text(L.medicationHistory),
+        ),
       ),
       body: SafeArea(
         child: Column(

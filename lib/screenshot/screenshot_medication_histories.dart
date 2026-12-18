@@ -17,6 +17,7 @@ import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/utils/date_time/date_time_ext.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
 import 'package:medicalarm/features/localization/l.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 // 撮影用の画面で、integration_test が ProviderScope の overrides で provider を差し替えて描画する。
 class ScreenshotMedicationHistoriesPage extends HookWidget {
@@ -56,8 +57,10 @@ class MedicationsHistoryPageBody extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final customerInfo = ref.watch(customerInfoProvider).asData?.value;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(L.medicationHistory),
+      appBar: HorizontalSafeAreaAppBar(
+        appBar: AppBar(
+          title: Text(L.medicationHistory),
+        ),
       ),
       body: SafeArea(
         child: Column(

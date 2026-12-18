@@ -13,6 +13,7 @@ import 'package:medicalarm/provider/app_user.dart';
 import 'package:medicalarm/provider/user_groups.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 /// 所属グループの一覧画面。設定画面から遷移する。
 ///
@@ -49,7 +50,7 @@ class GroupListPageBody extends HookConsumerWidget {
     final canCreateGroup = hasPremiumEntitlement || ownedGroupCount < freeAdditionalGroupCreationLimit + 1;
 
     return Scaffold(
-      appBar: AppBar(title: Text(L.groups)),
+      appBar: HorizontalSafeAreaAppBar(appBar: AppBar(title: Text(L.groups))),
       floatingActionButton: canCreateGroup
           ? FloatingActionButton.extended(
               onPressed: () {

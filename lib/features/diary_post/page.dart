@@ -11,6 +11,7 @@ import 'package:medicalarm/provider/diary.dart';
 import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/theme/form.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 class DiaryPostPage extends HookConsumerWidget {
   final DateTime diaryDate;
@@ -65,32 +66,34 @@ class DiaryPostPageBody extends HookConsumerWidget {
         child: Scaffold(
           backgroundColor: Colors.white,
           resizeToAvoidBottomInset: false,
-          appBar: AppBar(
-            elevation: 0.0,
-            leading: IconButton(
-              icon: const Icon(Icons.close, color: Colors.black),
-              onPressed: () {
-                analytics.logEvent(name: 'diary_post_close_pressed');
-                Navigator.of(context).pop();
-              },
+          appBar: HorizontalSafeAreaAppBar(
+            appBar: AppBar(
+              elevation: 0.0,
+              leading: IconButton(
+                icon: const Icon(Icons.close, color: Colors.black),
+                onPressed: () {
+                  analytics.logEvent(name: 'diary_post_close_pressed');
+                  Navigator.of(context).pop();
+                },
+              ),
+              actions: [
+                AlertButton(
+                    text: L.save,
+                    onPressed: () async {
+                      analytics.logEvent(name: 'diary_post_button_tapped');
+
+                      final navigator = Navigator.of(context);
+                      await diaryPost.call(
+                        diary: diary,
+                        diaryDate: diaryDate,
+                        memo: memo.value,
+                      );
+
+                      navigator.pop();
+                    }),
+              ],
+              backgroundColor: Colors.white,
             ),
-            actions: [
-              AlertButton(
-                  text: L.save,
-                  onPressed: () async {
-                    analytics.logEvent(name: 'diary_post_button_tapped');
-
-                    final navigator = Navigator.of(context);
-                    await diaryPost.call(
-                      diary: diary,
-                      diaryDate: diaryDate,
-                      memo: memo.value,
-                    );
-
-                    navigator.pop();
-                  }),
-            ],
-            backgroundColor: Colors.white,
           ),
           body: SafeArea(
             child: Column(

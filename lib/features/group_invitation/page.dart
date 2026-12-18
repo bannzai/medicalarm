@@ -11,6 +11,7 @@ import 'package:medicalarm/provider/group_invitation.dart';
 import 'package:medicalarm/theme/form.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/invitation_code_validator.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 /// 招待コードを入力してグループに参加する画面。
 ///
@@ -57,8 +58,10 @@ class GroupInvitationPage extends HookConsumerWidget {
           },
           child: FormTheme(
             child: Scaffold(
-              appBar: AppBar(
-                title: Text(L.joinGroup, style: TextStyle(color: primaryColor)),
+              appBar: HorizontalSafeAreaAppBar(
+                appBar: AppBar(
+                  title: Text(L.joinGroup, style: TextStyle(color: primaryColor)),
+                ),
               ),
               body: SafeArea(
                 child: SingleChildScrollView(
