@@ -31,7 +31,7 @@ make secret  # 環境変数 FILE_FIREBASE_IOS / REVENUE_CAT_PUBLIC_API_KEY が�
 ```
 
 - `ios/Firebase/GoogleService-Info.plist` と `lib/secret/secret.dart` が生成される
-- シミュレータ起動は /sim-manager（sim-boot）を使い、`flutter run -d <simulator>` で起動する
+- ローカルのシミュレータを使う時は /sim-manager（sim-boot）で用意し、`flutter run -d <simulator>` で起動する
 
 ## ログイン方法
 
@@ -39,7 +39,7 @@ make secret  # 環境変数 FILE_FIREBASE_IOS / REVENUE_CAT_PUBLIC_API_KEY が�
 
 ## 動作確認手段
 
-- /ios-simulator: iOS Simulator を扱う際の起点。シミュレータ管理は /sim-manager 前提
+- /ios-simulator: iOS Simulator を扱う際の起点。ローカルのシミュレータの管理は /sim-manager
 - /verify-ui-mobile-mcp: mobile-mcp による画面探索・タップ・スクリーンショット撮影
 - /maestro-flutter: 既存 E2E フローの実行（`maestro test maestro/flows/`。実行順は `maestro/flows/config.yaml` の `executionOrder` で固定。`helpers/` 配下は単独実行の対象外）
   - `helpers/allow_notification.yaml`: 起動直後の OS ダイアログ（通知許可・ATT）とプロモーション画面（表示されている場合のみ）を閉じ、新規ユーザーの初回起動で出るオンボーディング（「はじめる」が見えた場合のみ）を `onboarding.yaml` で完走する helper。他フローの先頭から `runFlow` で呼ばれる
