@@ -36,7 +36,6 @@ class HorizontalSafeAreaAppBar extends StatelessWidget implements PreferredSizeW
           ? Theme(
               data: theme.copyWith(appBarTheme: theme.appBarTheme.copyWith(systemOverlayStyle: SystemUiOverlayStyle(
                   statusBarBrightness: SystemUiOverlayStyle.dark.statusBarBrightness,
-                  statusBarIconBrightness: SystemUiOverlayStyle.dark.statusBarIconBrightness,
                 ),
               )),
               child: appBar,
