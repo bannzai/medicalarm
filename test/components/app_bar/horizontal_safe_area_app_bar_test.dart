@@ -141,6 +141,11 @@ void main() {
       expect((await pumpDarkAppBar(tester, padding: duoInnerPadding)).statusBarBrightness, Brightness.light);
     });
 
+    testWidgets('上の safe area が無い時 (Android): 明るい背景の上の表示が読めるよう濃い色にする', (tester) async {
+      // Android は statusBarIconBrightness が dark の時に濃い色の表示にする
+      expect((await pumpDarkAppBar(tester, padding: duoInnerPadding)).statusBarIconBrightness, Brightness.dark);
+    });
+
     testWidgets('iPhone Duo の内側 (上の safe area が無い): ナビゲーションバーの色は渡さない', (tester) async {
       // Android は画面の下端に別の指定が無い時、上端の値をナビゲーションバーにも使うため、黒く塗らないよう空のままにする
       expect((await pumpDarkAppBar(tester, padding: duoInnerPadding)).systemNavigationBarColor, isNull);
