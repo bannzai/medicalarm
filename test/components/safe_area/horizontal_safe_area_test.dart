@@ -7,8 +7,7 @@ import 'package:medicalarm/main.dart';
 
 /// 端末の safe area を模した画面で、画面・下のタブの帯・シート・覆いが左右の safe area の内側に収まるかを測る (#676)。
 void main() {
-  // 論理 1px = 物理 1px で測る。大きさは iPhone Duo の外側・内側の画面 (pt)、右端の列の幅は外側の実測の約 90pt を使う
-  const duoScreens = {'外側': Size(466, 678), '内側': Size(951, 669)};
+  // 論理 1px = 物理 1px で測る。右端の列の幅は、iPhone Duo の外側の画面の実測の約 90pt を使う
   const duoPadding = FakeViewPadding(right: 90, bottom: 21);
 
   /// テストの画面の大きさと safe area を端末に合わせ、テストの終わりに元へ戻す。
@@ -42,7 +41,8 @@ void main() {
     );
   }
 
-  for (final MapEntry(key: name, value: size) in duoScreens.entries) {
+  // iPhone Duo の外側・内側の画面の大きさ (pt)
+  for (final (name, size) in const [('外側', Size(466, 678)), ('内側', Size(951, 669))]) {
     testWidgets('iPhone Duo の$name: 画面と下のタブの帯が右端の列の手前で止まる', (tester) async {
       setUpView(tester, size: size, padding: duoPadding);
       await pumpApp(tester);
