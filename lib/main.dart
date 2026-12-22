@@ -11,6 +11,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:medicalarm/components/safe_area/horizontal_safe_area.dart';
 import 'package:medicalarm/features/root/page.dart';
 import 'package:medicalarm/l10n/app_localizations.dart';
 import 'package:medicalarm/provider/shared_preferences.dart';
@@ -284,11 +285,13 @@ class App extends StatelessWidget {
       home: const RootPage(),
       // メンテナンス中は通常の画面の代わりにメンテナンス中の画面を出す。
       // L は RootPage の AppLocalizationResolver が設定するため、その外側のここでは AppLocalizations.of で端末の言語の文を引く
-      builder: (context, child) => MaintenanceResolver(
-        stateURL: Uri.parse(Environment.maintenanceStateURL),
-        defaultMessage: AppLocalizations.of(context)!.maintenanceDefaultMessage,
-        onOpenURL: (url) => launchUrl(url, mode: LaunchMode.externalApplication),
-        child: child!,
+      builder: (context, child) => HorizontalSafeArea(
+        child: MaintenanceResolver(
+          stateURL: Uri.parse(Environment.maintenanceStateURL),
+          defaultMessage: AppLocalizations.of(context)!.maintenanceDefaultMessage,
+          onOpenURL: (url) => launchUrl(url, mode: LaunchMode.externalApplication),
+          child: child!,
+        ),
       ),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
