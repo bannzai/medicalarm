@@ -7,6 +7,9 @@ import 'package:medicalarm/main.dart';
 
 /// 端末の safe area を模した画面で、画面・下のタブの帯・シート・覆いが左右の safe area の内側に収まるかを測る (#676)。
 void main() {
+  // iPhone Duo の外側・内側の画面の大きさ (pt)
+  const duoOuter = Size(466, 678);
+  const duoInner = Size(951, 669);
   // 論理 1px = 物理 1px で測る。右端の列の幅は、iPhone Duo の外側の画面の実測の約 90pt を使う
   const duoPadding = FakeViewPadding(right: 90, bottom: 21);
 
@@ -41,8 +44,7 @@ void main() {
     );
   }
 
-  // iPhone Duo の外側・内側の画面の大きさ (pt)
-  for (final (name, size) in const [('外側', Size(466, 678)), ('内側', Size(951, 669))]) {
+  for (final (name, size) in const [('外側', duoOuter), ('内側', duoInner)]) {
     testWidgets('iPhone Duo の$name: 画面と下のタブの帯が右端の列の手前で止まる', (tester) async {
       setUpView(tester, size: size, padding: duoPadding);
       await pumpApp(tester);
@@ -63,27 +65,27 @@ void main() {
   }
 
   testWidgets('左に safe area がある時は、画面の左端がその内側で始まる', (tester) async {
-    setUpView(tester, size: const Size(951, 669), padding: const FakeViewPadding(left: 90));
+    setUpView(tester, size: duoInner, padding: const FakeViewPadding(left: 90));
     await pumpApp(tester);
 
-    expect(tester.getRect(find.byType(Scaffold)), const Rect.fromLTRB(90, 0, 951, 669));
+    expect(tester.getRect(find.byType(Scaffold)), Rect.fromLTRB(90, 0, duoInner.width, duoInner.height));
   });
 
   testWidgets('空いた列を画面の背景色で塗る', (tester) async {
-    setUpView(tester, size: const Size(466, 678), padding: duoPadding);
+    setUpView(tester, size: duoOuter, padding: duoPadding);
     await pumpApp(tester);
 
     final filled = find.descendant(of: find.byType(HorizontalSafeArea), matching: find.byType(ColoredBox)).first;
-    expect(tester.getRect(filled), const Rect.fromLTRB(0, 0, 466, 678));
+    expect(tester.getRect(filled), Offset.zero & duoOuter);
     expect(tester.widget<ColoredBox>(filled).color, appThemeData().scaffoldBackgroundColor);
   });
 
   testWidgets('アプリ本体の builder が、画面を左右の safe area の内側に置く', (tester) async {
-    setUpView(tester, size: const Size(466, 678), padding: duoPadding);
+    setUpView(tester, size: duoOuter, padding: duoPadding);
     await tester.pumpWidget(const ProviderScope(child: App()));
 
     // メンテナンスの状態を読み終わるまでの Scaffold を測る。RootPage は Firebase を読むため、その前で止める
-    expect(tester.getRect(find.byType(Scaffold)), Rect.fromLTRB(0, 0, 466 - duoPadding.right, 678));
+    expect(tester.getRect(find.byType(Scaffold)), Rect.fromLTRB(0, 0, duoOuter.width - duoPadding.right, duoOuter.height));
 
     // 状態の読み取りの待ち (2 秒) のタイマーを、画面を外してから終わらせる
     await tester.pumpWidget(const SizedBox());
