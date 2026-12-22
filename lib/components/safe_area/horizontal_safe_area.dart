@@ -17,7 +17,7 @@ class HorizontalSafeArea extends StatelessWidget {
     return ColoredBox(
       // 空いた列を、時刻・電波の表示が読める明るい画面の背景と同じ色で塗る
       color: Theme.of(context).scaffoldBackgroundColor,
-      child: SafeArea(top: false, bottom: false, child: child),
+      child: SafeArea(top: false, bottom: false, left: false, right: false, child: child),
     );
   }
 }
