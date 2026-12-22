@@ -28,8 +28,8 @@ class TextEditSheet extends HookWidget {
             color: Colors.white,
             borderRadius: BorderRadius.only(topLeft: Radius.circular(16), topRight: Radius.circular(16)),
           ),
-          // シートの背景は左右の safe area の下まで広げ、入力欄と保存ボタンだけを左右の safe area の内側に置く
-          // (他のシートの Scaffold / SafeArea と同じ役割。上下は従来どおりシート自身が余白を持つ)
+          // 入力欄と保存ボタンを左右の safe area の内側に置く (他のシートの Scaffold / SafeArea と同じ役割。
+          // 上下は従来どおりシート自身が余白を持つ)。シートの面は、アプリ全体を包む HorizontalSafeArea が内側に収める
           child: SafeArea(
             top: false,
             bottom: false,
