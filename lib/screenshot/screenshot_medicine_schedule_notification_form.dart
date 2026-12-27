@@ -4,6 +4,7 @@ import 'package:medicalarm/entity/medicine.dart';
 import 'package:medicalarm/features/localization/l.dart';
 import 'package:medicalarm/features/medicine_form/components/section_layout.dart';
 import 'package:medicalarm/theme/form.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 class ScreenshotMedicineScheduleNotificationFormPage extends HookWidget {
   const ScreenshotMedicineScheduleNotificationFormPage({
@@ -44,8 +45,10 @@ class ScreenshotMedicineScheduleNotificationFormPage extends HookWidget {
       },
       child: FormTheme(
         child: Scaffold(
-          appBar: AppBar(
-            title: Text(L.medicationScheduleNotificationSetting, style: TextStyle(color: primaryColor)),
+          appBar: HorizontalSafeAreaAppBar(
+            appBar: AppBar(
+              title: Text(L.medicationScheduleNotificationSetting, style: TextStyle(color: primaryColor)),
+            ),
           ),
           body: SafeArea(
             child: SingleChildScrollView(

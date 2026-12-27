@@ -13,6 +13,7 @@ import 'package:medicalarm/features/onboarding/components/welcome_step.dart';
 import 'package:medicalarm/features/onboarding/steps.dart';
 import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 /// 初回起動時の課金転換型オンボーディング。価値宣言 → ペイン認識 → パーソナライズ → (価値提示・目標設定) → プラン生成 → 結果提示の順に進み、
 /// 結果画面の CTA で [onPlanStartPressed] を呼ぶ。設計: documents/onboarding-funnel-design.md
@@ -80,27 +81,29 @@ class OnboardingPage extends HookConsumerWidget {
       },
       child: Scaffold(
         backgroundColor: AppColors.background,
-        appBar: AppBar(
-          backgroundColor: AppColors.background,
-          elevation: 0,
-          automaticallyImplyLeading: false,
-          leading: step.canGoBack
-              ? IconButton(
-                  icon: const Icon(Icons.arrow_back),
-                  color: primaryColor,
-                  tooltip: L.onboardingBack,
-                  onPressed: isTransitioning.value ? null : goBack,
-                )
-              : null,
-          title: Semantics(
-            identifier: 'onboarding_progress',
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(4),
-              child: LinearProgressIndicator(
-                value: (stepIndex.value + 1) / steps.length,
-                minHeight: 8,
-                backgroundColor: primaryColor.withValues(alpha: 0.15),
-                valueColor: AlwaysStoppedAnimation(primaryColor),
+        appBar: HorizontalSafeAreaAppBar(
+          appBar: AppBar(
+            backgroundColor: AppColors.background,
+            elevation: 0,
+            automaticallyImplyLeading: false,
+            leading: step.canGoBack
+                ? IconButton(
+                    icon: const Icon(Icons.arrow_back),
+                    color: primaryColor,
+                    tooltip: L.onboardingBack,
+                    onPressed: isTransitioning.value ? null : goBack,
+                  )
+                : null,
+            title: Semantics(
+              identifier: 'onboarding_progress',
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: LinearProgressIndicator(
+                  value: (stepIndex.value + 1) / steps.length,
+                  minHeight: 8,
+                  backgroundColor: primaryColor.withValues(alpha: 0.15),
+                  valueColor: AlwaysStoppedAnimation(primaryColor),
+                ),
               ),
             ),
           ),

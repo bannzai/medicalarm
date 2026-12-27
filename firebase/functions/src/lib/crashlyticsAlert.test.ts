@@ -2,8 +2,8 @@
 import { CRASHLYTICS_SLACK_CHANNEL, currentProjectId } from "./crashlyticsAlert";
 
 describe("CRASHLYTICS_SLACK_CHANNEL", () => {
-  it("#medicalarm-notification を指す", () => {
-    expect(CRASHLYTICS_SLACK_CHANNEL).toBe("#medicalarm-notification");
+  it("#medicalarm-notification のチャンネル ID を指す", () => {
+    expect(CRASHLYTICS_SLACK_CHANNEL).toBe("C0C0LRV6CHX");
   });
 });
 

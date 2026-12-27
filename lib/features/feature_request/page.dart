@@ -7,6 +7,7 @@ import 'package:medicalarm/features/localization/l.dart';
 import 'package:medicalarm/provider/feature_request.dart';
 import 'package:medicalarm/theme/form.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 /// 機能要望の本文と任意のメールアドレスを入力して送るフォーム。送信に成功すると閉じて SnackBar を出す。
 class FeatureRequestFormPage extends HookConsumerWidget {
@@ -27,11 +28,13 @@ class FeatureRequestFormPage extends HookConsumerWidget {
           onTap: () => FocusScope.of(context).unfocus(),
           child: FormTheme(
             child: Scaffold(
-              appBar: AppBar(
-                title: Text(L.featureRequestTitle, style: TextStyle(color: Theme.of(context).colorScheme.primary)),
-                leading: IconButton(
-                  icon: const Icon(Icons.close),
-                  onPressed: () => Navigator.of(context).pop(),
+              appBar: HorizontalSafeAreaAppBar(
+                appBar: AppBar(
+                  title: Text(L.featureRequestTitle, style: TextStyle(color: Theme.of(context).colorScheme.primary)),
+                  leading: IconButton(
+                    icon: const Icon(Icons.close),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
                 ),
               ),
               body: SafeArea(

@@ -11,6 +11,7 @@ import 'package:medicalarm/features/medicine_form/components/schedule/notificati
 import 'package:medicalarm/provider/app_user.dart';
 import 'package:medicalarm/provider/group_member_notification_settings.dart';
 import 'package:medicalarm/theme/form.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 /// スケジュールの通知設定画面。
 ///
@@ -155,8 +156,10 @@ class _ScheduleSettingScaffold extends HookWidget {
       },
       child: FormTheme(
         child: Scaffold(
-          appBar: AppBar(
-            title: Text(L.medicationScheduleNotificationSetting, style: TextStyle(color: primaryColor)),
+          appBar: HorizontalSafeAreaAppBar(
+            appBar: AppBar(
+              title: Text(L.medicationScheduleNotificationSetting, style: TextStyle(color: primaryColor)),
+            ),
           ),
           body: SafeArea(
             child: SingleChildScrollView(
