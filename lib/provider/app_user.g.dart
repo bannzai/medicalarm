@@ -86,11 +86,16 @@ final class AppUserProvider extends $FunctionalProvider<AsyncValue<AppUser>, App
 
 String _$appUserHash() => r'ba194a96944f6c3713a705684d24bc1c358fd399';
 
+/// 現在のユーザーの user ドキュメントをサーバーから取得する [ServerAppUserFetch] を返す。
+
 @ProviderFor(serverAppUserFetch)
 final serverAppUserFetchProvider = ServerAppUserFetchProvider._();
 
+/// 現在のユーザーの user ドキュメントをサーバーから取得する [ServerAppUserFetch] を返す。
+
 final class ServerAppUserFetchProvider extends $FunctionalProvider<ServerAppUserFetch, ServerAppUserFetch, ServerAppUserFetch>
     with $Provider<ServerAppUserFetch> {
+  /// 現在のユーザーの user ドキュメントをサーバーから取得する [ServerAppUserFetch] を返す。
   ServerAppUserFetchProvider._()
     : super(
         from: null,
