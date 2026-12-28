@@ -39,7 +39,7 @@ void main() {
   // 編集モードの MedicineFormPage(全画面モーダル)で一時停止トグルを操作した時に、
   // SnackBar がモーダルの背後(ルートの ScaffoldMessenger)ではなくモーダル内に表示されることを検証する。
   // https://github.com/bannzai/medicalarm/issues/245
-  testWidgets('お薬登録フォーム(モーダル)内の一時停止トグルで SnackBar がモーダル内に表示される', (WidgetTester tester) async {
+  testWidgets('薬登録フォーム(モーダル)内の一時停止トグルで SnackBar がモーダル内に表示される', (WidgetTester tester) async {
     // フォーム全体と一時停止トグルが1画面に収まるように十分な高さを確保する
     tester.view.physicalSize = const Size(800, 1400);
     tester.view.devicePixelRatio = 1.0;
@@ -107,7 +107,7 @@ void main() {
 
     // SnackBar がモーダル(MedicineFormPage)内の ScaffoldMessenger に表示されること。
     // 修正前はルートの ScaffoldMessenger に表示されるため MedicineFormPage の子孫には存在しない
-    expect(find.text(L.medicinePausedSnackbar), findsOneWidget);
+    expect(find.text(L.medicinePausedSnackbar('テスト薬')), findsOneWidget);
     expect(find.descendant(of: find.byType(MedicineFormPage), matching: find.byType(SnackBar)), findsOneWidget);
 
     // SnackBar の自動クローズタイマーを消化して pending timer を残さない
