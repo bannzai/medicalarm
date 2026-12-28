@@ -65,6 +65,7 @@ class MedicinesPageBody extends HookConsumerWidget {
         ),
         floatingActionButton: MedicalAddFloatingActionButtonChild(
           medicines: medicines,
+          showsAddMedicineButton: true,
         ),
       ),
     );

@@ -19,9 +19,12 @@ import 'package:medicalarm/features/localization/l.dart';
 const double medicalAddFloatingActionButtonBottomInset = 140;
 
 class MedicalAddFloatingActionButtonChild extends HookConsumerWidget {
-  const MedicalAddFloatingActionButtonChild({super.key, required this.medicines});
+  const MedicalAddFloatingActionButtonChild({super.key, required this.medicines, required this.showsAddMedicineButton});
 
   final List<Medicine> medicines;
+
+  /// 「お薬を追加」のボタンを出すか。同じ文言のボタンを持つ未登録の時刻のカードが本文に出ている間は false を渡す。
+  final bool showsAddMedicineButton;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -51,17 +54,19 @@ class MedicalAddFloatingActionButtonChild extends HookConsumerWidget {
               ),
             ],
           ],
-          ElevatedButton.icon(
-            onPressed: createdMedicinesCount < Medicine.maxCount(hasPremiumEntitlement: customerInfo?.hasPremiumEntitlement)
-                ? () {
-                    analytics.logEvent(name: 'medications_add_pressed');
-                    showMedicineForm(context, null);
-                  }
-                : null,
-            icon: const Icon(Icons.add),
-            label: Text(L.addMedicine),
-          ),
-          const SizedBox(height: 8),
+          if (showsAddMedicineButton) ...[
+            ElevatedButton.icon(
+              onPressed: createdMedicinesCount < Medicine.maxCount(hasPremiumEntitlement: customerInfo?.hasPremiumEntitlement)
+                  ? () {
+                      analytics.logEvent(name: 'medications_add_pressed');
+                      showMedicineForm(context, null);
+                    }
+                  : null,
+              icon: const Icon(Icons.add),
+              label: Text(L.addMedicine),
+            ),
+            const SizedBox(height: 8),
+          ],
           MedicineImageImportButton(medicines: medicines),
         ],
       ),
