@@ -180,6 +180,28 @@ Future<void> initializePurchase(String uid) async {
   traceLaunchStage(stage: 'Purchases.logIn', operation: () => Purchases.logIn(uid));
 }
 
+/// RevenueCat の SDK を [appUserID] の顧客で初期化し直し、SDK が持つ CustomerInfo のキャッシュを捨てさせる。
+/// [isPurchaseSDKEnabled] が false のビルドでは SDK を呼ばない
+Future<void> reconfigurePurchase({required String appUserID}) async {
+  if (!isPurchaseSDKEnabled) {
+    return;
+  }
+  await Purchases.configure(PurchasesConfiguration(Secret.revenueCatPublicAPIKey)..appUserID = appUserID);
+}
+
+/// RevenueCat の SDK から今の CustomerInfo を読む。
+/// [isPurchaseSDKEnabled] が false のビルドと、SDK が読めなかった時は null を返す
+Future<CustomerInfo?> currentCustomerInfoOrNull() async {
+  if (!isPurchaseSDKEnabled) {
+    return null;
+  }
+  try {
+    return await Purchases.getCustomerInfo();
+  } catch (_) {
+    return null;
+  }
+}
+
 final purchaseProvider = Provider((ref) => Purchase());
 
 class Purchase {

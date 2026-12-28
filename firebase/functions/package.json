@@ -6,11 +6,11 @@
     "format": "eslint --help",
     "build": "tsc",
     "rebuild": "rm -rf lib && npm run build",
-    "serve": "npm run build && firebase emulators:start --only functions",
-    "shell": "npm run build && firebase functions:shell",
+    "serve": "npm run build && firebase emulators:start --only functions --project prod",
+    "shell": "npm run build && firebase functions:shell --project prod",
     "start": "npm run shell",
-    "deploy": "firebase deploy --only functions",
-    "logs": "firebase functions:log",
+    "deploy": "firebase deploy --only functions --project prod",
+    "logs": "firebase functions:log --project prod",
     "test": "jest"
   },
   "engines": {

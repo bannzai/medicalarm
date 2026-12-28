@@ -38,4 +38,33 @@ void main() {
       expect(purchasesMethodCalls, isEmpty);
     });
   });
+
+  group('#reconfigurePurchase', () {
+    test('debug ビルドでは RevenueCat の SDK を呼ばずに終わる', () async {
+      final purchasesMethodCalls = <MethodCall>[];
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(purchasesChannel, (methodCall) async {
+        purchasesMethodCalls.add(methodCall);
+        return null;
+      });
+      addTearDown(() => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(purchasesChannel, null));
+
+      await reconfigurePurchase(appUserID: 'test_user_id');
+
+      expect(purchasesMethodCalls, isEmpty);
+    });
+  });
+
+  group('#currentCustomerInfoOrNull', () {
+    test('debug ビルドでは RevenueCat の SDK を呼ばずに null を返す', () async {
+      final purchasesMethodCalls = <MethodCall>[];
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(purchasesChannel, (methodCall) async {
+        purchasesMethodCalls.add(methodCall);
+        return null;
+      });
+      addTearDown(() => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(purchasesChannel, null));
+
+      expect(await currentCustomerInfoOrNull(), isNull);
+      expect(purchasesMethodCalls, isEmpty);
+    });
+  });
 }

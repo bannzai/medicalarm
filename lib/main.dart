@@ -89,7 +89,7 @@ void main() async {
     }
 
     // ローカルの Firebase Emulator に接続する開発用ゲート。
-    // `--dart-define=USE_FIREBASE_EMULATOR=true` を付けたビルドのみ有効で、デフォルト(未指定)では本番に接続する。
+    // `--dart-define=USE_FIREBASE_EMULATOR=true` を付けたビルドのみ有効で、デフォルト(未指定)では ios/Firebase/GoogleService-Info.plist のプロジェクト (配布のビルドは本番、E2E と simtunnel のビルドは dev) に接続する。
     // Cloud Functions は instanceFor(region:) が (app, region) 単位でインスタンスをキャッシュするため、
     // ここで接続したインスタンスは utils/functions/firebase_functions.dart のグローバル functions と同一で、そちらにも効く。
     if (const bool.fromEnvironment('USE_FIREBASE_EMULATOR')) {
