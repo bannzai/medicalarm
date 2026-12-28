@@ -73,7 +73,7 @@ class MedicineScheduleAddButton extends HookConsumerWidget {
                 },
           icon: const Icon(Icons.add),
           label: Text(L.addMedicationSchedule, style: const TextStyle(fontWeight: FontWeight.bold)),
-          style: capsuleTextButtonStyle(context),
+          style: capsuleTextButtonStyle,
         ),
       ],
     );

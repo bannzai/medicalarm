@@ -17,6 +17,7 @@ import 'package:medicalarm/theme/form.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/functions/firebase_functions.dart';
 import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
+import 'package:medicalarm/style/color.dart';
 
 /// グループ設定画面。名前編集（オーナーのみ）・メンバー一覧・メンバー削除（オーナーのみ）・
 /// 自分の表示名編集・招待コード発行を行う。
@@ -57,7 +58,6 @@ class GroupSettingPageBody extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final primaryColor = Theme.of(context).colorScheme.primary;
     final appUserID = ref.watch(appUserIDProvider);
     final isOwner = group.ownerUserID == appUserID;
     final groupNameUpdate = ref.watch(groupNameUpdateProvider(groupID: groupID));
@@ -71,7 +71,7 @@ class GroupSettingPageBody extends HookConsumerWidget {
       },
       child: FormTheme(
         child: Scaffold(
-          appBar: HorizontalSafeAreaAppBar(appBar: AppBar(title: Text(L.groupSettings, style: TextStyle(color: primaryColor)))),
+          appBar: HorizontalSafeAreaAppBar(appBar: AppBar(title: Text(L.groupSettings, style: const TextStyle(color: TextColor.main)))),
           body: SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0),
@@ -232,14 +232,13 @@ class _MemberBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final primaryColor = Theme.of(context).colorScheme.primary;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
-        color: primaryColor.withValues(alpha: 0.1),
+        color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(4),
       ),
-      child: Text(text, style: TextStyle(fontSize: 12, color: primaryColor)),
+      child: Text(text, style: const TextStyle(fontSize: 12, color: TextColor.main)),
     );
   }
 }
