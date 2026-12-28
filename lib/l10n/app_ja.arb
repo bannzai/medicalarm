@@ -99,7 +99,7 @@
   "@medicationHistory": {
     "description": "服薬履歴を表示する画面のタイトル"
   },
-  "noMedicationHistory": "服薬履歴がありません",
+  "noMedicationHistory": "この日の服薬の記録はありません",
   "@noMedicationHistory": {
     "description": "服薬履歴が存在しない場合に表示するメッセージ"
   },
@@ -471,9 +471,13 @@
   "@writeDiary": {
     "description": "その日の日記がまだない場合に表示する日記投稿画面への導線ボタンテキスト"
   },
-  "editDiaryTooltip": "日記を編集",
-  "@editDiaryTooltip": {
-    "description": "カレンダーの日付詳細シートにある日記編集アイコンの tooltip"
+  "edit": "編集",
+  "@edit": {
+    "description": "カレンダーの日付詳細シートにある、日記を編集するボタン"
+  },
+  "hideKeyboard": "キーボードを閉じる",
+  "@hideKeyboard": {
+    "description": "日記の入力画面のキーボードの上にある、キーボードを下げるアイコンのボタンの読み上げ用の説明"
   },
   "medicineRegistrationLimit": "薬の登録数を",
   "@medicineRegistrationLimit": {
@@ -959,9 +963,15 @@
   "@medicationPauseDescription": {
     "description": "薬の稼働/一時停止トグルの説明文"
   },
-  "medicinePausedSnackbar": "薬の服用を一時停止しました",
+  "medicinePausedSnackbar": "「{medicineName}」の服用を一時停止しました。再開するまで通知は届きません",
   "@medicinePausedSnackbar": {
-    "description": "薬を一時停止したときに表示するSnackbarのメッセージ"
+    "description": "薬を一時停止したときに表示するSnackbarのメッセージ",
+    "placeholders": {
+      "medicineName": {
+        "type": "String",
+        "example": "ロキソニン"
+      }
+    }
   },
   "medicationHistoryDeletedSnackbar": "服薬記録を取り消しました",
   "@medicationHistoryDeletedSnackbar": {
@@ -999,9 +1009,23 @@
       }
     }
   },
-  "medicineResumedSnackbar": "薬の服用を再開しました",
+  "medicineResumedSnackbar": "「{medicineName}」の服用を再開しました",
   "@medicineResumedSnackbar": {
-    "description": "一時停止中の薬を再開したときに表示するSnackbarのメッセージ"
+    "description": "一時停止中の薬を再開したときに表示するSnackbarのメッセージ",
+    "placeholders": {
+      "medicineName": {
+        "type": "String",
+        "example": "ロキソニン"
+      }
+    }
+  },
+  "medicineStatusTaking": "服用中",
+  "@medicineStatusTaking": {
+    "description": "薬一覧のカードのスイッチの横に出す、服用中の薬の状態"
+  },
+  "medicineStatusPaused": "一時停止中",
+  "@medicineStatusPaused": {
+    "description": "薬一覧のカードのスイッチの横に出す、服用を一時停止している薬の状態"
   },
   "medicineEditTooltip": "薬を編集",
   "@medicineEditTooltip": {
