@@ -6,6 +6,7 @@
   "onboardingMedicationExampleChildDosage": "2 kertaa päivässä, 1 tabletti kerrallaan",
   "onboardingMedicationExampleSelfDosage": "Kerran päivässä, 3 tablettia kerralla",
   "onboardingMedicationExampleParent": "Vanhempi",
+  "onboardingMedicationExampleParentDosage": "3 kertaa päivässä, 1 annospussi jauhemaista lääkettä kerrallaan",
   "onboardingMedicationLater": "Myöhemmin",
   "onboardingMedicationPlaceholderTitle": "Lääkkeitä ei ole rekisteröity",
   "onboardingMedicationPlaceholderBody": "Muistutamme sinua kirjaamaan lääkkeesi tähän aikaan",

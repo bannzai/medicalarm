@@ -6,6 +6,7 @@
   "onboardingMedicationExampleChildDosage": "Twice a day, 1 tablet each time",
   "onboardingMedicationExampleSelfDosage": "Once a day, 3 tablets per dose",
   "onboardingMedicationExampleParent": "Parent",
+  "onboardingMedicationExampleParentDosage": "3 times a day, 1 sachet of powdered medicine each time",
   "onboardingMedicationLater": "Later",
   "onboardingMedicationPlaceholderTitle": "No medications registered",
   "onboardingMedicationPlaceholderBody": "We’ll remind you to log your medication at this time",

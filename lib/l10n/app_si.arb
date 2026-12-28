@@ -6,6 +6,7 @@
   "onboardingMedicationExampleChildDosage": "දිනකට 2 වරක්, වරකට පෙති 1ක්",
   "onboardingMedicationExampleSelfDosage": "දිනකට එක් වරක්, එක් වරකට පෙති 3ක්",
   "onboardingMedicationExampleParent": "මව හෝ පියා",
+  "onboardingMedicationExampleParentDosage": "දිනකට 3 වරක්, එක් වරකට කුඩු ඖෂධ පැකට්ටුවක්",
   "onboardingMedicationLater": "පසුව",
   "onboardingMedicationPlaceholderTitle": "ඖෂධ කිසිවක් ලියාපදිංචි කර නැත",
   "onboardingMedicationPlaceholderBody": "මෙම වේලාවේදී ඔබේ ඖෂධය සටහන් කරන ලෙස දැනුම් දෙන්නෙමු",

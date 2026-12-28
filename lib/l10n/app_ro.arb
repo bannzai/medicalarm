@@ -6,6 +6,7 @@
   "onboardingMedicationExampleChildDosage": "De 2 ori pe zi, câte 1 comprimat",
   "onboardingMedicationExampleSelfDosage": "O dată pe zi, 3 comprimate la fiecare administrare",
   "onboardingMedicationExampleParent": "Părinte",
+  "onboardingMedicationExampleParentDosage": "De 3 ori pe zi, câte 1 plic de medicament pulbere",
   "onboardingMedicationLater": "Mai târziu",
   "onboardingMedicationPlaceholderTitle": "Nu există medicamente înregistrate",
   "onboardingMedicationPlaceholderBody": "Vă vom anunța să înregistrați medicamentul la această oră",

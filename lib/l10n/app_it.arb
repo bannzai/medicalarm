@@ -6,6 +6,7 @@
   "onboardingMedicationExampleChildDosage": "2 volte al giorno, 1 compressa per volta",
   "onboardingMedicationExampleSelfDosage": "Una volta al giorno, 3 compresse per dose",
   "onboardingMedicationExampleParent": "Genitore",
+  "onboardingMedicationExampleParentDosage": "3 volte al giorno, 1 bustina di medicinale in polvere per volta",
   "onboardingMedicationLater": "Più tardi",
   "onboardingMedicationPlaceholderTitle": "Nessun farmaco registrato",
   "onboardingMedicationPlaceholderBody": "Ti ricorderemo di registrare il farmaco a quest’ora",

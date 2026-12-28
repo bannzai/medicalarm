@@ -6,6 +6,7 @@
   "onboardingMedicationExampleChildDosage": "2 φορές την ημέρα, 1 δισκίο κάθε φορά",
   "onboardingMedicationExampleSelfDosage": "Μία φορά την ημέρα, 3 δισκία ανά δόση",
   "onboardingMedicationExampleParent": "Γονέας",
+  "onboardingMedicationExampleParentDosage": "3 φορές την ημέρα, 1 φακελάκι φαρμάκου σε σκόνη κάθε φορά",
   "onboardingMedicationLater": "Αργότερα",
   "onboardingMedicationPlaceholderTitle": "Δεν έχουν καταχωριστεί φάρμακα",
   "onboardingMedicationPlaceholderBody": "Θα σας ειδοποιήσουμε να καταχωρίσετε το φάρμακό σας αυτή την ώρα",

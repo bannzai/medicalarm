@@ -6,6 +6,7 @@
   "onboardingMedicationExampleChildDosage": "2krát denně, vždy 1 tableta",
   "onboardingMedicationExampleSelfDosage": "Jednou denně, 3 tablety na dávku",
   "onboardingMedicationExampleParent": "Rodič",
+  "onboardingMedicationExampleParentDosage": "3× denně, pokaždé 1 sáček práškového léku",
   "onboardingMedicationLater": "Později",
   "onboardingMedicationPlaceholderTitle": "Nejsou zaregistrovány žádné léky",
   "onboardingMedicationPlaceholderBody": "V tomto čase vás upozorníme, abyste zaznamenali užití léku",

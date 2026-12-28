@@ -6,6 +6,7 @@
   "onboardingMedicationExampleChildDosage": "Egunean 2 aldiz, aldi bakoitzean pilula 1",
   "onboardingMedicationExampleSelfDosage": "Egunean behin, 3 pilula hartualdi bakoitzean",
   "onboardingMedicationExampleParent": "Gurasoa",
+  "onboardingMedicationExampleParentDosage": "Egunean 3 aldiz, aldi bakoitzean hauts erako sendagaiaren zorrotxo 1",
   "onboardingMedicationLater": "Geroago",
   "onboardingMedicationPlaceholderTitle": "Ez dago botikarik erregistratuta",
   "onboardingMedicationPlaceholderBody": "Ordu honetan zure botika erregistratzeko jakinaraziko dizugu",

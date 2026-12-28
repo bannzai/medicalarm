@@ -6,6 +6,7 @@
   "onboardingMedicationExampleChildDosage": "2 waith y dydd, 1 dabled bob tro",
   "onboardingMedicationExampleSelfDosage": "Unwaith y dydd, 3 tabled bob tro",
   "onboardingMedicationExampleParent": "Rhiant",
+  "onboardingMedicationExampleParentDosage": "3 gwaith y dydd, 1 sachet o feddyginiaeth bowdr bob tro",
   "onboardingMedicationLater": "Yn ddiweddarach",
   "onboardingMedicationPlaceholderTitle": "Nid oes unrhyw feddyginiaeth wedi'i chofrestru",
   "onboardingMedicationPlaceholderBody": "Byddwn yn eich hysbysu i gofrestru eich meddyginiaeth ar yr adeg hon",

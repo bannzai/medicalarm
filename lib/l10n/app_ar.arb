@@ -6,6 +6,7 @@
   "onboardingMedicationExampleChildDosage": "مرتان يوميًا، قرص واحد في كل مرة",
   "onboardingMedicationExampleSelfDosage": "مرة واحدة يوميًا، 3 أقراص في كل مرة",
   "onboardingMedicationExampleParent": "أحد الوالدين",
+  "onboardingMedicationExampleParentDosage": "3 مرات يوميًا، كيس واحد من الدواء المسحوق في كل مرة",
   "onboardingMedicationLater": "لاحقًا",
   "onboardingMedicationPlaceholderTitle": "لا توجد أدوية مسجّلة",
   "onboardingMedicationPlaceholderBody": "سنذكّرك بتسجيل دوائك في هذا الوقت",

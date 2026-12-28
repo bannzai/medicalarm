@@ -6,6 +6,7 @@
   "onboardingMedicationExampleChildDosage": "2 herë në ditë, nga 1 tabletë çdo herë",
   "onboardingMedicationExampleSelfDosage": "Një herë në ditë, 3 tableta për dozë",
   "onboardingMedicationExampleParent": "Prind",
+  "onboardingMedicationExampleParentDosage": "3 herë në ditë, nga 1 qese ilaçi pluhur çdo herë",
   "onboardingMedicationLater": "Më vonë",
   "onboardingMedicationPlaceholderTitle": "Nuk ka ilaçe të regjistruara",
   "onboardingMedicationPlaceholderBody": "Në këtë orë do t’ju njoftojmë të regjistroni ilaçin",

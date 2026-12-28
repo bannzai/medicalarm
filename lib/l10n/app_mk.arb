@@ -6,6 +6,7 @@
   "onboardingMedicationExampleChildDosage": "2 пати дневно, по 1 таблета",
   "onboardingMedicationExampleSelfDosage": "Еднаш дневно, по 3 таблети при секое земање",
   "onboardingMedicationExampleParent": "Родител",
+  "onboardingMedicationExampleParentDosage": "3 пати дневно, по 1 кесичка лек во прав",
   "onboardingMedicationLater": "Подоцна",
   "onboardingMedicationPlaceholderTitle": "Нема регистрирани лекови",
   "onboardingMedicationPlaceholderBody": "Во ова време ќе ве известиме да го регистрирате лекот",

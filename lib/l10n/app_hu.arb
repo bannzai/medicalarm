@@ -6,6 +6,7 @@
   "onboardingMedicationExampleChildDosage": "Naponta 2-szer, alkalmanként 1 tabletta",
   "onboardingMedicationExampleSelfDosage": "Naponta egyszer, alkalmanként 3 tabletta",
   "onboardingMedicationExampleParent": "Szülő",
+  "onboardingMedicationExampleParentDosage": "Naponta 3 alkalommal, alkalmanként 1 tasak gyógyszerpor",
   "onboardingMedicationLater": "Később",
   "onboardingMedicationPlaceholderTitle": "Nincs regisztrált gyógyszer",
   "onboardingMedicationPlaceholderBody": "Ekkor emlékeztetünk a gyógyszer bevitelének rögzítésére",

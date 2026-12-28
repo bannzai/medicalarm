@@ -6,6 +6,7 @@
   "onboardingMedicationExampleChildDosage": "2 korda päevas, 1 tablett korraga",
   "onboardingMedicationExampleSelfDosage": "Üks kord päevas, 3 tabletti korraga",
   "onboardingMedicationExampleParent": "Vanem",
+  "onboardingMedicationExampleParentDosage": "3 korda päevas, iga kord 1 kotike pulbrilist ravimit",
   "onboardingMedicationLater": "Hiljem",
   "onboardingMedicationPlaceholderTitle": "Ravimeid pole registreeritud",
   "onboardingMedicationPlaceholderBody": "Anname sulle sel ajal teada, et registreeriksid oma ravimi",

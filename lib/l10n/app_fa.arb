@@ -6,6 +6,7 @@
   "onboardingMedicationExampleChildDosage": "روزی ۲ بار، هر بار ۱ قرص",
   "onboardingMedicationExampleSelfDosage": "روزی یک بار، هر بار ۳ قرص",
   "onboardingMedicationExampleParent": "پدر یا مادر",
+  "onboardingMedicationExampleParentDosage": "روزی ۳ بار، هر بار ۱ بسته داروی پودری",
   "onboardingMedicationLater": "بعداً",
   "onboardingMedicationPlaceholderTitle": "هیچ دارویی ثبت نشده است",
   "onboardingMedicationPlaceholderBody": "در این زمان به شما یادآوری می‌کنیم دارویتان را ثبت کنید",

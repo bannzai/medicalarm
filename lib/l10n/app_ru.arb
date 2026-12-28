@@ -6,6 +6,7 @@
   "onboardingMedicationExampleChildDosage": "2 раза в день, по 1 таблетке",
   "onboardingMedicationExampleSelfDosage": "1 раз в день, по 3 таблетки за приём",
   "onboardingMedicationExampleParent": "Родитель",
+  "onboardingMedicationExampleParentDosage": "3 раза в день, по 1 пакетику порошкового лекарства",
   "onboardingMedicationLater": "Позже",
   "onboardingMedicationPlaceholderTitle": "Лекарства не зарегистрированы",
   "onboardingMedicationPlaceholderBody": "В это время мы напомним вам зарегистрировать лекарство",

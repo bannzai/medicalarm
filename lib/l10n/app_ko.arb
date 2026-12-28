@@ -6,6 +6,7 @@
   "onboardingMedicationExampleChildDosage": "하루 2회, 1회 1정",
   "onboardingMedicationExampleSelfDosage": "하루 1회, 1회 3정",
   "onboardingMedicationExampleParent": "부모님",
+  "onboardingMedicationExampleParentDosage": "하루 3회, 1회에 가루약 1포",
   "onboardingMedicationLater": "나중에",
   "onboardingMedicationPlaceholderTitle": "등록된 약이 없습니다",
   "onboardingMedicationPlaceholderBody": "이 시간에 복약을 등록하라고 알려드려요",

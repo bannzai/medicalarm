@@ -6,6 +6,7 @@
   "onboardingMedicationExampleChildDosage": "ມື້ລະ 2 ເທື່ອ, ເທື່ອລະ 1 ເມັດ",
   "onboardingMedicationExampleSelfDosage": "ມື້ລະ 1 ຄັ້ງ, ຄັ້ງລະ 3 ເມັດ",
   "onboardingMedicationExampleParent": "ພໍ່ ຫຼື ແມ່",
+  "onboardingMedicationExampleParentDosage": "ມື້ລະ 3 ເທື່ອ, ເທື່ອລະ 1 ຊອງຢາຝຸ່ນ",
   "onboardingMedicationLater": "ພາຍຫຼັງ",
   "onboardingMedicationPlaceholderTitle": "ບໍ່ມີຢາທີ່ລົງທະບຽນ",
   "onboardingMedicationPlaceholderBody": "ເຮົາຈະແຈ້ງເຕືອນໃຫ້ທ່ານລົງບັນທຶກຢາໃນເວລານີ້",
