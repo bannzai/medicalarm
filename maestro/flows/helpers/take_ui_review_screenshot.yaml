@@ -15,3 +15,5 @@ appId: com.bannzai.medicalarm
           timeout: 3000
       - assertNotVisible: "AdMob native ad validator"
       - takeScreenshot: tmp/ui-review/${SCREEN_ID}
+      # 確かめてから撮るまでの間に出たポップアップは残り続けるため、撮った後にも確かめる。撮り直すと同じ名前の画像を上書きする
+      - assertNotVisible: "AdMob native ad validator"

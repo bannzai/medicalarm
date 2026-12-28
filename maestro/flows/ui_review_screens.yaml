@@ -105,12 +105,23 @@ appId: com.bannzai.medicalarm
       CLOSE_TEXT: "保存"
 # 未チェックのチェックボックスは「0」の要素として取れる。08:00 を記録すると「0」は 19:00 の 1 つだけになり、
 # 続けて押すと最低服用間隔が空いていない 2 回目の記録になる
-- runFlow:
-    file: helpers/tap_until_visible.yaml
-    env:
-      TAP_TEXT: "0"
-      NEXT_TEXT: "(?s).*服用済.*"
-      NEXT_TIMEOUT: "15000"
+- retry:
+    maxRetries: 3
+    commands:
+      - runFlow: helpers/dismiss_ad_validator.yaml
+      # 記録の表示が 15 秒より遅れてやり直す時に、残った 19:00 の「0」を押さないよう、19:00 より上の「0」がある間だけタップする
+      - runFlow:
+          when:
+            visible:
+              text: "0"
+              above: "19:00"
+          commands:
+            - tapOn:
+                text: "0"
+                above: "19:00"
+      - extendedWaitUntil:
+          visible: "(?s).*服用済.*"
+          timeout: 15000
 - runFlow:
     file: helpers/tap_until_visible.yaml
     env:
