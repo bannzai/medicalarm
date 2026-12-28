@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -125,11 +126,14 @@ CustomerInfo _premiumCustomerInfo() {
 }
 
 /// [plan] を端末に保存し、薬を [medicines] だけ登録した状態で [screen] を表示する。
+/// カードを出すかの判定に使う値の読み込み中・失敗は、[hasRegisteredMedicines]・[doseReceivers] で差し替えて作る。
 Future<void> _pumpScreen(
   WidgetTester tester, {
   required Widget screen,
   required OnboardingMedicationPlan? plan,
   required List<Medicine> medicines,
+  Stream<bool>? hasRegisteredMedicines,
+  Stream<List<DoseReceiver>>? doseReceivers,
 }) async {
   // カード 3 枚と下部のボタンがスクロールせずに収まる大きさ
   tester.view.physicalSize = const Size(800, 2000);
@@ -139,10 +143,9 @@ Future<void> _pumpScreen(
     if (plan != null)
       '${StringKey.onboardingMedicationPlan}:${jsonEncode([_userID, _groupID])}': jsonEncode(plan.toJson()),
   });
-  final sharedPreferences = await SharedPreferences.getInstance();
   await tester.pumpWidget(ProviderScope(
     overrides: [
-      sharedPreferencesProvider.overrideWithValue(sharedPreferences),
+      sharedPreferencesProvider.overrideWithValue(await SharedPreferences.getInstance()),
       userDatabaseProvider.overrideWith((ref) => UserDatabase(userID: _userID)),
       currentGroupDatabaseProvider.overrideWith((ref) => GroupDatabase(groupID: _groupID)),
       currentGroupIDProvider.overrideWith(_FakeCurrentGroupID.new),
@@ -152,8 +155,8 @@ Future<void> _pumpScreen(
       isGoogleLinkedProvider.overrideWith((ref) => false),
       customerInfoProvider.overrideWith((ref) => Stream.value(_premiumCustomerInfo())),
       activeMedicinesProvider.overrideWith((ref) => Stream.value(medicines)),
-      hasRegisteredMedicinesProvider.overrideWith((ref) => Stream.value(medicines.isNotEmpty)),
-      doseReceiversProvider.overrideWith((ref) => Stream.value([DoseReceiver.firstUser(userID: _userID)])),
+      hasRegisteredMedicinesProvider.overrideWith((ref) => hasRegisteredMedicines ?? Stream.value(medicines.isNotEmpty)),
+      doseReceiversProvider.overrideWith((ref) => doseReceivers ?? Stream.value([DoseReceiver.firstUser(userID: _userID)])),
       medicationHistoriesByDateProvider.overrideWith((ref, date) => Stream.value([])),
       registerReminderLocalNotificationProvider.overrideWith((ref) => _FakeRegisterReminderLocalNotification(ref)),
     ],
@@ -262,6 +265,28 @@ void main() {
     expect(find.byType(MedicationPlaceholderTile), findsNothing);
     expect(_addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild), findsOneWidget);
   });
+
+  for (final (description, hasRegisteredMedicines, doseReceivers) in <(String, Stream<bool>?, Stream<List<DoseReceiver>>?)>[
+    ('登録済みの薬があるかを読み込んでいる間', Stream.fromFuture(Completer<bool>().future), null),
+    ('登録済みの薬があるかの読み込みに失敗した時', Stream.error(Exception('読み込みの失敗')), null),
+    ('服用者を読み込んでいる間', null, Stream.fromFuture(Completer<List<DoseReceiver>>().future)),
+    ('服用者の読み込みに失敗した時', null, Stream.error(Exception('読み込みの失敗'))),
+    ('保存済みの時刻の服用者が見つからない時', null, Stream.value([])),
+  ]) {
+    testWidgets('$descriptionはカードが出ないため、画面の下にお薬を追加が出る', (tester) async {
+      await _pumpScreen(
+        tester,
+        screen: const MedicationsPage(),
+        plan: _plan(hours: [8], createdDateTime: _fixedNow),
+        medicines: [],
+        hasRegisteredMedicines: hasRegisteredMedicines,
+        doseReceivers: doseReceivers,
+      );
+
+      expect(find.byType(MedicationPlaceholderTile), findsNothing);
+      expect(_addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild), findsOneWidget);
+    });
+  }
 
   testWidgets('登録数が上限の時は、上限の文言が出てお薬を追加と画像から登録は押せない', (tester) async {
     await _pumpScreen(
