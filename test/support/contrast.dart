@@ -40,12 +40,16 @@ Color? _filledColor({required Element element}) {
   return null;
 }
 
+/// [finder] の文字 (Text) かアイコン (Icon) を実際に描いた色を返す。
+Color paintedColor(WidgetTester tester, {required Finder finder}) {
+  return tester.renderObject<RenderParagraph>(find.descendant(of: finder, matching: find.byType(RichText))).text.style!.color!;
+}
+
 /// [finder] の文字 (Text) かアイコン (Icon) の実際に描いた色と、その後ろに実際に塗られた色のコントラスト比を返す。
 /// 半透明の色は、不透明な色に当たるまで後ろの色を重ねて求める。
 double paintedContrastRatio(WidgetTester tester, {required Finder finder}) {
-  final richText = find.descendant(of: finder, matching: find.byType(RichText));
   final filledColors = <Color>[];
-  tester.element(richText).visitAncestorElements((ancestor) {
+  tester.element(find.descendant(of: finder, matching: find.byType(RichText))).visitAncestorElements((ancestor) {
     final color = _filledColor(element: ancestor);
     if (color != null) {
       filledColors.add(color);
@@ -56,7 +60,7 @@ double paintedContrastRatio(WidgetTester tester, {required Finder finder}) {
 
   final background = filledColors.reversed.reduce((back, front) => Color.alphaBlend(front, back));
   return contrastRatio(
-    foreground: Color.alphaBlend(tester.renderObject<RenderParagraph>(richText).text.style!.color!, background),
+    foreground: Color.alphaBlend(paintedColor(tester, finder: finder), background),
     background: background,
   );
 }

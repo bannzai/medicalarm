@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:medicalarm/components/button/buttons.dart';
+import 'package:medicalarm/components/button/user_delete.dart';
 import 'package:medicalarm/components/calendar/day/tile.dart';
 import 'package:medicalarm/components/calendar/weekly/badge.dart';
 import 'package:medicalarm/entity/diary.dart';
@@ -11,24 +12,36 @@ import 'package:medicalarm/entity/group.dart';
 import 'package:medicalarm/entity/medication_frequency.dart';
 import 'package:medicalarm/entity/medication_history.dart';
 import 'package:medicalarm/entity/medicine.dart';
+import 'package:medicalarm/features/account_link/sheet.dart';
 import 'package:medicalarm/features/calendar/components/day_detail_sheet.dart';
 import 'package:medicalarm/features/diary_post/page.dart';
+import 'package:medicalarm/features/dose_receiver_form/page.dart';
+import 'package:medicalarm/features/feature_request/page.dart';
 import 'package:medicalarm/features/group/group_icon.dart';
+import 'package:medicalarm/features/group_create/page.dart';
+import 'package:medicalarm/features/group_invitation/page.dart';
 import 'package:medicalarm/features/group_list/page.dart';
+import 'package:medicalarm/features/group_setting/page.dart';
 import 'package:medicalarm/features/home/page.dart';
 import 'package:medicalarm/features/localization/l.dart';
+import 'package:medicalarm/features/medication_frequency_form/page.dart';
 import 'package:medicalarm/features/medications/components/card_layout.dart';
 import 'package:medicalarm/features/medications_histories/page.dart';
 import 'package:medicalarm/features/medicine_form/page.dart';
+import 'package:medicalarm/features/medicine_image_import/review_sheet.dart';
+import 'package:medicalarm/features/medicine_schedule_setting_form/page.dart';
 import 'package:medicalarm/features/medicines/page.dart';
+import 'package:medicalarm/features/onboarding/components/before_after_step.dart';
 import 'package:medicalarm/features/onboarding/components/layout.dart';
 import 'package:medicalarm/features/onboarding/components/plan_result_step.dart';
 import 'package:medicalarm/features/onboarding/page.dart';
 import 'package:medicalarm/features/onboarding/steps.dart';
+import 'package:medicalarm/features/promotion_start/page.dart';
 import 'package:medicalarm/features/resolver/database.dart';
 import 'package:medicalarm/main.dart';
 import 'package:medicalarm/provider/app_user.dart';
 import 'package:medicalarm/provider/diary.dart';
+import 'package:medicalarm/provider/dose_receiver.dart';
 import 'package:medicalarm/provider/medication_history.dart';
 import 'package:medicalarm/provider/medicine.dart';
 import 'package:medicalarm/provider/user_groups.dart';
@@ -39,6 +52,7 @@ import 'package:medicalarm/utils/date_time/weekday.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
+import '../support/app_links.dart';
 import '../support/contrast.dart';
 
 /// WCAG 2.1 AA の通常の文字の下限。https://www.w3.org/TR/WCAG21/#contrast-minimum
@@ -90,6 +104,9 @@ Future<void> _pump(WidgetTester tester, {required Widget home}) async {
         activeMedicinesProvider.overrideWith((ref) => Stream.value([_medicine])),
         customerInfoProvider.overrideWith((ref) => const Stream<CustomerInfo>.empty()),
         diariesForDateTimeRangeProvider.overrideWith((ref, dateTimeRange) => Stream.value(<Diary>[])),
+        doseReceiversProvider.overrideWith((ref) => Stream.value(<DoseReceiver>[])),
+        isAppleLinkedProvider.overrideWithValue(false),
+        isGoogleLinkedProvider.overrideWithValue(false),
         medicationHistoriesByDateProvider.overrideWith((ref, date) => Stream.value(<MedicationHistory>[])),
       ],
       child: MaterialApp(theme: appThemeData(), home: home),
@@ -106,6 +123,21 @@ void _expectReadableText(WidgetTester tester, Finder finder) {
 /// [finder] の押せるアイコンの、描いた色と背景の色の比が [_minimumIconContrastRatio] 以上であることを確かめる。
 void _expectVisibleIcon(WidgetTester tester, Finder finder) {
   expect(paintedContrastRatio(tester, finder: finder), greaterThanOrEqualTo(_minimumIconContrastRatio), reason: '$finder');
+}
+
+/// [home] の [finder] の文字が、Flutter の既定のテーマ [defaultTheme] で描いた時と同じ色になることを確かめる。
+Future<void> _expectDefaultColor(WidgetTester tester, {required ThemeData defaultTheme, required Widget home, required Finder finder}) async {
+  await _pump(
+    tester,
+    home: Theme(data: defaultTheme, child: home),
+  );
+  final defaultColor = paintedColor(tester, finder: finder);
+  await _pump(
+    tester,
+    home: Theme(data: appThemeData(), child: home),
+  );
+
+  expect(paintedColor(tester, finder: finder), defaultColor);
 }
 
 // #695: 明るい背景に AppColors.primary (#EE817B) の文字を載せるとコントラスト比が 2.27〜2.60:1 になり読みにくい。
@@ -226,6 +258,108 @@ void main() {
     _expectVisibleIcon(tester, find.descendant(of: find.byType(AppBar), matching: find.byIcon(Icons.delete)));
   });
 
+  testWidgets('服用者を選ぶ画面の上部のバーの見出し', (tester) async {
+    await _pump(tester, home: DoseReceiverFormPage(doseReceiver: ValueNotifier(null)));
+
+    _expectReadableText(tester, find.descendant(of: find.byType(AppBar), matching: find.text(L.doseReceiver)));
+  });
+
+  testWidgets('機能の要望の画面の上部のバーの見出し', (tester) async {
+    await _pump(tester, home: const FeatureRequestFormPage());
+
+    _expectReadableText(tester, find.descendant(of: find.byType(AppBar), matching: find.text(L.featureRequestTitle)));
+  });
+
+  testWidgets('グループに参加する画面の上部のバーの見出し', (tester) async {
+    await _pump(tester, home: const GroupInvitationPage());
+
+    _expectReadableText(tester, find.descendant(of: find.byType(AppBar), matching: find.text(L.joinGroup)));
+  });
+
+  testWidgets('通知の設定の画面の上部のバーの見出し', (tester) async {
+    mockAppLinksEventChannel();
+    await _pump(
+      tester,
+      home: MedicineScheduleSettingFormPage(schedule: _schedule, schedules: ValueNotifier([_schedule]), index: 0, medicine: null),
+    );
+
+    _expectReadableText(tester, find.descendant(of: find.byType(AppBar), matching: find.text(L.medicationScheduleNotificationSetting)));
+  });
+
+  testWidgets('お薬手帳の画像の取り込みの確認の画面の上部のバーの見出し', (tester) async {
+    await _pump(tester, home: const MedicineImageImportReviewSheet(candidates: [], maxSelectableCount: 1));
+
+    _expectReadableText(tester, find.descendant(of: find.byType(AppBar), matching: find.text(L.medicineImageImportReviewTitle)));
+  });
+
+  testWidgets('服用の頻度を選ぶ画面の見出し', (tester) async {
+    await _pump(tester, home: MedicationFrequencyFormPage(frequency: ValueNotifier(const MedicationFrequency.daily())));
+
+    _expectReadableText(tester, find.text(L.medicationFrequency));
+  });
+
+  testWidgets('グループを作る画面の上部のバーの見出しと、薄いピンクの面に載る選択中のアイコン', (tester) async {
+    await _pump(tester, home: const GroupCreatePage());
+
+    _expectReadableText(tester, find.descendant(of: find.byType(AppBar), matching: find.text(L.createGroup)));
+    _expectVisibleIcon(tester, find.byIcon(groupIconData('home')));
+  });
+
+  testWidgets('グループの設定の画面の上部のバーの見出しと、薄いピンクの面に載るメンバーの札', (tester) async {
+    await _pump(
+      tester,
+      home: const GroupSettingPageBody(
+        groupID: 'group-1',
+        group: Group(id: 'group-1', memberUserIDs: [_userID], name: '家族', ownerUserID: _userID),
+        userProfiles: [],
+      ),
+    );
+
+    _expectReadableText(tester, find.descendant(of: find.byType(AppBar), matching: find.text(L.groupSettings)));
+    _expectReadableText(tester, find.text(L.youLabel));
+    _expectReadableText(tester, find.text(L.ownerLabel));
+  });
+
+  testWidgets('アカウントの引き継ぎのシートの見出し', (tester) async {
+    await _pump(
+      tester,
+      home: Scaffold(
+        body: Builder(
+          builder: (context) => TextButton(onPressed: () => showAccountLinkSheet(context), child: const Text('開く')),
+        ),
+      ),
+    );
+    await tester.tap(find.text('開く'));
+    await tester.pumpAndSettle();
+
+    _expectReadableText(tester, find.text(L.accountLink));
+  });
+
+  testWidgets('無料体験の案内の画面の、薄いピンクの面に載る見出し', (tester) async {
+    await _pump(
+      tester,
+      // 繰り返しのアニメーションを止め、描画が落ち着くようにする
+      home: TickerMode(
+        enabled: false,
+        child: PromotionStartPage(onStartPromotion: () {}, onCancel: () {}),
+      ),
+    );
+
+    _expectReadableText(tester, find.text(L.specialGift));
+  });
+
+  testWidgets('初回の案内の、使う前と使った後を比べる画面の「使った後」の見出し', (tester) async {
+    await _pump(
+      tester,
+      home: Scaffold(
+        backgroundColor: AppColors.background,
+        body: OnboardingBeforeAfterStep(stepIndex: ValueNotifier(0), index: 0),
+      ),
+    );
+
+    _expectReadableText(tester, find.text(L.onboardingAfterLabel));
+  });
+
   testWidgets('初回の案内の画面の見出し', (tester) async {
     await _pump(
       tester,
@@ -328,4 +462,34 @@ void main() {
 
     _expectReadableText(tester, find.text('15'));
   });
+
+  for (final (name, decoration, isFocused) in [
+    ('入力中でエラーの欄', const InputDecoration(labelText: 'ラベル', errorText: 'エラー'), true),
+    ('入力中でない欄', const InputDecoration(labelText: 'ラベル', floatingLabelBehavior: FloatingLabelBehavior.always), false),
+  ]) {
+    testWidgets('$name の上に浮くラベルは Flutter の既定の色のまま', (tester) async {
+      await _expectDefaultColor(
+        tester,
+        defaultTheme: appThemeData().copyWith(inputDecorationTheme: const InputDecorationThemeData()),
+        home: Scaffold(
+          body: TextField(autofocus: isFocused, decoration: decoration),
+        ),
+        finder: find.text('ラベル'),
+      );
+    });
+  }
+
+  for (final (name, initialDate, firstDate) in [
+    ('選択中の今日', DateTime(2026, 1, 15), DateTime(2026, 1, 1)),
+    ('選べない今日', DateTime(2026, 1, 20), DateTime(2026, 1, 16)),
+  ]) {
+    testWidgets('日付を選ぶダイアログの、$name の日付は Flutter の既定の色のまま', (tester) async {
+      await _expectDefaultColor(
+        tester,
+        defaultTheme: appThemeData().copyWith(datePickerTheme: const DatePickerThemeData()),
+        home: DatePickerDialog(initialDate: initialDate, firstDate: firstDate, lastDate: DateTime(2026, 1, 31), currentDate: DateTime(2026, 1, 15)),
+        finder: find.text('15'),
+      );
+    });
+  }
 }

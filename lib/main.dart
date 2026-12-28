@@ -224,6 +224,7 @@ ThemeData appThemeData() {
       contentPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
       // Flutter の既定では、入力中の欄の上に浮くラベルの文字が colorScheme.primary になり、コントラスト比 4.5:1 に届かない (#695)。
       // 空の TextStyle を返した状態 (無効・エラー・入力中でない) は Flutter の既定の色になる
+      // (既定の style に merge される: https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/material/input_decorator.dart の _getFloatingLabelStyle)
       floatingLabelStyle: WidgetStateTextStyle.resolveWith(
         (states) => states.contains(WidgetState.focused) && !states.contains(WidgetState.error) ? const TextStyle(color: TextColor.main) : const TextStyle(),
       ),
@@ -231,6 +232,7 @@ ThemeData appThemeData() {
     datePickerTheme: DatePickerThemeData(
       // Flutter の既定では、選んでいない今日の日付の文字が colorScheme.primary になり、コントラスト比 4.5:1 に届かない (#695)。
       // null を返した状態 (選択中・選べない日) は Flutter の既定の色になる
+      // (null なら defaults を読む: https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/material/calendar_date_picker.dart の _DayState)
       todayForegroundColor: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.selected) || states.contains(WidgetState.disabled) ? null : TextColor.main,
       ),
