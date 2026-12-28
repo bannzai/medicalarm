@@ -28,6 +28,15 @@ class _RecordingErrorLogger extends ErrorLogger {
   }
 }
 
+/// errorLogger を、記録した例外を読める [_RecordingErrorLogger] に差し替えて返す。テストの終わりに元の errorLogger へ戻す。
+_RecordingErrorLogger _replaceErrorLogger() {
+  final originalErrorLogger = errorLogger;
+  final recordingErrorLogger = _RecordingErrorLogger();
+  errorLogger = recordingErrorLogger;
+  addTearDown(() => errorLogger = originalErrorLogger);
+  return recordingErrorLogger;
+}
+
 /// [firebaseAuth] と、[sharedPreferencesValues] を保存した SharedPreferences で SignInResolver を描画する。サインインできたら uid を表示する。
 Future<void> _pumpSignInResolver(
   WidgetTester tester, {
@@ -52,12 +61,7 @@ void main() {
   group('SignInResolver の匿名サインインの失敗', () {
     late _RecordingErrorLogger recordingErrorLogger;
 
-    setUp(() {
-      final originalErrorLogger = errorLogger;
-      recordingErrorLogger = _RecordingErrorLogger();
-      errorLogger = recordingErrorLogger;
-      addTearDown(() => errorLogger = originalErrorLogger);
-    });
+    setUp(() => recordingErrorLogger = _replaceErrorLogger());
 
     testWidgets('signInAnonymously が例外を出したら、スピナーではなく再試行の画面を出して失敗を記録する', (tester) async {
       final firebaseAuth = MockFirebaseAuth();
@@ -106,12 +110,7 @@ void main() {
   group('SignInResolver の匿名サインインが返らない時', () {
     late _RecordingErrorLogger recordingErrorLogger;
 
-    setUp(() {
-      final originalErrorLogger = errorLogger;
-      recordingErrorLogger = _RecordingErrorLogger();
-      errorLogger = recordingErrorLogger;
-      addTearDown(() => errorLogger = originalErrorLogger);
-    });
+    setUp(() => recordingErrorLogger = _replaceErrorLogger());
 
     testWidgets('signInAnonymously が返らなくても、時間切れの直前まではスピナーのまま何も記録しない', (tester) async {
       final firebaseAuth = MockFirebaseAuth();
@@ -193,12 +192,7 @@ void main() {
   group('SignInResolver が匿名サインインの完了前に破棄された時', () {
     late _RecordingErrorLogger recordingErrorLogger;
 
-    setUp(() {
-      final originalErrorLogger = errorLogger;
-      recordingErrorLogger = _RecordingErrorLogger();
-      errorLogger = recordingErrorLogger;
-      addTearDown(() => errorLogger = originalErrorLogger);
-    });
+    setUp(() => recordingErrorLogger = _replaceErrorLogger());
 
     testWidgets('破棄の後にサインインが成功しても、例外も失敗の記録も出ない', (tester) async {
       final firebaseAuth = MockFirebaseAuth();
@@ -254,12 +248,7 @@ void main() {
   group('開発者メニューで匿名サインインの時間切れを予約した時', () {
     late _RecordingErrorLogger recordingErrorLogger;
 
-    setUp(() {
-      final originalErrorLogger = errorLogger;
-      recordingErrorLogger = _RecordingErrorLogger();
-      errorLogger = recordingErrorLogger;
-      addTearDown(() => errorLogger = originalErrorLogger);
-    });
+    setUp(() => recordingErrorLogger = _replaceErrorLogger());
 
     testWidgets('signInAnonymously を呼ばずに時間切れの再試行の画面を出し、予約を消す', (tester) async {
       final firebaseAuth = MockFirebaseAuth();

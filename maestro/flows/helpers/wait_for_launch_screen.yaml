@@ -13,7 +13,7 @@ appId: com.bannzai.medicalarm
     visible: "(?s)(${LAUNCH_TEXT}|再試行)"
     timeout: 240000
 # 押す回数の上限 3 回: 匿名サインインの一時的な停止が続けて 2 度起きても抜けられ、かつ時間切れの再試行の画面は
-# signInAnonymouslyTimeout (30 秒) ごとに出るため、上限まで押しても 2 分ほどで失敗の判定がつく回数として選んだ。停止が続けて起きる頻度は計っていない (未確認)
+# signInAnonymouslyTimeout (lib/features/resolver/auth.dart) ごとに出るため、上限まで押しても失敗の判定が長引かない回数として選んだ。停止が続けて起きる頻度は計っていない (未確認)
 - repeat:
     while:
       visible: "再試行"

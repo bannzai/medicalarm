@@ -21,7 +21,7 @@ appId: com.bannzai.medicalarm
 - launchApp:
     clearState: false
     clearKeychain: true
-# 予約した時間切れ (signInAnonymouslyTimeout の 30 秒) の後に再試行の画面が出ることを確かめてから helper に渡す。
+# 予約した時間切れ (signInAnonymouslyTimeout) の後に再試行の画面が出ることを確かめてから helper に渡す。
 # 出ないまま helper が先の画面を見つけると、再試行の分岐を通らずに成功してしまうため。240 秒は helper の起動直後の待ちと同じ長さ
 - extendedWaitUntil:
     visible: "再試行"
