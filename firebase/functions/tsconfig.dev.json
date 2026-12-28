@@ -1,6 +1,10 @@
 {
+  "compilerOptions": {
+    // typescript-eslint 8 は、allowJs が無いと include に書いた .js・.mjs を対象のファイルとして見つけられない
+    "allowJs": true
+  },
   "include": [
-    ".eslintrc.js",
+    "eslint.config.mjs",
     "jest.config.js",
     "src/**/*.test.ts"
   ]
