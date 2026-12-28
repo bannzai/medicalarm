@@ -5,6 +5,7 @@
   "onboardingMedicationExampleChild": "সন্তান",
   "onboardingMedicationExampleChildDosage": "দিনে ২ বার, প্রতিবার ১টি ট্যাবলেট",
   "onboardingMedicationExampleSelfDosage": "দিনে একবার, প্রতিবার ৩টি ট্যাবলেট",
+  "onboardingMedicationExampleParent": "বাবা বা মা",
   "onboardingMedicationLater": "পরে",
   "onboardingMedicationPlaceholderTitle": "কোনো ওষুধ নিবন্ধিত নেই",
   "onboardingMedicationPlaceholderBody": "এই সময়ে ওষুধ নিবন্ধনের জন্য আপনাকে জানানো হবে",

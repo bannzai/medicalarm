@@ -5,6 +5,7 @@
   "onboardingMedicationExampleChild": "Barn",
   "onboardingMedicationExampleChildDosage": "2 gange dagligt, 1 tablet ad gangen",
   "onboardingMedicationExampleSelfDosage": "Én gang dagligt, 3 tabletter pr. dosis",
+  "onboardingMedicationExampleParent": "Forælder",
   "onboardingMedicationLater": "Senere",
   "onboardingMedicationPlaceholderTitle": "Ingen medicin er registreret",
   "onboardingMedicationPlaceholderBody": "Vi giver dig besked om at registrere din medicin på dette tidspunkt",

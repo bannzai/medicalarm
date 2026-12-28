@@ -5,6 +5,7 @@
   "onboardingMedicationExampleChild": "Dijete",
   "onboardingMedicationExampleChildDosage": "2 puta dnevno, po 1 tableta",
   "onboardingMedicationExampleSelfDosage": "Jednom dnevno, 3 tablete po dozi",
+  "onboardingMedicationExampleParent": "Roditelj",
   "onboardingMedicationLater": "Kasnije",
   "onboardingMedicationPlaceholderTitle": "Nema registrovanih lijekova",
   "onboardingMedicationPlaceholderBody": "U ovo vrijeme ćemo vas obavijestiti da registrujete lijek",

@@ -5,6 +5,7 @@
   "onboardingMedicationExampleChild": "Bērns",
   "onboardingMedicationExampleChildDosage": "2 reizes dienā, pa 1 tabletei",
   "onboardingMedicationExampleSelfDosage": "Reizi dienā, 3 tabletes vienā reizē",
+  "onboardingMedicationExampleParent": "Vecāks",
   "onboardingMedicationLater": "Vēlāk",
   "onboardingMedicationPlaceholderTitle": "Nav reģistrētu medikamentu",
   "onboardingMedicationPlaceholderBody": "Šajā laikā atgādināsim reģistrēt zāles",

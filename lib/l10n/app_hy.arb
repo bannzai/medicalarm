@@ -5,6 +5,7 @@
   "onboardingMedicationExampleChild": "Երեխա",
   "onboardingMedicationExampleChildDosage": "Օրական 2 անգամ, յուրաքանչյուր անգամ՝ 1 հաբ",
   "onboardingMedicationExampleSelfDosage": "Օրական մեկ անգամ, յուրաքանչյուր ընդունման ժամանակ՝ 3 հաբ",
+  "onboardingMedicationExampleParent": "Ծնող",
   "onboardingMedicationLater": "Ավելի ուշ",
   "onboardingMedicationPlaceholderTitle": "Դեղեր գրանցված չեն",
   "onboardingMedicationPlaceholderBody": "Այս ժամին ձեզ կհիշեցնենք գրանցել ձեր դեղը",

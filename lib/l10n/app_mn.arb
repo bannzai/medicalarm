@@ -5,6 +5,7 @@
   "onboardingMedicationExampleChild": "Хүүхэд",
   "onboardingMedicationExampleChildDosage": "Өдөрт 2 удаа, нэг удаад 1 шахмал",
   "onboardingMedicationExampleSelfDosage": "Өдөрт 1 удаа, нэг удаад 3 шахмал",
+  "onboardingMedicationExampleParent": "Эцэг эх",
   "onboardingMedicationLater": "Дараа",
   "onboardingMedicationPlaceholderTitle": "Бүртгэгдсэн эм байхгүй байна",
   "onboardingMedicationPlaceholderBody": "Энэ цагт эмээ бүртгэхийг танд сануулна",

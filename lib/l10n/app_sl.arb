@@ -5,6 +5,7 @@
   "onboardingMedicationExampleChild": "Otrok",
   "onboardingMedicationExampleChildDosage": "2-krat na dan, vsakič 1 tableta",
   "onboardingMedicationExampleSelfDosage": "Enkrat na dan, po 3 tablete na odmerek",
+  "onboardingMedicationExampleParent": "Starš",
   "onboardingMedicationLater": "Pozneje",
   "onboardingMedicationPlaceholderTitle": "Ni registriranih zdravil",
   "onboardingMedicationPlaceholderBody": "Ob tem času vas bomo obvestili, da zabeležite svoje zdravilo",

@@ -5,6 +5,7 @@
   "onboardingMedicationExampleChild": "बच्चा",
   "onboardingMedicationExampleChildDosage": "दिनमा २ पटक, प्रत्येक पटक १ चक्की",
   "onboardingMedicationExampleSelfDosage": "दिनमा एक पटक, प्रत्येक पटक ३ चक्की",
+  "onboardingMedicationExampleParent": "आमा वा बुबा",
   "onboardingMedicationLater": "पछि",
   "onboardingMedicationPlaceholderTitle": "कुनै पनि औषधि दर्ता गरिएको छैन",
   "onboardingMedicationPlaceholderBody": "यस समयमा तपाईंलाई औषधि दर्ता गर्न सूचित गरिनेछ",

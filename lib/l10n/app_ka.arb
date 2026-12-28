@@ -5,6 +5,7 @@
   "onboardingMedicationExampleChild": "შვილი",
   "onboardingMedicationExampleChildDosage": "დღეში 2-ჯერ, თითო ჯერზე 1 ტაბლეტი",
   "onboardingMedicationExampleSelfDosage": "დღეში ერთხელ, თითო მიღებაზე 3 ტაბლეტი",
+  "onboardingMedicationExampleParent": "მშობელი",
   "onboardingMedicationLater": "მოგვიანებით",
   "onboardingMedicationPlaceholderTitle": "მედიკამენტები რეგისტრირებული არ არის",
   "onboardingMedicationPlaceholderBody": "ამ დროს შეგატყობინებთ, რომ დაარეგისტრიროთ თქვენი წამალი",

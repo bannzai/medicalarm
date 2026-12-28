@@ -5,6 +5,7 @@
   "onboardingMedicationExampleChild": "Çocuk",
   "onboardingMedicationExampleChildDosage": "Günde 2 kez, her seferinde 1 tablet",
   "onboardingMedicationExampleSelfDosage": "Günde bir kez, her seferinde 3 tablet",
+  "onboardingMedicationExampleParent": "Ebeveyn",
   "onboardingMedicationLater": "Daha sonra",
   "onboardingMedicationPlaceholderTitle": "Kayıtlı ilaç yok",
   "onboardingMedicationPlaceholderBody": "Bu saatte ilacınızı kaydetmeniz için sizi bilgilendireceğiz",

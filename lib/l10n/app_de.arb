@@ -5,6 +5,7 @@
   "onboardingMedicationExampleChild": "Kind",
   "onboardingMedicationExampleChildDosage": "2-mal täglich, jeweils 1 Tablette",
   "onboardingMedicationExampleSelfDosage": "Einmal täglich, 3 Tabletten pro Einnahme",
+  "onboardingMedicationExampleParent": "Elternteil",
   "onboardingMedicationLater": "Später",
   "onboardingMedicationPlaceholderTitle": "Keine Medikamente registriert",
   "onboardingMedicationPlaceholderBody": "Zu dieser Zeit erinnern wir dich daran, dein Medikament zu registrieren",

@@ -5,6 +5,7 @@
   "onboardingMedicationExampleChild": "ကလေး",
   "onboardingMedicationExampleChildDosage": "တစ်နေ့ ၂ ကြိမ်၊ တစ်ကြိမ်လျှင် ဆေးပြား ၁ ပြား",
   "onboardingMedicationExampleSelfDosage": "တစ်နေ့တစ်ကြိမ်၊ တစ်ကြိမ်လျှင် ဆေးပြား ၃ ပြား",
+  "onboardingMedicationExampleParent": "မိဘ",
   "onboardingMedicationLater": "နောက်မှ",
   "onboardingMedicationPlaceholderTitle": "မှတ်ပုံတင်ထားသော ဆေးဝါးများ မရှိပါ",
   "onboardingMedicationPlaceholderBody": "ဤအချိန်တွင် သင့်ဆေးကို မှတ်တမ်းတင်ရန် အသိပေးပါမည်",

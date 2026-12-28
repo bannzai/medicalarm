@@ -5,6 +5,7 @@
   "onboardingMedicationExampleChild": "Vaikas",
   "onboardingMedicationExampleChildDosage": "2 kartus per dieną, po 1 tabletę",
   "onboardingMedicationExampleSelfDosage": "Kartą per dieną, po 3 tabletes vienu kartu",
+  "onboardingMedicationExampleParent": "Vienas iš tėvų",
   "onboardingMedicationLater": "Vėliau",
   "onboardingMedicationPlaceholderTitle": "Vaistų neužregistruota",
   "onboardingMedicationPlaceholderBody": "Šiuo metu priminsime užregistruoti vaistus",

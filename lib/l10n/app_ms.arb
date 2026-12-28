@@ -5,6 +5,7 @@
   "onboardingMedicationExampleChild": "Anak",
   "onboardingMedicationExampleChildDosage": "2 kali sehari, 1 tablet setiap kali",
   "onboardingMedicationExampleSelfDosage": "Sekali sehari, 3 tablet setiap kali makan ubat",
+  "onboardingMedicationExampleParent": "Ibu atau bapa",
   "onboardingMedicationLater": "Nanti",
   "onboardingMedicationPlaceholderTitle": "Tiada ubat didaftarkan",
   "onboardingMedicationPlaceholderBody": "Kami akan mengingatkan anda untuk merekodkan ubat pada waktu ini",

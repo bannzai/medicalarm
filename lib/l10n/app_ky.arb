@@ -5,6 +5,7 @@
   "onboardingMedicationExampleChild": "Бала",
   "onboardingMedicationExampleChildDosage": "Күнүнө 2 жолу, ар бир жолу 1 таблетка",
   "onboardingMedicationExampleSelfDosage": "Күнүнө 1 жолу, ар бир кабыл алууда 3 таблетка",
+  "onboardingMedicationExampleParent": "Ата-эне",
   "onboardingMedicationLater": "Кийинчерээк",
   "onboardingMedicationPlaceholderTitle": "Эч кандай дары катталган эмес",
   "onboardingMedicationPlaceholderBody": "Бул убакта дарыңызды каттоону эскертебиз",

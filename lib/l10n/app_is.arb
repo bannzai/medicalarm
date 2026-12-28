@@ -5,6 +5,7 @@
   "onboardingMedicationExampleChild": "Barn",
   "onboardingMedicationExampleChildDosage": "2 sinnum á dag, 1 tafla í hvert sinn",
   "onboardingMedicationExampleSelfDosage": "Einu sinni á dag, 3 töflur í hvert skipti",
+  "onboardingMedicationExampleParent": "Foreldri",
   "onboardingMedicationLater": "Síðar",
   "onboardingMedicationPlaceholderTitle": "Engin lyf skráð",
   "onboardingMedicationPlaceholderBody": "Við látum þig vita að skrá lyfið þitt á þessum tíma",
