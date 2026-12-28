@@ -10,7 +10,8 @@ appId: com.bannzai.medicalarm
     when:
       notVisible: "(?s).*テスト薬.*"
     commands:
-      - tapOn: "お薬を追加"
+      - tapOn: "お薬を登録"
+      - tapOn: "手入力で登録"
       - tapOn: "薬の名前"
       - inputText: "テスト薬"
       - tapOn: "完了"
