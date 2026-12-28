@@ -42,29 +42,15 @@ class MonthCalendar extends HookConsumerWidget {
             // アプリ全体のテーマは dividerColor: Colors.black のため、カレンダーの罫線には
             // 明示的に薄い色を指定する。黒罫線だとグリッドが太く重い印象になる (Pilll の月間カレンダーと同じ薄グレー基調)
             const Divider(height: 1, color: AppColors.border),
-            ...List.generate(CalendarConst.maxLineCount, (offset) {
-              if (weeks.length <= offset) {
-                return const Column(
-                  children: [
-                    SizedBox(height: CalendarConst.monthlyTileHeight),
-                    Divider(height: 1, color: AppColors.border),
-                  ],
-                );
-              }
-
-              final weekCalendar = weekCalendarBuilder(context, diaries, weeks[offset]);
-              return Column(
-                children: [
-                  weekCalendar,
-                  const Divider(height: 1, color: AppColors.border),
-                ],
-              );
-            }),
+            for (final (index, week) in weeks.indexed) ...[
+              if (index > 0) const Divider(height: 1, color: AppColors.border),
+              weekCalendarBuilder(context, diaries, week),
+            ],
           ],
         );
       },
       error: (error, _) => Text(error.toString()),
-      loading: () => const Indicator(),
+      loading: () => SizedBox(height: CalendarConst.monthlyCalendarHeight, child: const Indicator()),
     );
   }
 

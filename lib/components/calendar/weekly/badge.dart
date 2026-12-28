@@ -21,7 +21,7 @@ class WeekdayBadge extends StatelessWidget {
           child: Text(
             weekday.weekdayShortString(),
             textAlign: TextAlign.end,
-            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 9).merge(TextStyle(color: weekday.weekdayColor())),
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12).merge(TextStyle(color: weekday.weekdayColor())),
           ),
         ),
       ),
