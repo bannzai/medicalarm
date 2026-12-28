@@ -119,7 +119,7 @@ class MedicineFormPage extends HookConsumerWidget {
                           MediaQuery.withClampedTextScaling(
                             maxScaleFactor: 1.34,
                             child: TextButton(
-                              // 2 行に折り返した文字が AppBar の高さ 56 に収まるよう、上下の余白を無くす。左右は Material の TextButton の既定の 12
+                              // 2 行に折り返した文字が AppBar の高さ 56 に収まるよう、上下の余白を無くす。左右は本文の欄の左右の余白と同じ 12 にして、文字の右端を欄の右端にそろえる
                               style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 12)),
                               onPressed: () async {
                                 analytics.logEvent(name: 'medicine_form_delete_pressed');
