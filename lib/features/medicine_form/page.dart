@@ -29,6 +29,10 @@ import 'package:medicalarm/utils/local_notification/client.dart';
 import 'package:medicalarm/features/localization/l.dart';
 import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
+/// 「薬を削除」の文字を拡大する倍率の上限。
+/// AppBar の見出しと同じ倍率 (Flutter の AppBar の見出しの上限 1.34) で止め、文字を拡大しても AppBar からはみ出さないようにする
+const _deleteButtonMaxTextScaleFactor = 1.34;
+
 class MedicineFormPage extends HookConsumerWidget {
   final Medicine? medicine;
 
@@ -115,9 +119,8 @@ class MedicineFormPage extends HookConsumerWidget {
                       ),
                       actions: [
                         if (medicine case final medicine?)
-                          // AppBar の見出しと同じ倍率 (Flutter の AppBar の見出しの上限 1.34) で止め、文字を拡大しても AppBar からはみ出さないようにする
                           MediaQuery.withClampedTextScaling(
-                            maxScaleFactor: 1.34,
+                            maxScaleFactor: _deleteButtonMaxTextScaleFactor,
                             child: TextButton(
                               // 2 行に折り返した文字が AppBar の高さ 56 に収まるよう、上下の余白を無くす。左右は本文の欄の左右の余白と同じ 12 にして、文字の右端を欄の右端にそろえる
                               style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 12)),
@@ -144,7 +147,9 @@ class MedicineFormPage extends HookConsumerWidget {
                                   fit: BoxFit.scaleDown,
                                   child: ConstrainedBox(
                                     // 折り返す幅を文字と同じ倍率で広げ、拡大しても折り返す位置を変えない
-                                    constraints: BoxConstraints(maxWidth: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.34).scale(120)),
+                                    constraints: BoxConstraints(
+                                      maxWidth: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: _deleteButtonMaxTextScaleFactor).scale(120),
+                                    ),
                                     child: Text(
                                       L.deleteMedicine,
                                       textAlign: TextAlign.center,
