@@ -22,13 +22,13 @@ import '../../support/contrast.dart';
 import '../../support/customer_info.dart';
 import '../../support/screen_size.dart';
 
-/// 今日が [today] のカレンダーのタブを描く。[diaries] はどの期間にも返す日記。
+/// 今日が [today] のカレンダーのタブを描く。[diaries] はどの期間にも返す日記で、null なら読み込み中のままにする。
 Future<void> _pumpCalendarPage(
   WidgetTester tester, {
   required String locale,
   required double textScaleFactor,
   required DateTime today,
-  required Stream<List<Diary>> diaries,
+  required List<Diary>? diaries,
 }) async {
   L = lookupAppLocalizations(Locale(locale));
   fixedNowForTesting = today;
@@ -44,7 +44,7 @@ Future<void> _pumpCalendarPage(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        diariesForDateTimeRangeProvider.overrideWith((ref, dateTimeRange) => diaries),
+        diariesForDateTimeRangeProvider.overrideWith((ref, dateTimeRange) => diaries == null ? const Stream.empty() : Stream.value(diaries)),
         medicationHistoriesByDateProvider.overrideWith((ref, date) => Stream.value(<MedicationHistory>[])),
         customerInfoProvider.overrideWith((ref) => Stream.value(freeCustomerInfo())),
       ],
@@ -89,7 +89,7 @@ void main() {
       (DateTime(2026, 8, 10, 9), 6, 31, 5),
     ]) {
       testWidgets('$weekCount 週の月は、最後の週の下に罫線が無く、翌月の日付が $nextMonthDayCount 日ぶん出る', (tester) async {
-        await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, today: today, diaries: Stream.value(const []));
+        await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, today: today, diaries: const []);
         final lastDayText = find.text('$lastDay').last;
 
         // 曜日の下と、週と週の間
@@ -111,14 +111,14 @@ void main() {
     }
 
     testWidgets('日記の読み込み中も、6 週の月と同じ高さを空けておく', (tester) async {
-      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, today: _december28, diaries: const Stream.empty());
+      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, today: _december28, diaries: null);
 
       expect(find.byType(WeekdayBadge), findsNothing);
       expect(tester.getSize(find.byType(MonthCalendar)).height, CalendarConst.monthlyCalendarHeight);
     });
 
     testWidgets('曜日の文字は 12 以上の太字', (tester) async {
-      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, today: _december28, diaries: Stream.value(const []));
+      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, today: _december28, diaries: const []);
       final texts = tester.widgetList<Text>(find.descendant(of: find.byType(WeekdayBadge), matching: find.byType(Text)));
 
       expect(texts, hasLength(7));
@@ -130,7 +130,7 @@ void main() {
 
     for (final textScaleFactor in [1.0, 3.0]) {
       testWidgets('文字の倍率 $textScaleFactor でも、曜日の文字はマスの幅に収まる', (tester) async {
-        await _pumpCalendarPage(tester, locale: 'en', textScaleFactor: textScaleFactor, today: _december28, diaries: Stream.value(const []));
+        await _pumpCalendarPage(tester, locale: 'en', textScaleFactor: textScaleFactor, today: _december28, diaries: const []);
 
         expect(tester.takeException(), isNull);
         final weekdayTexts = find.descendant(of: find.byType(WeekdayBadge), matching: find.byType(Text));
@@ -142,7 +142,7 @@ void main() {
     }
 
     testWidgets('最後の週に翌月の 1 日と 2 日が薄い日付で出て、押してもシートが開かない', (tester) async {
-      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, today: _december28, diaries: Stream.value(const []));
+      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, today: _december28, diaries: const []);
 
       for (final day in ['1', '2']) {
         // 1 つ目が当月、2 つ目が翌月の日付
@@ -162,7 +162,7 @@ void main() {
     });
 
     testWidgets('上部のバーは白い背景に読める赤の見出しで、選択中の日の丸の色は変わらない', (tester) async {
-      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, today: _december28, diaries: Stream.value(const []));
+      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, today: _december28, diaries: const []);
       final title = find.descendant(of: find.byType(AppBar), matching: find.text(L.calendar));
 
       expect(tester.widget<AppBar>(find.byType(AppBar)).backgroundColor, Colors.white);
@@ -179,7 +179,7 @@ void main() {
 
   group('日の詳細のシート', () {
     testWidgets('画面の半分の高さで開き、上に引くと 8 割以上まで広がる', (tester) async {
-      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, today: _december28, diaries: Stream.value(const []));
+      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, today: _december28, diaries: const []);
       await _openDayDetailSheet(tester);
 
       expect(tester.getSize(_sheetFinder).height, moreOrLessEquals(iPhone17ScreenSize.height * 0.5, epsilon: 1));
@@ -190,7 +190,7 @@ void main() {
     });
 
     testWidgets('上の左右の角が丸く、左上の「×」で閉じる', (tester) async {
-      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, today: _december28, diaries: Stream.value(const []));
+      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, today: _december28, diaries: const []);
       await _openDayDetailSheet(tester);
 
       final borderRadius =
@@ -206,7 +206,7 @@ void main() {
     for (final locale in ['ja', 'en']) {
       for (final textScaleFactor in [1.0, 3.0]) {
         testWidgets('$locale・文字の倍率 $textScaleFactor: 日記が無い日は、見出しと左端がそろった枠線のボタンと、記録が無い文が出る', (tester) async {
-          await _pumpCalendarPage(tester, locale: locale, textScaleFactor: textScaleFactor, today: _december28, diaries: Stream.value(const []));
+          await _pumpCalendarPage(tester, locale: locale, textScaleFactor: textScaleFactor, today: _december28, diaries: const []);
           await _openDayDetailSheet(tester);
 
           expect(tester.takeException(), isNull);
@@ -228,7 +228,7 @@ void main() {
             locale: locale,
             textScaleFactor: textScaleFactor,
             today: _december28,
-            diaries: Stream.value([Diary(id: 'diary-1', userID: 'user-a', memo: '体調メモ', diaryDate: DateTime(2026, 12, 28))]),
+            diaries: [Diary(id: 'diary-1', userID: 'user-a', memo: '体調メモ', diaryDate: DateTime(2026, 12, 28))],
           );
           await _openDayDetailSheet(tester);
 

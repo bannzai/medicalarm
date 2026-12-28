@@ -35,6 +35,36 @@ class _FakeRegisterReminderLocalNotification extends RegisterReminderLocalNotifi
   Future<void> call() async {}
 }
 
+/// 8:00 に服用する薬。[pausedDateTime] があれば一時停止中。
+Medicine _medicine({required DateTime? pausedDateTime}) {
+  return Medicine(
+    id: 'medicine-1',
+    userID: 'test-user',
+    name: 'テスト薬',
+    frequency: const MedicationFrequency.daily(),
+    schedules: const [
+      MedicationSchedule(
+        id: 'schedule-1',
+        hour: 8,
+        minute: 0,
+        quantityMemo: '',
+        notificationSetting: MedicineScheduleNotificationSetting(
+          isReminderEnabled: true,
+          isFollowupEnabled: false,
+          useCriticalAlert: false,
+        ),
+        focusConnectSetting: null,
+      ),
+    ],
+    doseReceiver: const DoseReceiver(id: 'firstUser', userID: 'test-user', name: '自分'),
+    memo: '',
+    memoImageURL: '',
+    minimumDoseIntervalHours: null,
+    beganDateTime: DateTime(2026, 1, 1),
+    pausedDateTime: pausedDateTime,
+  );
+}
+
 void main() {
   // 編集モードの MedicineFormPage(全画面モーダル)で一時停止トグルを操作した時に、
   // SnackBar がモーダルの背後(ルートの ScaffoldMessenger)ではなくモーダル内に表示されることを検証する。
@@ -45,31 +75,7 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
 
-    final medicine = Medicine(
-      id: 'medicine-1',
-      userID: 'test-user',
-      name: 'テスト薬',
-      frequency: const MedicationFrequency.daily(),
-      schedules: const [
-        MedicationSchedule(
-          id: 'schedule-1',
-          hour: 8,
-          minute: 0,
-          quantityMemo: '',
-          notificationSetting: MedicineScheduleNotificationSetting(
-            isReminderEnabled: true,
-            isFollowupEnabled: false,
-            useCriticalAlert: false,
-          ),
-          focusConnectSetting: null,
-        ),
-      ],
-      doseReceiver: const DoseReceiver(id: 'firstUser', userID: 'test-user', name: '自分'),
-      memo: '',
-      memoImageURL: '',
-      minimumDoseIntervalHours: null,
-      beganDateTime: DateTime(2026, 1, 1),
-    );
+    final medicine = _medicine(pausedDateTime: null);
 
     await tester.pumpWidget(
       ProviderScope(
@@ -113,11 +119,23 @@ void main() {
     // SnackBar の自動クローズタイマーを消化して pending timer を残さない
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
+  });
 
-    await tester.tap(find.descendant(of: find.byType(MedicinePauseTile), matching: find.byType(Switch)));
+  testWidgets('一時停止中の薬を再開すると、薬の名前入りの知らせが出る', (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          medicineSetPausedProvider.overrideWith((ref) => _FakeMedicineSetPaused()),
+          registerReminderLocalNotificationProvider.overrideWith((ref) => _FakeRegisterReminderLocalNotification(ref)),
+        ],
+        child: MaterialApp(
+          home: Scaffold(body: MedicinePauseTile(medicine: _medicine(pausedDateTime: DateTime(2026, 1, 2)))),
+        ),
+      ),
+    );
+
+    await tester.tap(find.byType(Switch));
     await tester.pumpAndSettle();
     expect(find.text(L.medicineResumedSnackbar('テスト薬')), findsOneWidget);
-    await tester.pump(const Duration(seconds: 5));
-    await tester.pumpAndSettle();
   });
 }
