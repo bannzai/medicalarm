@@ -5,15 +5,7 @@
 appId: com.bannzai.medicalarm
 ---
 - runFlow: helpers/allow_notification.yaml
-# 広告の検証ポップアップが設定タブのタップを吸うことがあるため、設定画面が出るまでやり直す (onboarding_medication_plan_delete.yaml と同じ)
-- retry:
-    maxRetries: 3
-    commands:
-      - tapOn:
-          text: "Dismiss"
-          optional: true
-      - tapOn: "(?s)設定.*"
-      - assertVisible: "グループの管理"
+- runFlow: helpers/open_settings_page.yaml
 - scrollUntilVisible:
     element:
       text: "(?s)Time out next anonymous sign-in.*"
@@ -38,6 +30,7 @@ appId: com.bannzai.medicalarm
 - runFlow:
     file: helpers/wait_for_launch_screen.yaml
     env:
-      LAUNCH_TEXT: "はじめる|設定.*|許可|今はしない|アプリにトラッキングしないように要求|Dismiss"
+      # Keychain を消した後の匿名サインインは新規ユーザーになり、オンボーディングの先頭の画面が出る
+      LAUNCH_TEXT: "はじめる"
 - assertNotVisible: "再試行"
 - takeScreenshot: tmp/sign-in-retry-passed

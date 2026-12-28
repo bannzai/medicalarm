@@ -97,7 +97,7 @@ class SignInResolver extends HookConsumerWidget {
         if (userValue == null && signInErrorValue == null) {
           try {
             // DEBUG ビルドの開発者メニューで予約された時だけ、返らない匿名サインインに差し替えて時間切れと再試行の画面を作る (#658)。
-            // 予約は 1 回で消し、再試行では本物の匿名サインインを行う
+            // 予約は 1 回で消し、再試行では本物の匿名サインインを行う。キーが無いのは予約していない時なので false にする
             final timeoutReserved = kDebugMode && (sharedPreferences.getBool(BoolKey.debugSignInAnonymouslyTimeoutReserved) ?? false);
             if (timeoutReserved) {
               await sharedPreferences.remove(BoolKey.debugSignInAnonymouslyTimeoutReserved);

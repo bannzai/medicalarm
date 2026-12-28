@@ -36,16 +36,7 @@ appId: com.bannzai.medicalarm
     env:
       LAUNCH_TEXT: "設定.*"
 - assertNotVisible: "お薬が未登録です"
-# 再起動後に読み込まれるネイティブ広告の「AdMob native ad validator」のポップアップが設定タブのタップを吸い、
-# 服薬タブのまま Local Notifications を探して失敗したことがある (#387)。ポップアップを閉じてから設定画面が出るまでやり直す
-- retry:
-    maxRetries: 3
-    commands:
-      - tapOn:
-          text: "Dismiss"
-          optional: true
-      - tapOn: "(?s)設定.*"
-      - assertVisible: "グループの管理"
+- runFlow: helpers/open_settings_page.yaml
 - runFlow: helpers/open_local_notifications_page.yaml
 - assertNotVisible: "(?s).*900000001.*"
 - assertNotVisible: "(?s).*900000002.*"
