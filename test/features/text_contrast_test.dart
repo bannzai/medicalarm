@@ -88,8 +88,14 @@ final _medicine = Medicine(
   beganDateTime: DateTime(2026, 1, 1),
 );
 
-/// アプリと同じテーマで [home] を描く。provider は Firestore に接続しない値に差し替える。
+/// アプリと同じテーマで [home] を描き、描画が落ち着くまで進める。provider は Firestore に接続しない値に差し替える。
 Future<void> _pump(WidgetTester tester, {required Widget home}) async {
+  await _pumpFirstFrame(tester, home: home);
+  await tester.pumpAndSettle();
+}
+
+/// [_pump] と同じ組み立てで、最初の 1 フレームだけを描く。描画が落ち着かない画面に使う。
+Future<void> _pumpFirstFrame(WidgetTester tester, {required Widget home}) async {
   // フォームの全体が 1 画面に収まる高さにする
   tester.view.physicalSize = const Size(800, 1400);
   tester.view.devicePixelRatio = 1;
@@ -112,7 +118,6 @@ Future<void> _pump(WidgetTester tester, {required Widget home}) async {
       child: MaterialApp(theme: appThemeData(), home: home),
     ),
   );
-  await tester.pumpAndSettle();
 }
 
 /// [finder] の文字の、描いた色と背景の色の比が [_minimumTextContrastRatio] 以上であることを確かめる。
@@ -278,7 +283,8 @@ void main() {
 
   testWidgets('通知の設定の画面の上部のバーの見出し', (tester) async {
     mockAppLinksEventChannel();
-    await _pump(
+    // MedicineScheduleNotificationSettingSection が描くたびに新しい Future を useFuture に渡して描き直し続けるため、落ち着くのを待たない
+    await _pumpFirstFrame(
       tester,
       home: MedicineScheduleSettingFormPage(schedule: _schedule, schedules: ValueNotifier([_schedule]), index: 0, medicine: null),
     );
@@ -295,7 +301,8 @@ void main() {
   testWidgets('服用の頻度を選ぶ画面の見出し', (tester) async {
     await _pump(tester, home: MedicationFrequencyFormPage(frequency: ValueNotifier(const MedicationFrequency.daily())));
 
-    _expectReadableText(tester, find.text(L.medicationFrequency));
+    // 同じ文言が下の節の見出しにもあるため、先に描かれる画面の見出しを選ぶ
+    _expectReadableText(tester, find.text(L.medicationFrequency).first);
   });
 
   testWidgets('グループを作る画面の上部のバーの見出しと、薄いピンクの面に載る選択中のアイコン', (tester) async {
