@@ -2,7 +2,7 @@
 # 匿名サインインが返らないと、起動時の画面 (lib/features/resolver/auth.dart の SignInResolver) が時間切れで再試行の画面
 # (「再試行」のボタン) を出す。nightly E2E は誰も押さないまま 240 秒待って落ち、アプリの回帰による失敗と見分けられなかった (#658)。
 # 待ちの途中で再試行の画面が出たら、上限の回数まで「再試行」を押して待ち直す。
-# 上限まで押しても再試行の画面のままなら、最後の assertVisible で落ちる (再試行の画面は時間切れ以外の失敗でも出るため、無制限に押すとアプリの回帰を隠す)。
+# 上限まで押しても再試行の画面のままなら、最後の待ちで落ちる (再試行の画面は時間切れ以外の失敗でも出るため、無制限に押すとアプリの回帰を隠す)。
 # 引数 (runFlow の env):
 #   LAUNCH_TEXT: 起動直後に待つ画面のテキストの正規表現 (「|」で並べてよい。この helper が (?s)( ) で囲む)
 # helpers/ 配下は `maestro test maestro/flows` の実行対象に含まれない (allow_notification.yaml の先頭コメントを参照)。
@@ -37,4 +37,9 @@ appId: com.bannzai.medicalarm
       - extendedWaitUntil:
           visible: "(?s)(${LAUNCH_TEXT}|再試行)"
           timeout: 240000
-- assertVisible: "(?s)(${LAUNCH_TEXT})"
+# オンボーディングの画面は、最初に出た直後に服用者の登録 (firstDoseReceiverAdd) の完了で一度作り直され、その間はテキストが取れない。
+# すぐに判定する assertVisible では、上の待ちが画面を見つけた直後のこの間に当たって落ちた (run 52355462571) ため、出直すまで待つ。
+# 30 秒: 同じ run の作り直しは約 1.5 秒で終わっており、遅い runner でも足りる長さ。待ち切るのは再試行の画面のまま失敗する時だけ
+- extendedWaitUntil:
+    visible: "(?s)(${LAUNCH_TEXT})"
+    timeout: 30000
