@@ -4,6 +4,7 @@
   "onboardingMedicationExampleBody": "Qo‘shishingiz mumkin bo‘lgan dori qabul qilish tartiblariga misollar",
   "onboardingMedicationExampleChild": "Farzand",
   "onboardingMedicationExampleChildDosage": "Kuniga 2 marta, har safar 1 tabletka",
+  "onboardingMedicationExampleSelfDosage": "Kuniga 1 marta, har safar 3 ta tabletka",
   "onboardingMedicationLater": "Keyinroq",
   "onboardingMedicationPlaceholderTitle": "Hech qanday dori ro‘yxatdan o‘tkazilmagan",
   "onboardingMedicationPlaceholderBody": "Bu vaqtda dorini qayd etishingizni eslatamiz",

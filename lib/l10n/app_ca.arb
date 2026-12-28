@@ -4,6 +4,7 @@
   "onboardingMedicationExampleBody": "Exemples de pautes de medicació que pots afegir",
   "onboardingMedicationExampleChild": "Fill o filla",
   "onboardingMedicationExampleChildDosage": "2 cops al dia, 1 comprimit cada vegada",
+  "onboardingMedicationExampleSelfDosage": "Un cop al dia, 3 comprimits per presa",
   "onboardingMedicationLater": "Més tard",
   "onboardingMedicationPlaceholderTitle": "No hi ha cap medicament registrat",
   "onboardingMedicationPlaceholderBody": "En aquesta hora t’avisarem perquè registris la medicació",

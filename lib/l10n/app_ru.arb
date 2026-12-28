@@ -4,6 +4,7 @@
   "onboardingMedicationExampleBody": "Примеры схем приёма лекарств, которые можно добавить",
   "onboardingMedicationExampleChild": "Ребёнок",
   "onboardingMedicationExampleChildDosage": "2 раза в день, по 1 таблетке",
+  "onboardingMedicationExampleSelfDosage": "1 раз в день, по 3 таблетки за приём",
   "onboardingMedicationLater": "Позже",
   "onboardingMedicationPlaceholderTitle": "Лекарства не зарегистрированы",
   "onboardingMedicationPlaceholderBody": "В это время мы напомним вам зарегистрировать лекарство",

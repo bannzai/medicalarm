@@ -4,6 +4,7 @@
   "onboardingMedicationExampleBody": "Vaistų vartojimo būdų, kuriuos galite pridėti, pavyzdžiai",
   "onboardingMedicationExampleChild": "Vaikas",
   "onboardingMedicationExampleChildDosage": "2 kartus per dieną, po 1 tabletę",
+  "onboardingMedicationExampleSelfDosage": "Kartą per dieną, po 3 tabletes vienu kartu",
   "onboardingMedicationLater": "Vėliau",
   "onboardingMedicationPlaceholderTitle": "Vaistų neužregistruota",
   "onboardingMedicationPlaceholderBody": "Šiuo metu priminsime užregistruoti vaistus",

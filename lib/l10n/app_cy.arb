@@ -4,6 +4,7 @@
   "onboardingMedicationExampleBody": "Enghreifftiau o ffyrdd o gymryd meddyginiaeth y gallwch eu hychwanegu",
   "onboardingMedicationExampleChild": "Plentyn",
   "onboardingMedicationExampleChildDosage": "2 waith y dydd, 1 dabled bob tro",
+  "onboardingMedicationExampleSelfDosage": "Unwaith y dydd, 3 tabled bob tro",
   "onboardingMedicationLater": "Yn ddiweddarach",
   "onboardingMedicationPlaceholderTitle": "Nid oes unrhyw feddyginiaeth wedi'i chofrestru",
   "onboardingMedicationPlaceholderBody": "Byddwn yn eich hysbysu i gofrestru eich meddyginiaeth ar yr adeg hon",

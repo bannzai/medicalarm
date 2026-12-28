@@ -4,6 +4,7 @@
   "onboardingMedicationExampleBody": "Eksempler på måder at tage medicin på, som du kan tilføje",
   "onboardingMedicationExampleChild": "Barn",
   "onboardingMedicationExampleChildDosage": "2 gange dagligt, 1 tablet ad gangen",
+  "onboardingMedicationExampleSelfDosage": "Én gang dagligt, 3 tabletter pr. dosis",
   "onboardingMedicationLater": "Senere",
   "onboardingMedicationPlaceholderTitle": "Ingen medicin er registreret",
   "onboardingMedicationPlaceholderBody": "Vi giver dig besked om at registrere din medicin på dette tidspunkt",

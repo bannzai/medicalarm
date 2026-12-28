@@ -4,6 +4,7 @@
   "onboardingMedicationExampleBody": "ตัวอย่างวิธีรับประทานยาที่คุณสามารถเพิ่มได้",
   "onboardingMedicationExampleChild": "ลูก",
   "onboardingMedicationExampleChildDosage": "วันละ 2 ครั้ง ครั้งละ 1 เม็ด",
+  "onboardingMedicationExampleSelfDosage": "วันละ 1 ครั้ง ครั้งละ 3 เม็ด",
   "onboardingMedicationLater": "ภายหลัง",
   "onboardingMedicationPlaceholderTitle": "ยังไม่มีการลงทะเบียนยา",
   "onboardingMedicationPlaceholderBody": "เราจะแจ้งเตือนให้คุณบันทึกยาของคุณในเวลานี้",

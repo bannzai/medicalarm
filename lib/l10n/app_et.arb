@@ -4,6 +4,7 @@
   "onboardingMedicationExampleBody": "Näited ravimite võtmise viisidest, mida saad lisada",
   "onboardingMedicationExampleChild": "Laps",
   "onboardingMedicationExampleChildDosage": "2 korda päevas, 1 tablett korraga",
+  "onboardingMedicationExampleSelfDosage": "Üks kord päevas, 3 tabletti korraga",
   "onboardingMedicationLater": "Hiljem",
   "onboardingMedicationPlaceholderTitle": "Ravimeid pole registreeritud",
   "onboardingMedicationPlaceholderBody": "Anname sulle sel ajal teada, et registreeriksid oma ravimi",

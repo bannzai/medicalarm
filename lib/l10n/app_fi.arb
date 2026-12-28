@@ -4,6 +4,7 @@
   "onboardingMedicationExampleBody": "Esimerkkejä lääkkeenotto-ohjelmista, joita voit lisätä",
   "onboardingMedicationExampleChild": "Lapsi",
   "onboardingMedicationExampleChildDosage": "2 kertaa päivässä, 1 tabletti kerrallaan",
+  "onboardingMedicationExampleSelfDosage": "Kerran päivässä, 3 tablettia kerralla",
   "onboardingMedicationLater": "Myöhemmin",
   "onboardingMedicationPlaceholderTitle": "Lääkkeitä ei ole rekisteröity",
   "onboardingMedicationPlaceholderBody": "Muistutamme sinua kirjaamaan lääkkeesi tähän aikaan",
