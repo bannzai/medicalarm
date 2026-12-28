@@ -1,7 +1,12 @@
 {
   "@@locale": "sr",
   "onboardingMedicationRegistrationTitle": "Региструјте свој први лек",
-  "onboardingMedicationRegistrationBody": "Привремено смо припремили времена за узимање лекова\nМожете их променити у складу са својим лековима",
+  "onboardingMedicationExampleBody": "Примери начина узимања лекова које можете да додате",
+  "onboardingMedicationExampleChild": "Дете",
+  "onboardingMedicationExampleChildDosage": "2 пута дневно, по 1 таблету",
+  "onboardingMedicationExampleSelfDosage": "Једном дневно, по 3 таблете",
+  "onboardingMedicationExampleParent": "Родитељ",
+  "onboardingMedicationExampleParentDosage": "3 пута дневно, по 1 кесицу лека у праху",
   "onboardingMedicationLater": "Касније",
   "onboardingMedicationPlaceholderTitle": "Нема регистрованих лекова",
   "onboardingMedicationPlaceholderBody": "Док не додате лек, сваког дана у ово време добијаћете подсетник да га додате.",

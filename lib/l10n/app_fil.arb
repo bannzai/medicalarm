@@ -1,7 +1,12 @@
 {
   "@@locale": "fil",
   "onboardingMedicationRegistrationTitle": "Irehistro ang iyong unang gamot",
-  "onboardingMedicationRegistrationBody": "Pansamantala naming inihanda ang mga oras ng pag-inom ng gamot\nMaaari mong baguhin ang mga ito ayon sa iyong mga gamot",
+  "onboardingMedicationExampleBody": "Mga halimbawa ng iskedyul ng pag-inom ng gamot na maaari mong idagdag",
+  "onboardingMedicationExampleChild": "Anak",
+  "onboardingMedicationExampleChildDosage": "2 beses sa isang araw, 1 tableta bawat beses",
+  "onboardingMedicationExampleSelfDosage": "Isang beses sa isang araw, 3 tableta bawat inom",
+  "onboardingMedicationExampleParent": "Magulang",
+  "onboardingMedicationExampleParentDosage": "3 beses sa isang araw, 1 pakete ng pulbos na gamot sa bawat pag-inom",
   "onboardingMedicationLater": "Mamaya",
   "onboardingMedicationPlaceholderTitle": "Walang nakarehistrong gamot",
   "onboardingMedicationPlaceholderBody": "Hanggang magdagdag ka ng gamot, makakatanggap ka ng paalala araw-araw sa oras na ito na magdagdag nito.",

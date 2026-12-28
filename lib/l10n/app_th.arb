@@ -1,7 +1,12 @@
 {
   "@@locale": "th",
   "onboardingMedicationRegistrationTitle": "ลงทะเบียนยาตัวแรกของคุณ",
-  "onboardingMedicationRegistrationBody": "เราเตรียมเวลารับประทานยาไว้ให้เบื้องต้นแล้ว\nคุณสามารถเปลี่ยนเวลาให้เหมาะกับยาของคุณได้",
+  "onboardingMedicationExampleBody": "ตัวอย่างวิธีรับประทานยาที่คุณสามารถเพิ่มได้",
+  "onboardingMedicationExampleChild": "ลูก",
+  "onboardingMedicationExampleChildDosage": "วันละ 2 ครั้ง ครั้งละ 1 เม็ด",
+  "onboardingMedicationExampleSelfDosage": "วันละ 1 ครั้ง ครั้งละ 3 เม็ด",
+  "onboardingMedicationExampleParent": "พ่อหรือแม่",
+  "onboardingMedicationExampleParentDosage": "วันละ 3 ครั้ง ครั้งละ 1 ซองยาผง",
   "onboardingMedicationLater": "ภายหลัง",
   "onboardingMedicationPlaceholderTitle": "ยังไม่มีการลงทะเบียนยา",
   "onboardingMedicationPlaceholderBody": "คุณจะได้รับการแจ้งเตือนให้เพิ่มยาทุกวันในเวลานี้ จนกว่าจะเพิ่มยา",

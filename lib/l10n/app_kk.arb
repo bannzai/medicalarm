@@ -1,7 +1,12 @@
 {
   "@@locale": "kk",
   "onboardingMedicationRegistrationTitle": "Алғашқы дәріңізді тіркеңіз",
-  "onboardingMedicationRegistrationBody": "Дәрі қабылдау уақыттарын әзірге дайындап қойдық\nОларды дәрілеріңізге қарай өзгерте аласыз",
+  "onboardingMedicationExampleBody": "Қосуға болатын дәрі қабылдау тәртібінің мысалдары",
+  "onboardingMedicationExampleChild": "Бала",
+  "onboardingMedicationExampleChildDosage": "Күніне 2 рет, әр жолы 1 таблетка",
+  "onboardingMedicationExampleSelfDosage": "Күніне 1 рет, әр қабылдағанда 3 таблетка",
+  "onboardingMedicationExampleParent": "Ата-ана",
+  "onboardingMedicationExampleParentDosage": "Күніне 3 рет, әр қабылдағанда 1 пакет ұнтақ дәрі",
   "onboardingMedicationLater": "Кейінірек",
   "onboardingMedicationPlaceholderTitle": "Ешбір дәрі тіркелмеген",
   "onboardingMedicationPlaceholderBody": "Дәрі қосқанға дейін күн сайын осы уақытта оны қосу туралы еске салғыш аласыз.",

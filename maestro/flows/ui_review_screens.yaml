@@ -1,0 +1,260 @@
+# 画面レビュー (https://github.com/bannzai/castle/issues/4735 ) が読む画像を tmp/ui-review/<画面の id>.png に撮る (#699)。
+# 初回の設定 (onboarding・onboarding_plan_result) とプレミアムの案内のシートは、途中で通る helpers/onboarding.yaml が撮る。
+# 撮れない画面の id と理由は maestro/ui-review-not-captured.tsv に書き、ci-e2e.yml が画像と同じ artifact に入れる。
+# 前提: onboarding_medication_plan.yaml の直後の状態 (薬「Onboarding QA」だけが 08:00 と 19:00 で登録され、今日の服用の記録が無い)。
+appId: com.bannzai.medicalarm
+---
+- runFlow: helpers/allow_notification.yaml
+# 服薬画面の薬の名前のタップで、登録済みの薬の編集フォームが開く
+- runFlow:
+    file: helpers/tap_until_visible.yaml
+    env:
+      TAP_TEXT: "Onboarding QA"
+      NEXT_TEXT: "お薬登録画面"
+      NEXT_TIMEOUT: "15000"
+- runFlow:
+    file: helpers/tap_until_visible.yaml
+    env:
+      TAP_TEXT: "(?s)服用頻度.*"
+      NEXT_TEXT: "(?s)X日ごと.*"
+      NEXT_TIMEOUT: "15000"
+- runFlow:
+    file: helpers/take_ui_review_screenshot.yaml
+    env:
+      SCREEN_ID: "medication_frequency_form"
+# 服用頻度のシートには戻るボタンが無い。選択を変えずに保存して閉じる
+- runFlow:
+    file: helpers/close_until_hidden.yaml
+    env:
+      PAGE_TEXT: "(?s)X日ごと.*"
+      CLOSE_TEXT: "保存"
+# 服用間隔の注意のダイアログを出すため、最低服用間隔を設定する。ピッカーの数字は選択の要素として取れないため、
+# 0 の位置からゆっくり上へ動かして 1 時間以上にする。値は決め打ちせず、「なし」でなくなったことだけを確かめる
+# ピッカーを開いた後に出たポップアップが swipe を受け取ると「なし」のままになるため、開くところからやり直す
+- retry:
+    maxRetries: 3
+    commands:
+      - runFlow:
+          file: helpers/tap_until_visible.yaml
+          env:
+            TAP_TEXT: "(?s)服用間隔.*"
+            NEXT_TEXT: "キャンセル"
+            NEXT_TIMEOUT: "15000"
+      - runFlow: helpers/dismiss_ad_validator.yaml
+      - swipe:
+          start: "50%,83%"
+          end: "50%,68%"
+          duration: 1500
+      - runFlow:
+          file: helpers/close_until_hidden.yaml
+          env:
+            PAGE_TEXT: "キャンセル"
+            CLOSE_TEXT: "完了"
+      - assertVisible: "(?s)服用間隔.*[0-9]+時間以上.*"
+# 時刻ごとの歯車のボタンには文言も識別子も無いため、フォームを開いた直後のスクロール位置での 08:00 の行の歯車の座標を押す
+- retry:
+    maxRetries: 3
+    commands:
+      - runFlow: helpers/dismiss_ad_validator.yaml
+      - runFlow:
+          when:
+            visible: "お薬登録画面"
+          commands:
+            - tapOn:
+                point: "78%,75%"
+      - extendedWaitUntil:
+          visible: "服用スケジュール通知設定"
+          timeout: 15000
+- runFlow:
+    file: helpers/take_ui_review_screenshot.yaml
+    env:
+      SCREEN_ID: "medicine_schedule_setting_form"
+- runFlow:
+    file: helpers/close_until_hidden.yaml
+    env:
+      PAGE_TEXT: "服用スケジュール通知設定"
+      CLOSE_TEXT: "戻る"
+- retry:
+    maxRetries: 3
+    commands:
+      - runFlow: helpers/dismiss_ad_validator.yaml
+      - scrollUntilVisible:
+          element:
+            text: "(?s)服用者.*"
+          direction: DOWN
+          centerElement: true
+- runFlow:
+    file: helpers/tap_until_visible.yaml
+    env:
+      TAP_TEXT: "(?s)服用者.*"
+      NEXT_TEXT: "服用者を追加"
+      NEXT_TIMEOUT: "15000"
+- runFlow:
+    file: helpers/take_ui_review_screenshot.yaml
+    env:
+      SCREEN_ID: "dose_receiver_form"
+- runFlow:
+    file: helpers/close_until_hidden.yaml
+    env:
+      PAGE_TEXT: "服用者を追加"
+      CLOSE_TEXT: "戻る"
+- runFlow:
+    file: helpers/close_until_hidden.yaml
+    env:
+      PAGE_TEXT: "お薬登録画面"
+      CLOSE_TEXT: "保存"
+# 未チェックのチェックボックスは「0」の要素として取れる。08:00 を記録すると「0」は 19:00 の 1 つだけになり、
+# 続けて押すと最低服用間隔が空いていない 2 回目の記録になる
+- retry:
+    maxRetries: 3
+    commands:
+      - runFlow: helpers/dismiss_ad_validator.yaml
+      # 記録の表示が 15 秒より遅れてやり直す時に、残った 19:00 の「0」を押さないよう、19:00 より上の「0」がある間だけタップする
+      - runFlow:
+          when:
+            visible:
+              text: "0"
+              above: "19:00"
+          commands:
+            - tapOn:
+                text: "0"
+                above: "19:00"
+      - extendedWaitUntil:
+          visible: "(?s).*服用済.*"
+          timeout: 15000
+- runFlow:
+    file: helpers/tap_until_visible.yaml
+    env:
+      TAP_TEXT: "0"
+      NEXT_TEXT: "服用間隔が空いていません"
+      NEXT_TIMEOUT: "15000"
+- runFlow:
+    file: helpers/take_ui_review_screenshot.yaml
+    env:
+      SCREEN_ID: "dose_interval_warning_dialog"
+- runFlow:
+    file: helpers/close_until_hidden.yaml
+    env:
+      PAGE_TEXT: "服用間隔が空いていません"
+      CLOSE_TEXT: "キャンセル"
+# 履歴のタブは、上で付けた 08:00 の記録が 1 件ある状態で撮る
+- runFlow:
+    file: helpers/tap_until_visible.yaml
+    env:
+      TAP_TEXT: "(?s)履歴.*"
+      NEXT_TEXT: "服薬履歴"
+      NEXT_TIMEOUT: "15000"
+- extendedWaitUntil:
+    visible: "(?s).*Onboarding QA.*"
+    timeout: 15000
+- runFlow:
+    file: helpers/take_ui_review_screenshot.yaml
+    env:
+      SCREEN_ID: "medications_histories"
+- runFlow:
+    file: helpers/tap_until_visible.yaml
+    env:
+      TAP_TEXT: "(?s)設定.*"
+      NEXT_TEXT: "グループの管理"
+      NEXT_TIMEOUT: "15000"
+- runFlow:
+    file: helpers/take_ui_review_screenshot.yaml
+    env:
+      SCREEN_ID: "settings"
+- runFlow:
+    file: helpers/tap_until_visible.yaml
+    env:
+      TAP_TEXT: "グループの管理"
+      NEXT_TEXT: "招待コードで参加"
+      NEXT_TIMEOUT: "15000"
+- runFlow:
+    file: helpers/take_ui_review_screenshot.yaml
+    env:
+      SCREEN_ID: "group_list"
+- runFlow:
+    file: helpers/tap_until_visible.yaml
+    env:
+      TAP_TEXT: "グループを作成"
+      NEXT_TEXT: "アイコン"
+      NEXT_TIMEOUT: "15000"
+- runFlow:
+    file: helpers/take_ui_review_screenshot.yaml
+    env:
+      SCREEN_ID: "group_create"
+- runFlow:
+    file: helpers/close_until_hidden.yaml
+    env:
+      PAGE_TEXT: "アイコン"
+      CLOSE_TEXT: "戻る"
+- runFlow:
+    file: helpers/tap_until_visible.yaml
+    env:
+      TAP_TEXT: "招待コードで参加"
+      NEXT_TEXT: "招待コード（8文字）"
+      NEXT_TIMEOUT: "15000"
+- runFlow:
+    file: helpers/take_ui_review_screenshot.yaml
+    env:
+      SCREEN_ID: "group_invitation"
+- runFlow:
+    file: helpers/close_until_hidden.yaml
+    env:
+      PAGE_TEXT: "招待コード（8文字）"
+      CLOSE_TEXT: "戻る"
+- runFlow:
+    file: helpers/tap_until_visible.yaml
+    env:
+      TAP_TEXT: "(?s)マイグループ.*"
+      NEXT_TEXT: "招待コードを発行"
+      NEXT_TIMEOUT: "15000"
+- runFlow:
+    file: helpers/take_ui_review_screenshot.yaml
+    env:
+      SCREEN_ID: "group_setting"
+# 発行は Functions の呼び出しで、起動に時間がかかる回がある。待っている間のやり直しで招待が 2 件作られないよう、長めに待つ
+- runFlow:
+    file: helpers/tap_until_visible.yaml
+    env:
+      TAP_TEXT: "招待コードを発行"
+      NEXT_TEXT: "コードをコピー"
+      NEXT_TIMEOUT: "60000"
+- runFlow:
+    file: helpers/take_ui_review_screenshot.yaml
+    env:
+      SCREEN_ID: "group_invitation_code_dialog"
+- runFlow:
+    file: helpers/close_until_hidden.yaml
+    env:
+      PAGE_TEXT: "コードをコピー"
+      CLOSE_TEXT: "閉じる"
+- runFlow:
+    file: helpers/close_until_hidden.yaml
+    env:
+      PAGE_TEXT: "招待コードを発行"
+      CLOSE_TEXT: "戻る"
+- runFlow:
+    file: helpers/close_until_hidden.yaml
+    env:
+      PAGE_TEXT: "招待コードで参加"
+      CLOSE_TEXT: "戻る"
+- retry:
+    maxRetries: 3
+    commands:
+      - runFlow: helpers/dismiss_ad_validator.yaml
+      - scrollUntilVisible:
+          element:
+            text: "機能要望"
+          direction: DOWN
+          centerElement: true
+          # 画面の静止待ちが長い回でも swipe を数回行える長さ (open_local_notifications_page.yaml と同じ)
+          timeout: 60000
+- runFlow:
+    file: helpers/tap_until_visible.yaml
+    env:
+      TAP_TEXT: "機能要望"
+      NEXT_TEXT: "ご要望の内容"
+      NEXT_TIMEOUT: "15000"
+- runFlow:
+    file: helpers/take_ui_review_screenshot.yaml
+    env:
+      SCREEN_ID: "feature_request"

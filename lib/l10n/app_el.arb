@@ -1,7 +1,12 @@
 {
   "@@locale": "el",
   "onboardingMedicationRegistrationTitle": "Καταχωρίστε το πρώτο σας φάρμακο",
-  "onboardingMedicationRegistrationBody": "Προετοιμάσαμε προσωρινά τις ώρες λήψης των φαρμάκων σας\nΜπορείτε να τις αλλάξετε σύμφωνα με τα φάρμακά σας",
+  "onboardingMedicationExampleBody": "Παραδείγματα τρόπων λήψης φαρμάκων που μπορείτε να προσθέσετε",
+  "onboardingMedicationExampleChild": "Παιδί",
+  "onboardingMedicationExampleChildDosage": "2 φορές την ημέρα, 1 δισκίο κάθε φορά",
+  "onboardingMedicationExampleSelfDosage": "Μία φορά την ημέρα, 3 δισκία ανά δόση",
+  "onboardingMedicationExampleParent": "Γονέας",
+  "onboardingMedicationExampleParentDosage": "3 φορές την ημέρα, 1 φακελάκι φαρμάκου σε σκόνη κάθε φορά",
   "onboardingMedicationLater": "Αργότερα",
   "onboardingMedicationPlaceholderTitle": "Δεν έχουν καταχωριστεί φάρμακα",
   "onboardingMedicationPlaceholderBody": "Μέχρι να προσθέσετε ένα φάρμακο, θα λαμβάνετε καθημερινά αυτή την ώρα μια υπενθύμιση για να το προσθέσετε.",

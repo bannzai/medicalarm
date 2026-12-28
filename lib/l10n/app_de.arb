@@ -1,7 +1,12 @@
 {
   "@@locale": "de",
   "onboardingMedicationRegistrationTitle": "Registrieren Sie Ihr erstes Medikament",
-  "onboardingMedicationRegistrationBody": "Wir haben die Einnahmezeiten vorläufig eingerichtet\nSie können sie an Ihre Medikamente anpassen",
+  "onboardingMedicationExampleBody": "Beispiele für Einnahmepläne, die Sie hinzufügen können",
+  "onboardingMedicationExampleChild": "Kind",
+  "onboardingMedicationExampleChildDosage": "2-mal täglich, jeweils 1 Tablette",
+  "onboardingMedicationExampleSelfDosage": "Einmal täglich, 3 Tabletten pro Einnahme",
+  "onboardingMedicationExampleParent": "Elternteil",
+  "onboardingMedicationExampleParentDosage": "3-mal täglich, jeweils 1 Beutel Pulverarzneimittel",
   "onboardingMedicationLater": "Später",
   "onboardingMedicationPlaceholderTitle": "Keine Medikamente registriert",
   "onboardingMedicationPlaceholderBody": "Bis Sie ein Medikament hinzufügen, erhalten Sie täglich um diese Uhrzeit eine Erinnerung daran.",

@@ -1,7 +1,12 @@
 {
   "@@locale": "hu",
   "onboardingMedicationRegistrationTitle": "Regisztrálja az első gyógyszerét",
-  "onboardingMedicationRegistrationBody": "Ideiglenesen beállítottuk a gyógyszerek bevételi időpontjait\nA gyógyszereihez igazítva módosíthatja őket",
+  "onboardingMedicationExampleBody": "Példák a hozzáadható gyógyszerszedési rendekre",
+  "onboardingMedicationExampleChild": "Gyermek",
+  "onboardingMedicationExampleChildDosage": "Naponta 2-szer, alkalmanként 1 tabletta",
+  "onboardingMedicationExampleSelfDosage": "Naponta egyszer, alkalmanként 3 tabletta",
+  "onboardingMedicationExampleParent": "Szülő",
+  "onboardingMedicationExampleParentDosage": "Naponta 3 alkalommal, alkalmanként 1 tasak gyógyszerpor",
   "onboardingMedicationLater": "Később",
   "onboardingMedicationPlaceholderTitle": "Nincs regisztrált gyógyszer",
   "onboardingMedicationPlaceholderBody": "Amíg nem ad hozzá gyógyszert, mindennap ebben az időpontban emlékeztetőt kap a hozzáadására.",

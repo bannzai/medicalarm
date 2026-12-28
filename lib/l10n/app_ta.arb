@@ -1,7 +1,12 @@
 {
   "@@locale": "ta",
   "onboardingMedicationRegistrationTitle": "உங்கள் முதல் மருந்தைப் பதிவு செய்யுங்கள்",
-  "onboardingMedicationRegistrationBody": "மருந்து எடுத்துக்கொள்ளும் நேரங்களைத் தற்காலிகமாகத் தயார் செய்துள்ளோம்\nஉங்கள் மருந்துகளுக்கு ஏற்ப அவற்றை மாற்றலாம்",
+  "onboardingMedicationExampleBody": "நீங்கள் சேர்க்கக்கூடிய மருந்து உட்கொள்ளும் முறைகளுக்கான எடுத்துக்காட்டுகள்",
+  "onboardingMedicationExampleChild": "குழந்தை",
+  "onboardingMedicationExampleChildDosage": "ஒரு நாளுக்கு 2 முறை, ஒவ்வொரு முறையும் 1 மாத்திரை",
+  "onboardingMedicationExampleSelfDosage": "ஒரு நாளுக்கு ஒருமுறை, ஒவ்வொரு முறையும் 3 மாத்திரைகள்",
+  "onboardingMedicationExampleParent": "தாய் அல்லது தந்தை",
+  "onboardingMedicationExampleParentDosage": "ஒரு நாளுக்கு 3 முறை, ஒவ்வொரு முறையும் 1 பொட்டலம் தூள் மருந்து",
   "onboardingMedicationLater": "பிறகு",
   "onboardingMedicationPlaceholderTitle": "மருந்துகள் எதுவும் பதிவு செய்யப்படவில்லை",
   "onboardingMedicationPlaceholderBody": "நீங்கள் மருந்தைச் சேர்க்கும் வரை, தினமும் இந்த நேரத்தில் அதைச் சேர்க்க நினைவூட்டல் வரும்.",

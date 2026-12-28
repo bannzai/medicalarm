@@ -1,7 +1,12 @@
 {
   "@@locale": "pt",
   "onboardingMedicationRegistrationTitle": "Registre o seu primeiro medicamento",
-  "onboardingMedicationRegistrationBody": "Preparamos provisoriamente os horários de toma dos medicamentos\nPode alterá-los de acordo com os seus medicamentos",
+  "onboardingMedicationExampleBody": "Exemplos de horários de toma de medicamentos que pode adicionar",
+  "onboardingMedicationExampleChild": "Filho ou filha",
+  "onboardingMedicationExampleChildDosage": "2 vezes por dia, 1 comprimido de cada vez",
+  "onboardingMedicationExampleSelfDosage": "Uma vez por dia, 3 comprimidos por toma",
+  "onboardingMedicationExampleParent": "Pai ou mãe",
+  "onboardingMedicationExampleParentDosage": "3 vezes por dia, 1 saqueta de medicamento em pó de cada vez",
   "onboardingMedicationLater": "Mais tarde",
   "onboardingMedicationPlaceholderTitle": "Nenhum medicamento registrado",
   "onboardingMedicationPlaceholderBody": "Até adicionar um medicamento, receberá todos os dias a esta hora um lembrete para o adicionar.",

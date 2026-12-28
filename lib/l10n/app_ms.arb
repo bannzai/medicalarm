@@ -1,7 +1,12 @@
 {
   "@@locale": "ms",
   "onboardingMedicationRegistrationTitle": "Daftarkan ubat pertama anda",
-  "onboardingMedicationRegistrationBody": "Kami telah menyediakan waktu pengambilan ubat buat sementara\nAnda boleh mengubahnya mengikut ubat anda",
+  "onboardingMedicationExampleBody": "Contoh jadual pengambilan ubat yang boleh anda tambah",
+  "onboardingMedicationExampleChild": "Anak",
+  "onboardingMedicationExampleChildDosage": "2 kali sehari, 1 tablet setiap kali",
+  "onboardingMedicationExampleSelfDosage": "Sekali sehari, 3 tablet setiap kali makan ubat",
+  "onboardingMedicationExampleParent": "Ibu atau bapa",
+  "onboardingMedicationExampleParentDosage": "3 kali sehari, 1 paket ubat serbuk setiap kali",
   "onboardingMedicationLater": "Nanti",
   "onboardingMedicationPlaceholderTitle": "Tiada ubat didaftarkan",
   "onboardingMedicationPlaceholderBody": "Sehingga anda menambah ubat, anda akan menerima peringatan untuk menambahnya setiap hari pada waktu ini.",

@@ -1,7 +1,12 @@
 {
   "@@locale": "ru",
   "onboardingMedicationRegistrationTitle": "Зарегистрируйте свой первый препарат",
-  "onboardingMedicationRegistrationBody": "Мы предварительно подготовили время приёма лекарств\nВы можете изменить его в соответствии со своими лекарствами",
+  "onboardingMedicationExampleBody": "Примеры схем приёма лекарств, которые можно добавить",
+  "onboardingMedicationExampleChild": "Ребёнок",
+  "onboardingMedicationExampleChildDosage": "2 раза в день, по 1 таблетке",
+  "onboardingMedicationExampleSelfDosage": "1 раз в день, по 3 таблетки за приём",
+  "onboardingMedicationExampleParent": "Родитель",
+  "onboardingMedicationExampleParentDosage": "3 раза в день, по 1 пакетику порошкового лекарства",
   "onboardingMedicationLater": "Позже",
   "onboardingMedicationPlaceholderTitle": "Лекарства не зарегистрированы",
   "onboardingMedicationPlaceholderBody": "Пока вы не добавите лекарство, каждый день в это время вам будет приходить напоминание добавить его.",

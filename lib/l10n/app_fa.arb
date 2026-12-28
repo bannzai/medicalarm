@@ -1,7 +1,12 @@
 {
   "@@locale": "fa",
   "onboardingMedicationRegistrationTitle": "اولین داروی خود را ثبت کنید",
-  "onboardingMedicationRegistrationBody": "زمان‌های مصرف دارو را به‌طور موقت آماده کردیم\nمی‌توانید آن‌ها را متناسب با داروهایتان تغییر دهید",
+  "onboardingMedicationExampleBody": "نمونه‌هایی از روش‌های مصرف دارو که می‌توانید ثبت کنید",
+  "onboardingMedicationExampleChild": "فرزندم",
+  "onboardingMedicationExampleChildDosage": "روزی ۲ بار، هر بار ۱ قرص",
+  "onboardingMedicationExampleSelfDosage": "روزی یک بار، هر بار ۳ قرص",
+  "onboardingMedicationExampleParent": "پدر یا مادر",
+  "onboardingMedicationExampleParentDosage": "روزی ۳ بار، هر بار ۱ بسته داروی پودری",
   "onboardingMedicationLater": "بعداً",
   "onboardingMedicationPlaceholderTitle": "هیچ دارویی ثبت نشده است",
   "onboardingMedicationPlaceholderBody": "تا زمانی که دارویی اضافه کنید، هر روز در این ساعت اعلان یادآوری اضافه کردن دارو دریافت می‌کنید",

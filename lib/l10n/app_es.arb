@@ -1,7 +1,12 @@
 {
   "@@locale": "es",
   "onboardingMedicationRegistrationTitle": "Registra tu primer medicamento",
-  "onboardingMedicationRegistrationBody": "Hemos configurado provisionalmente las horas de toma de los medicamentos\nPuedes cambiarlas según tus medicamentos",
+  "onboardingMedicationExampleBody": "Ejemplos de pautas de medicación que puedes añadir",
+  "onboardingMedicationExampleChild": "Hijo o hija",
+  "onboardingMedicationExampleChildDosage": "2 veces al día, 1 comprimido cada vez",
+  "onboardingMedicationExampleSelfDosage": "Una vez al día, 3 comprimidos por toma",
+  "onboardingMedicationExampleParent": "Padre o madre",
+  "onboardingMedicationExampleParentDosage": "3 veces al día, 1 sobre de medicamento en polvo cada vez",
   "onboardingMedicationLater": "Más tarde",
   "onboardingMedicationPlaceholderTitle": "No hay medicamentos registrados",
   "onboardingMedicationPlaceholderBody": "Hasta que añadas un medicamento, recibirás un recordatorio para hacerlo todos los días a esta hora.",

@@ -1,7 +1,12 @@
 {
   "@@locale": "sw",
   "onboardingMedicationRegistrationTitle": "Sajili dawa yako ya kwanza",
-  "onboardingMedicationRegistrationBody": "Tumeandaa kwa muda nyakati za kutumia dawa\nUnaweza kuzibadilisha kulingana na dawa zako",
+  "onboardingMedicationExampleBody": "Mifano ya ratiba za kutumia dawa unazoweza kuongeza",
+  "onboardingMedicationExampleChild": "Mtoto",
+  "onboardingMedicationExampleChildDosage": "Mara 2 kwa siku, kidonge 1 kila mara",
+  "onboardingMedicationExampleSelfDosage": "Mara moja kwa siku, vidonge 3 kwa kila dozi",
+  "onboardingMedicationExampleParent": "Mzazi",
+  "onboardingMedicationExampleParentDosage": "Mara 3 kwa siku, kifuko 1 cha dawa ya unga kila mara",
   "onboardingMedicationLater": "Baadaye",
   "onboardingMedicationPlaceholderTitle": "Hakuna dawa zilizosajiliwa",
   "onboardingMedicationPlaceholderBody": "Hadi uongeze dawa, utapata kikumbusho cha kuiongeza kila siku saa hii.",

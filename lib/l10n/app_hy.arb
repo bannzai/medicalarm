@@ -1,7 +1,12 @@
 {
   "@@locale": "hy",
   "onboardingMedicationRegistrationTitle": "Գրանցեք ձեր առաջին դեղը",
-  "onboardingMedicationRegistrationBody": "Դեղերի ընդունման ժամերը ժամանակավորապես պատրաստել ենք\nԴրանք կարող եք փոխել՝ ձեր դեղերին համապատասխան",
+  "onboardingMedicationExampleBody": "Դեղերի ընդունման եղանակների օրինակներ, որոնք կարող եք ավելացնել",
+  "onboardingMedicationExampleChild": "Երեխա",
+  "onboardingMedicationExampleChildDosage": "Օրական 2 անգամ, յուրաքանչյուր անգամ՝ 1 հաբ",
+  "onboardingMedicationExampleSelfDosage": "Օրական մեկ անգամ, յուրաքանչյուր ընդունման ժամանակ՝ 3 հաբ",
+  "onboardingMedicationExampleParent": "Ծնող",
+  "onboardingMedicationExampleParentDosage": "Օրական 3 անգամ, ամեն անգամ՝ 1 փաթեթ փոշի դեղ",
   "onboardingMedicationLater": "Ավելի ուշ",
   "onboardingMedicationPlaceholderTitle": "Դեղեր գրանցված չեն",
   "onboardingMedicationPlaceholderBody": "Մինչև դեղ ավելացնելը ամեն օր այս ժամին կստանաք դեղ ավելացնելու հիշեցում։",

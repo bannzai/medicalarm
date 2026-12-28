@@ -1,7 +1,12 @@
 {
   "@@locale": "no",
   "onboardingMedicationRegistrationTitle": "Registrer din første medisin",
-  "onboardingMedicationRegistrationBody": "Vi har satt opp tidspunkter for medisininntak foreløpig\nDu kan endre dem etter medisinene dine",
+  "onboardingMedicationExampleBody": "Eksempler på måter å ta medisiner på som du kan legge til",
+  "onboardingMedicationExampleChild": "Barn",
+  "onboardingMedicationExampleChildDosage": "2 ganger daglig, 1 tablett hver gang",
+  "onboardingMedicationExampleSelfDosage": "Én gang daglig, 3 tabletter per dose",
+  "onboardingMedicationExampleParent": "Forelder",
+  "onboardingMedicationExampleParentDosage": "3 ganger daglig, 1 pose pulvermedisin hver gang",
   "onboardingMedicationLater": "Senere",
   "onboardingMedicationPlaceholderTitle": "Ingen medisiner er registrert",
   "onboardingMedicationPlaceholderBody": "Frem til du legger til et legemiddel, får du en påminnelse om å gjøre det hver dag på dette tidspunktet.",

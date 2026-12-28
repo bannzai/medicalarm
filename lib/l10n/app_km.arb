@@ -1,7 +1,12 @@
 {
   "@@locale": "km",
   "onboardingMedicationRegistrationTitle": "ចុះឈ្មោះថ្នាំដំបូងរបស់អ្នក",
-  "onboardingMedicationRegistrationBody": "យើងបានរៀបចំពេលវេលាលេបថ្នាំជាបណ្តោះអាសន្ន\nអ្នកអាចផ្លាស់ប្តូរវាឱ្យសមនឹងថ្នាំរបស់អ្នក",
+  "onboardingMedicationExampleBody": "ឧទាហរណ៍នៃរបៀបលេបថ្នាំដែលអ្នកអាចបន្ថែមបាន",
+  "onboardingMedicationExampleChild": "កូន",
+  "onboardingMedicationExampleChildDosage": "២ ដងក្នុងមួយថ្ងៃ ម្តង ១ គ្រាប់",
+  "onboardingMedicationExampleSelfDosage": "មួយថ្ងៃម្តង លេប ៣ គ្រាប់ក្នុងមួយលើក",
+  "onboardingMedicationExampleParent": "ឪពុក ឬម្តាយ",
+  "onboardingMedicationExampleParentDosage": "៣ ដងក្នុងមួយថ្ងៃ ម្តង ១ កញ្ចប់ថ្នាំម្សៅ",
   "onboardingMedicationLater": "ពេលក្រោយ",
   "onboardingMedicationPlaceholderTitle": "មិនទាន់មានថ្នាំណាមួយត្រូវបានចុះបញ្ជីទេ",
   "onboardingMedicationPlaceholderBody": "រហូតដល់អ្នកបន្ថែមថ្នាំ អ្នកនឹងទទួលបានការរំលឹកឱ្យបន្ថែមថ្នាំជារៀងរាល់ថ្ងៃនៅម៉ោងនេះ។",

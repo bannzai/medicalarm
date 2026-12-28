@@ -1,7 +1,12 @@
 {
   "@@locale": "cy",
   "onboardingMedicationRegistrationTitle": "Cofrestrwch eich meddyginiaeth gyntaf",
-  "onboardingMedicationRegistrationBody": "Rydym wedi paratoi amseroedd cymryd y meddyginiaethau dros dro\nGallwch eu newid yn ôl eich meddyginiaeth",
+  "onboardingMedicationExampleBody": "Enghreifftiau o ffyrdd o gymryd meddyginiaeth y gallwch eu hychwanegu",
+  "onboardingMedicationExampleChild": "Plentyn",
+  "onboardingMedicationExampleChildDosage": "2 waith y dydd, 1 dabled bob tro",
+  "onboardingMedicationExampleSelfDosage": "Unwaith y dydd, 3 tabled bob tro",
+  "onboardingMedicationExampleParent": "Rhiant",
+  "onboardingMedicationExampleParentDosage": "3 gwaith y dydd, 1 sachet o feddyginiaeth bowdr bob tro",
   "onboardingMedicationLater": "Yn ddiweddarach",
   "onboardingMedicationPlaceholderTitle": "Nid oes unrhyw feddyginiaeth wedi'i chofrestru",
   "onboardingMedicationPlaceholderBody": "Hyd nes i chi ychwanegu meddyginiaeth, byddwch yn cael nodyn atgoffa bob dydd ar yr adeg hon i ychwanegu un.",

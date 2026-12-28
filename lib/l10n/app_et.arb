@@ -1,7 +1,12 @@
 {
   "@@locale": "et",
   "onboardingMedicationRegistrationTitle": "Registreerige oma esimene ravim",
-  "onboardingMedicationRegistrationBody": "Seadsime ravimite võtmise ajad esialgu\nSaad neid vastavalt oma ravimitele muuta",
+  "onboardingMedicationExampleBody": "Näited ravimite võtmise viisidest, mida saate lisada",
+  "onboardingMedicationExampleChild": "Laps",
+  "onboardingMedicationExampleChildDosage": "2 korda päevas, 1 tablett korraga",
+  "onboardingMedicationExampleSelfDosage": "Üks kord päevas, 3 tabletti korraga",
+  "onboardingMedicationExampleParent": "Vanem",
+  "onboardingMedicationExampleParentDosage": "3 korda päevas, iga kord 1 kotike pulbrilist ravimit",
   "onboardingMedicationLater": "Hiljem",
   "onboardingMedicationPlaceholderTitle": "Ravimeid pole registreeritud",
   "onboardingMedicationPlaceholderBody": "Kuni lisad ravimi, saad iga päev sel kellaajal meeldetuletuse ravimi lisamiseks.",

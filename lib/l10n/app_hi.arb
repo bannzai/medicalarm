@@ -1,7 +1,12 @@
 {
   "@@locale": "hi",
   "onboardingMedicationRegistrationTitle": "अपनी पहली दवा रजिस्टर करें",
-  "onboardingMedicationRegistrationBody": "दवाएँ लेने का समय हमने अभी अस्थायी रूप से तैयार किया है\nआप अपनी दवाओं के अनुसार इसे बदल सकते हैं",
+  "onboardingMedicationExampleBody": "दवा लेने के उन तरीकों के उदाहरण जिन्हें आप जोड़ सकते हैं",
+  "onboardingMedicationExampleChild": "बच्चा",
+  "onboardingMedicationExampleChildDosage": "दिन में 2 बार, हर बार 1 गोली",
+  "onboardingMedicationExampleSelfDosage": "दिन में एक बार, हर बार 3 गोलियाँ",
+  "onboardingMedicationExampleParent": "माता-पिता",
+  "onboardingMedicationExampleParentDosage": "दिन में 3 बार, हर बार पाउडर दवा का 1 पैकेट",
   "onboardingMedicationLater": "बाद में",
   "onboardingMedicationPlaceholderTitle": "कोई दवा पंजीकृत नहीं है",
   "onboardingMedicationPlaceholderBody": "जब तक आप दवा नहीं जोड़ते, आपको हर दिन इस समय दवा जोड़ने की याद दिलाई जाएगी।",

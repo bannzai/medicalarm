@@ -1,7 +1,12 @@
 {
   "@@locale": "sk",
   "onboardingMedicationRegistrationTitle": "Zaregistrujte svoj prvý liek",
-  "onboardingMedicationRegistrationBody": "Časy užívania liekov sme predbežne nastavili\nMôžete ich zmeniť podľa svojich liekov",
+  "onboardingMedicationExampleBody": "Príklady spôsobov užívania liekov, ktoré môžete pridať",
+  "onboardingMedicationExampleChild": "Dieťa",
+  "onboardingMedicationExampleChildDosage": "2-krát denne, vždy 1 tableta",
+  "onboardingMedicationExampleSelfDosage": "Raz denne, 3 tablety na dávku",
+  "onboardingMedicationExampleParent": "Rodič",
+  "onboardingMedicationExampleParentDosage": "3-krát denne, zakaždým 1 vrecúško práškového lieku",
   "onboardingMedicationLater": "Neskôr",
   "onboardingMedicationPlaceholderTitle": "Nie sú zaregistrované žiadne lieky",
   "onboardingMedicationPlaceholderBody": "Kým nepridáte liek, každý deň v tomto čase dostanete pripomienku, aby ste ho pridali.",

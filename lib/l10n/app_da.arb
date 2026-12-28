@@ -1,7 +1,12 @@
 {
   "@@locale": "da",
   "onboardingMedicationRegistrationTitle": "Registrer din første medicin",
-  "onboardingMedicationRegistrationBody": "Vi har foreløbigt indstillet tidspunkterne for medicinindtagelse\nDu kan ændre dem, så de passer til din medicin",
+  "onboardingMedicationExampleBody": "Eksempler på måder at tage medicin på, som du kan tilføje",
+  "onboardingMedicationExampleChild": "Barn",
+  "onboardingMedicationExampleChildDosage": "2 gange dagligt, 1 tablet ad gangen",
+  "onboardingMedicationExampleSelfDosage": "Én gang dagligt, 3 tabletter pr. dosis",
+  "onboardingMedicationExampleParent": "Forælder",
+  "onboardingMedicationExampleParentDosage": "3 gange dagligt, 1 brev pulvermedicin hver gang",
   "onboardingMedicationLater": "Senere",
   "onboardingMedicationPlaceholderTitle": "Ingen medicin er registreret",
   "onboardingMedicationPlaceholderBody": "Indtil du tilføjer en medicin, får du hver dag på dette tidspunkt en påmindelse om at tilføje en.",

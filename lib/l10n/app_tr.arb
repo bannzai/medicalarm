@@ -1,7 +1,12 @@
 {
   "@@locale": "tr",
   "onboardingMedicationRegistrationTitle": "İlk ilacınızı kaydedin",
-  "onboardingMedicationRegistrationBody": "İlaç alma saatlerini şimdilik hazırladık\nİlaçlarınıza göre değiştirebilirsiniz",
+  "onboardingMedicationExampleBody": "Ekleyebileceğiniz ilaç kullanım düzenlerine örnekler",
+  "onboardingMedicationExampleChild": "Çocuk",
+  "onboardingMedicationExampleChildDosage": "Günde 2 kez, her seferinde 1 tablet",
+  "onboardingMedicationExampleSelfDosage": "Günde bir kez, her seferinde 3 tablet",
+  "onboardingMedicationExampleParent": "Ebeveyn",
+  "onboardingMedicationExampleParentDosage": "Günde 3 kez, her seferinde 1 saşe toz ilaç",
   "onboardingMedicationLater": "Daha sonra",
   "onboardingMedicationPlaceholderTitle": "Kayıtlı ilaç yok",
   "onboardingMedicationPlaceholderBody": "Bir ilaç ekleyene kadar her gün bu saatte ilaç eklemeniz için bir hatırlatıcı alacaksınız.",

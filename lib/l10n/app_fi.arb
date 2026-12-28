@@ -1,7 +1,12 @@
 {
   "@@locale": "fi",
   "onboardingMedicationRegistrationTitle": "Rekisteröi ensimmäinen lääkkeesi",
-  "onboardingMedicationRegistrationBody": "Lääkkeiden ottoajat on määritetty alustavasti\nVoit muuttaa niitä lääkkeidesi mukaan",
+  "onboardingMedicationExampleBody": "Esimerkkejä lääkkeenotto-ohjelmista, joita voit lisätä",
+  "onboardingMedicationExampleChild": "Lapsi",
+  "onboardingMedicationExampleChildDosage": "2 kertaa päivässä, 1 tabletti kerrallaan",
+  "onboardingMedicationExampleSelfDosage": "Kerran päivässä, 3 tablettia kerralla",
+  "onboardingMedicationExampleParent": "Vanhempi",
+  "onboardingMedicationExampleParentDosage": "3 kertaa päivässä, 1 annospussi jauhemaista lääkettä kerrallaan",
   "onboardingMedicationLater": "Myöhemmin",
   "onboardingMedicationPlaceholderTitle": "Lääkkeitä ei ole rekisteröity",
   "onboardingMedicationPlaceholderBody": "Saat joka päivä tähän aikaan muistutuksen lääkkeen lisäämisestä, kunnes lisäät lääkkeen.",

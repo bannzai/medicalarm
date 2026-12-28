@@ -1,7 +1,12 @@
 {
   "@@locale": "as",
   "onboardingMedicationRegistrationTitle": "আপোনাৰ প্ৰথম ঔষধটো পঞ্জীয়ন কৰক",
-  "onboardingMedicationRegistrationBody": "ঔষধ খোৱাৰ সময়সমূহ অস্থায়ীভাৱে প্ৰস্তুত কৰা হৈছে\nআপোনাৰ ঔষধ অনুসৰি সেইসমূহ সলনি কৰিব পাৰে",
+  "onboardingMedicationExampleBody": "পঞ্জীয়ন কৰিব পৰা ঔষধ খোৱাৰ পদ্ধতিৰ উদাহৰণ",
+  "onboardingMedicationExampleChild": "সন্তান",
+  "onboardingMedicationExampleChildDosage": "দিনত ২ বাৰ, প্ৰতিবাৰে ১টা টেবলেট",
+  "onboardingMedicationExampleSelfDosage": "দিনত এবাৰ, প্ৰতিবাৰে ৩টা বড়ি",
+  "onboardingMedicationExampleParent": "অভিভাৱক",
+  "onboardingMedicationExampleParentDosage": "দিনত ৩ বাৰ, প্ৰতিবাৰে ১ পেকেট গুড়ি ঔষধ",
   "onboardingMedicationLater": "পিছত",
   "onboardingMedicationPlaceholderTitle": "কোনো ঔষধ পঞ্জীয়ন কৰা হোৱা নাই",
   "onboardingMedicationPlaceholderBody": "ঔষধ যোগ নকৰালৈকে, প্ৰতিদিনে এই সময়ত ঔষধ যোগ কৰিবলৈ সোঁৱৰাই দিয়া জাননী পাব",

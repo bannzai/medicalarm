@@ -1,7 +1,12 @@
 {
   "@@locale": "ky",
   "onboardingMedicationRegistrationTitle": "Биринчи дарыңызды каттаңыз",
-  "onboardingMedicationRegistrationBody": "Дары ичүү убакыттарын убактылуу даярдап койдук\nАларды дарыларыңызга жараша өзгөртө аласыз",
+  "onboardingMedicationExampleBody": "Кошо ала турган дары ичүү тартибинин мисалдары",
+  "onboardingMedicationExampleChild": "Бала",
+  "onboardingMedicationExampleChildDosage": "Күнүнө 2 жолу, ар бир жолу 1 таблетка",
+  "onboardingMedicationExampleSelfDosage": "Күнүнө 1 жолу, ар бир кабыл алууда 3 таблетка",
+  "onboardingMedicationExampleParent": "Ата-эне",
+  "onboardingMedicationExampleParentDosage": "Күнүнө 3 жолу, ар бир жолкусунда 1 баштыкча күкүм дары",
   "onboardingMedicationLater": "Кийинчерээк",
   "onboardingMedicationPlaceholderTitle": "Эч кандай дары катталган эмес",
   "onboardingMedicationPlaceholderBody": "Дары кошконго чейин күн сайын ушул убакта аны кошуу тууралуу эскертме аласыз.",
