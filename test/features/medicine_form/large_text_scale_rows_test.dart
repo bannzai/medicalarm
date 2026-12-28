@@ -226,7 +226,7 @@ void main() {
     });
 
     // https://github.com/bannzai/medicalarm/issues/506
-    testWidgets('服用間隔のラベル・説明文・値は 1 行で表示され、値はシェブロンの左に上端を揃えて並ぶ', (WidgetTester tester) async {
+    testWidgets('服用間隔のラベル・説明文・値は 1 行で表示され、値はシェブロンの左に間隔 16 を空けて縦の中央を揃えて並ぶ', (WidgetTester tester) async {
       await _pump(
         tester,
         width: _scheduleRowSurfaceWidth,
@@ -238,7 +238,10 @@ void main() {
       expect(lineTexts(tester, text: L.minimumDoseInterval), [L.minimumDoseInterval]);
       expect(lineTexts(tester, text: L.minimumDoseIntervalDescription), [L.minimumDoseIntervalDescription]);
       expect(lineTexts(tester, text: L.minimumDoseIntervalHoursFormat(8)), [L.minimumDoseIntervalHoursFormat(8)]);
-      expect(tester.getTopRight(find.text(L.minimumDoseIntervalHoursFormat(8))), tester.getTopLeft(find.byIcon(Icons.chevron_right)));
+      final valueRect = tester.getRect(find.text(L.minimumDoseIntervalHoursFormat(8)));
+      final chevronRect = tester.getRect(find.byIcon(Icons.chevron_right));
+      expect(chevronRect.left - valueRect.right, moreOrLessEquals(16, epsilon: 0.5));
+      expect(valueRect.center.dy, moreOrLessEquals(chevronRect.center.dy, epsilon: 1));
     });
   });
 }
