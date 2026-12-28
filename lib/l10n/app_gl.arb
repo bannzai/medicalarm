@@ -1,7 +1,12 @@
 {
   "@@locale": "gl",
   "onboardingMedicationRegistrationTitle": "Rexistra o teu primeiro medicamento",
-  "onboardingMedicationRegistrationBody": "Preparamos provisionalmente as horas de toma dos medicamentos\nPodes cambialas segundo os teus medicamentos",
+  "onboardingMedicationExampleBody": "Exemplos de pautas de medicación que podes engadir",
+  "onboardingMedicationExampleChild": "Fillo ou filla",
+  "onboardingMedicationExampleChildDosage": "2 veces ao día, 1 comprimido cada vez",
+  "onboardingMedicationExampleSelfDosage": "Unha vez ao día, 3 comprimidos por toma",
+  "onboardingMedicationExampleParent": "Pai ou nai",
+  "onboardingMedicationExampleParentDosage": "3 veces ao día, 1 sobre de medicamento en po cada vez",
   "onboardingMedicationLater": "Máis tarde",
   "onboardingMedicationPlaceholderTitle": "Non hai medicamentos rexistrados",
   "onboardingMedicationPlaceholderBody": "Avisarémosche para rexistrar o teu medicamento a esta hora",

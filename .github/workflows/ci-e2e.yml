@@ -76,4 +76,5 @@ jobs:
             ${{ runner.temp }}/maestro-output
             tmp
             maestro/flows/tmp
+            maestro/ui-review-not-captured.tsv
           if-no-files-found: ignore

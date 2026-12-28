@@ -17,6 +17,7 @@ class OnboardingWelcomeStep extends StatelessWidget {
     final primaryColor = Theme.of(context).colorScheme.primary;
 
     return OnboardingStepLayout(
+      isBottomAttachedToContent: false,
       title: L.onboardingWelcomeTitle,
       subtitle: L.onboardingWelcomeBody,
       bottom: ElevatedButton(

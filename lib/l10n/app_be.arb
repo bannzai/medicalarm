@@ -1,7 +1,12 @@
 {
   "@@locale": "be",
   "onboardingMedicationRegistrationTitle": "Зарэгіструйце свой першы прэпарат",
-  "onboardingMedicationRegistrationBody": "Мы папярэдне падрыхтавалі час прыёму лекаў\nВы можаце змяніць яго ў адпаведнасці са сваімі лекамі",
+  "onboardingMedicationExampleBody": "Прыклады спосабаў прыёму лекаў, якія можна дадаць",
+  "onboardingMedicationExampleChild": "Дзіця",
+  "onboardingMedicationExampleChildDosage": "2 разы на дзень, па 1 таблетцы за раз",
+  "onboardingMedicationExampleSelfDosage": "1 раз на дзень, па 3 таблеткі за прыём",
+  "onboardingMedicationExampleParent": "Бацька або маці",
+  "onboardingMedicationExampleParentDosage": "3 разы на дзень, па 1 пакеціку парашковага леку за раз",
   "onboardingMedicationLater": "Пазней",
   "onboardingMedicationPlaceholderTitle": "Лекі не зарэгістраваныя",
   "onboardingMedicationPlaceholderBody": "У гэты час мы нагадаем вам зарэгістраваць прыём лекаў",

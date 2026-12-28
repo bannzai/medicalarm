@@ -1,7 +1,12 @@
 {
   "@@locale": "zu",
   "onboardingMedicationRegistrationTitle": "Bhalisa umuthi wakho wokuqala",
-  "onboardingMedicationRegistrationBody": "Silungiselele okwesikhashana izikhathi zokuphuza imithi\nUngazishintsha zihambisane nemithi yakho",
+  "onboardingMedicationExampleBody": "Izibonelo zezindlela zokuphuza imithi ongazengeza",
+  "onboardingMedicationExampleChild": "Ingane",
+  "onboardingMedicationExampleChildDosage": "Izikhathi ezi-2 ngosuku, iphilisi eli-1 ngesikhathi",
+  "onboardingMedicationExampleSelfDosage": "Kanye ngosuku, amaphilisi ama-3 ngesikhathi ngasinye",
+  "onboardingMedicationExampleParent": "Umzali",
+  "onboardingMedicationExampleParentDosage": "Izikhathi ezi-3 ngosuku, isikhwama esisodwa somuthi oyimpuphu njalo lapho uwuphuza",
   "onboardingMedicationLater": "Kamuva",
   "onboardingMedicationPlaceholderTitle": "Ayikho imithi ebhalisiwe",
   "onboardingMedicationPlaceholderBody": "Sizokwazisa ukuthi ubhalise umuthi wakho ngalesi sikhathi",

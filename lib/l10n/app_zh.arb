@@ -1,7 +1,12 @@
 {
   "@@locale": "zh",
   "onboardingMedicationRegistrationTitle": "登记您的第一种药物",
-  "onboardingMedicationRegistrationBody": "我们已暂时设置好服药时间\n你可以根据所用药物进行修改",
+  "onboardingMedicationExampleBody": "可添加的服药方式示例",
+  "onboardingMedicationExampleChild": "孩子",
+  "onboardingMedicationExampleChildDosage": "每天2次，每次1片",
+  "onboardingMedicationExampleSelfDosage": "每天1次，每次3片",
+  "onboardingMedicationExampleParent": "父母",
+  "onboardingMedicationExampleParentDosage": "每日3次，每次1包粉剂药",
   "onboardingMedicationLater": "稍后",
   "onboardingMedicationPlaceholderTitle": "尚未登记药物",
   "onboardingMedicationPlaceholderBody": "我们会在此时间提醒您登记用药",

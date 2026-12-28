@@ -1,7 +1,12 @@
 {
   "@@locale": "uz",
   "onboardingMedicationRegistrationTitle": "Birinchi dorini ro‘yxatdan o‘tkazing",
-  "onboardingMedicationRegistrationBody": "Dori qabul qilish vaqtlarini vaqtincha tayyorladik\nUlarni dorilaringizga moslab o‘zgartirishingiz mumkin",
+  "onboardingMedicationExampleBody": "Qo‘shishingiz mumkin bo‘lgan dori qabul qilish tartiblariga misollar",
+  "onboardingMedicationExampleChild": "Farzand",
+  "onboardingMedicationExampleChildDosage": "Kuniga 2 marta, har safar 1 tabletka",
+  "onboardingMedicationExampleSelfDosage": "Kuniga 1 marta, har safar 3 ta tabletka",
+  "onboardingMedicationExampleParent": "Ota yoki ona",
+  "onboardingMedicationExampleParentDosage": "Kuniga 3 marta, har safar 1 paket kukun dori",
   "onboardingMedicationLater": "Keyinroq",
   "onboardingMedicationPlaceholderTitle": "Hech qanday dori ro‘yxatdan o‘tkazilmagan",
   "onboardingMedicationPlaceholderBody": "Bu vaqtda dorini qayd etishingizni eslatamiz",
