@@ -7,6 +7,8 @@ import 'package:medicalarm/features/medicine_form/components/schedule/notificati
 import 'package:medicalarm/features/medicine_form/components/schedule/quantity_memo_text_field.dart';
 import 'package:medicalarm/features/medicine_form/components/section_layout.dart';
 import 'package:medicalarm/features/localization/l.dart';
+import 'package:medicalarm/features/medicine_form/components/required_message.dart';
+import 'package:medicalarm/style/color.dart';
 
 /// 時刻欄と容量欄の間隔。修正前 (#474 より前) の間隔 10 のまま、描画と容量欄の幅の計算で同じ値を使う
 const _reminderTimeToQuantityMemoGap = 10.0;
@@ -29,6 +31,18 @@ class MedicineScheduleSection extends StatelessWidget {
       icon: Icons.schedule,
       text: L.medicationSchedule,
       children: [
+        if (schedules.value.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                MedicineFormRequiredMessage(message: L.medicationScheduleRequired),
+                const SizedBox(height: 4),
+                Text(L.medicationScheduleExample, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: TextColor.gray)),
+              ],
+            ),
+          ),
         const SizedBox(height: 10),
         for (final (index, schedule) in schedules.value.indexed) ...[
           Padding(

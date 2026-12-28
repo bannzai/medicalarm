@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:medicalarm/entity/medicine.dart';
+import 'package:medicalarm/features/localization/l.dart';
 import 'package:medicalarm/features/medicine_schedule_setting_form/page.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
 
@@ -20,6 +21,7 @@ class MedicineScheduleNotificationSettingButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
+      tooltip: L.notificationSetting,
       onPressed: () {
         analytics.logEvent(name: 'med_schedule_notif_button_pressed');
         Navigator.push(
@@ -34,7 +36,7 @@ class MedicineScheduleNotificationSettingButton extends StatelessWidget {
           ),
         );
       },
-      icon: const Icon(Icons.settings),
+      icon: const Icon(Icons.notifications),
     );
   }
 }

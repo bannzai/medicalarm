@@ -12,7 +12,7 @@ appId: com.bannzai.medicalarm
     commands:
       - tapOn: "お薬を登録"
       - tapOn: "手入力で登録"
-      - tapOn: "薬の名前"
+      - tapOn: "(?s)(.*\\n)?薬の名前(\\n.*)?"
       - inputText: "テスト薬"
       - tapOn: "完了"
       - tapOn: "服用スケジュールを追加"

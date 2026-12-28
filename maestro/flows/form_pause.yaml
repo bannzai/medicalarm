@@ -8,7 +8,7 @@ appId: com.bannzai.medicalarm
 - tapOn:
     id: "medicine_edit_button"
 - extendedWaitUntil:
-    visible: "お薬登録画面"
+    visible: "薬の登録"
     timeout: 5000
 # SwitchListTile の title + subtitle は Semantics 上 1 ノードに束ねられ "服薬を有効にする\nオフにすると..." になるため正規表現で検出
 - extendedWaitUntil:
