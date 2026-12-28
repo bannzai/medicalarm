@@ -45,6 +45,8 @@ import 'package:medicalarm/provider/dose_receiver.dart';
 import 'package:medicalarm/provider/medication_history.dart';
 import 'package:medicalarm/provider/medicine.dart';
 import 'package:medicalarm/provider/user_groups.dart';
+import 'package:medicalarm/screenshot/screenshot_medication_histories.dart' as screenshot;
+import 'package:medicalarm/screenshot/screenshot_medicine_schedule_notification_form.dart' show ScreenshotMedicineScheduleNotificationFormPage;
 import 'package:medicalarm/style/button.dart';
 import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/utils/date_time/date_time_ext.dart';
@@ -86,6 +88,20 @@ final _medicine = Medicine(
   memoImageURL: '',
   minimumDoseIntervalHours: null,
   beganDateTime: DateTime(2026, 1, 1),
+);
+
+/// 08:00 の予定を 08:05 に飲んだ記録。
+final _history = MedicationHistory(
+  id: 'history-1',
+  userID: _userID,
+  recordedByUserID: _userID,
+  medicine: _medicine,
+  actionKind: MedicationHistoryActionKind.take,
+  action: MedicationHistoryAction.take(medicationSchedule: _schedule, scheduledRecordedDate: DateTime(2026, 1, 15)),
+  memo: '',
+  recordedDateTime: DateTime(2026, 1, 15, 8, 5),
+  scheduledRecordedDate: DateTime(2026, 1, 15),
+  ttlExpiresDateTime: DateTime(2027, 1, 15),
 );
 
 /// アプリと同じテーマで [home] を描き、描画が落ち着くまで進める。provider は Firestore に接続しない値に差し替える。
@@ -213,31 +229,18 @@ void main() {
     _expectReadableText(tester, find.text(_medicine.name));
   });
 
-  testWidgets('履歴のカードの薬の名前・予定の時刻・記録の時刻', (tester) async {
-    await _pump(
-      tester,
-      home: Scaffold(
-        body: MedicationHistoryTile(
-          history: MedicationHistory(
-            id: 'history-1',
-            userID: _userID,
-            recordedByUserID: _userID,
-            medicine: _medicine,
-            actionKind: MedicationHistoryActionKind.take,
-            action: MedicationHistoryAction.take(medicationSchedule: _schedule, scheduledRecordedDate: DateTime(2026, 1, 15)),
-            memo: '',
-            recordedDateTime: DateTime(2026, 1, 15, 8, 5),
-            scheduledRecordedDate: DateTime(2026, 1, 15),
-            ttlExpiresDateTime: DateTime(2027, 1, 15),
-          ),
-        ),
-      ),
-    );
+  for (final (name, tile) in [
+    ('履歴のカード', MedicationHistoryTile(history: _history)),
+    ('ストアの画像の撮影用の履歴のカード', screenshot.MedicationHistoryTile(history: _history)),
+  ]) {
+    testWidgets('$nameの薬の名前・予定の時刻・記録の時刻', (tester) async {
+      await _pump(tester, home: Scaffold(body: tile));
 
-    _expectReadableText(tester, find.text(_medicine.name));
-    _expectReadableText(tester, find.textContaining('08:00'));
-    _expectReadableText(tester, find.textContaining('08:05'));
-  });
+      _expectReadableText(tester, find.text(_medicine.name));
+      _expectReadableText(tester, find.textContaining('08:00'));
+      _expectReadableText(tester, find.textContaining('08:05'));
+    });
+  }
 
   testWidgets('カレンダーの日の詳細のシートの日付・見出し・「日記を書く」', (tester) async {
     final date = today();
@@ -256,11 +259,25 @@ void main() {
     _expectReadableText(tester, find.descendant(of: find.byType(AlertButton), matching: find.text(L.save)));
   });
 
+  testWidgets('日記の入力の画面の、入力中だけ出る「完了」', (tester) async {
+    await _pump(tester, home: DiaryPostPage(diaryDate: DateTime(2026, 1, 15), diary: null));
+    await tester.tap(find.byType(TextField));
+    await tester.pumpAndSettle();
+
+    _expectReadableText(tester, find.descendant(of: find.byType(AlertButton), matching: find.text(L.completed)));
+  });
+
   testWidgets('薬の登録のフォームの上部のバーの見出しとアイコン', (tester) async {
     await _pump(tester, home: MedicineFormPage(medicine: _medicine));
 
     _expectReadableText(tester, find.descendant(of: find.byType(AppBar), matching: find.text(L.medicineRegistration)));
     _expectVisibleIcon(tester, find.descendant(of: find.byType(AppBar), matching: find.byIcon(Icons.delete)));
+  });
+
+  testWidgets('ストアの画像の撮影用の通知の設定の画面の上部のバーの見出し', (tester) async {
+    await _pump(tester, home: const ScreenshotMedicineScheduleNotificationFormPage());
+
+    _expectReadableText(tester, find.descendant(of: find.byType(AppBar), matching: find.text(L.medicationScheduleNotificationSetting)));
   });
 
   testWidgets('服用者を選ぶ画面の上部のバーの見出し', (tester) async {
