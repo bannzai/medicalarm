@@ -250,7 +250,7 @@ void main() {
 
     setUp(() => recordingErrorLogger = _replaceErrorLogger());
 
-    testWidgets('signInAnonymously を呼ばずに時間切れの再試行の画面を出し、予約を消す', (tester) async {
+    testWidgets('signInAnonymously を呼ばずに時間切れの再試行の画面を出し、予約を消し、時間切れを記録しない', (tester) async {
       final firebaseAuth = MockFirebaseAuth();
 
       await _pumpSignInResolver(tester, firebaseAuth: firebaseAuth, sharedPreferencesValues: {BoolKey.debugSignInAnonymouslyTimeoutReserved: true});
@@ -262,7 +262,7 @@ void main() {
       await tester.pump();
 
       expect(find.byType(RetryPage), findsOneWidget);
-      expect(recordingErrorLogger.recordedErrors, [isA<TimeoutException>()]);
+      expect(recordingErrorLogger.recordedErrors, isEmpty);
       verifyNever(firebaseAuth.signInAnonymously());
       expect((await SharedPreferences.getInstance()).getBool(BoolKey.debugSignInAnonymouslyTimeoutReserved), isNull);
     });

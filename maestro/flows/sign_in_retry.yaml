@@ -23,9 +23,11 @@ appId: com.bannzai.medicalarm
     clearKeychain: true
 # 予約した時間切れ (signInAnonymouslyTimeout) の後に再試行の画面が出ることを確かめてから helper に渡す。
 # 出ないまま helper が先の画面を見つけると、再試行の分岐を通らずに成功してしまうため。240 秒は helper の起動直後の待ちと同じ長さ
+# 「再試行」のボタンは起動時のほかの失敗の画面にも出るため、匿名サインインの時間切れだけが出す例外の文で見分ける
 - extendedWaitUntil:
-    visible: "再試行"
+    visible: "(?s).*TimeoutException after.*"
     timeout: 240000
+- assertVisible: "再試行"
 - takeScreenshot: tmp/sign-in-retry-page
 - runFlow:
     file: helpers/wait_for_launch_screen.yaml

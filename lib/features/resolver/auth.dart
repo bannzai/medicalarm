@@ -95,10 +95,10 @@ class SignInResolver extends HookConsumerWidget {
     useEffect(() {
       void f() async {
         if (userValue == null && signInErrorValue == null) {
+          // DEBUG ビルドの開発者メニューで予約された時だけ、返らない匿名サインインに差し替えて時間切れと再試行の画面を作る (#658)。
+          // 予約は 1 回で消し、再試行では本物の匿名サインインを行う。キーが無いのは予約していない時なので false にする
+          final timeoutReserved = kDebugMode && (sharedPreferences.getBool(BoolKey.debugSignInAnonymouslyTimeoutReserved) ?? false);
           try {
-            // DEBUG ビルドの開発者メニューで予約された時だけ、返らない匿名サインインに差し替えて時間切れと再試行の画面を作る (#658)。
-            // 予約は 1 回で消し、再試行では本物の匿名サインインを行う。キーが無いのは予約していない時なので false にする
-            final timeoutReserved = kDebugMode && (sharedPreferences.getBool(BoolKey.debugSignInAnonymouslyTimeoutReserved) ?? false);
             if (timeoutReserved) {
               await sharedPreferences.remove(BoolKey.debugSignInAnonymouslyTimeoutReserved);
             }
@@ -117,7 +117,10 @@ class SignInResolver extends HookConsumerWidget {
             if (error is TimeoutException && !context.mounted) {
               return;
             }
-            errorLogger.recordError(error, stackTrace);
+            // 予約で起こした時間切れは、実際の匿名サインインの失敗ではないため記録しない (nightly E2E のたびに Crashlytics へ届くのを防ぐ)
+            if (!timeoutReserved) {
+              errorLogger.recordError(error, stackTrace);
+            }
             if (context.mounted) {
               signInError.value = error;
             }
