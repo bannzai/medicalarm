@@ -9,7 +9,7 @@ void main() {
     expect(
       (jsonDecode(File('lib/l10n/app_ja.arb').readAsStringSync()) as Map<String, dynamic>)
           .entries
-          .where((entry) => !entry.key.startsWith('@') && RegExp('お薬(?!手帳)').hasMatch('${entry.value}')),
+          .where((entry) => !entry.key.startsWith('@') && RegExp('お(?=薬)(?!薬手帳)').hasMatch('${entry.value}')),
       isEmpty,
     );
   });
