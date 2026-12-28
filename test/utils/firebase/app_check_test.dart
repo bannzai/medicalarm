@@ -5,8 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:medicalarm/utils/firebase/app_check.dart';
 
 /// ネイティブ SDK に渡るプロバイダと非同期初期化を検証する。
-/// firebase_app_check 0.4.8 はネイティブ呼び出しが pigeon の BasicMessageChannel になり、
-/// activate の引数は [appName, androidProvider, appleProvider, debugToken, recaptchaSiteKey] の配列で届く。
+/// firebase_app_check 0.5.3 はネイティブ呼び出しが pigeon の BasicMessageChannel になり、
+/// activate の引数は [appName, androidProvider, appleProvider, debugToken, recaptchaSiteKey, windowsProvider] の配列で届く。
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setupFirebaseCoreMocks();
@@ -39,8 +39,8 @@ void main() {
   test('デバッグビルドでは Apple と Android のデバッグプロバイダを使う', () async {
     await activateFirebaseAppCheck(isDebugMode: true);
 
-    // テストは kDebugMode のため Android と Apple の両方のプロバイダが渡る。debug token と reCAPTCHA の site key は使わない
-    expect(activateCalls.single, ['[DEFAULT]', 'debug', 'debug', null, null]);
+    // テストは kDebugMode のため Android と Apple の両方のプロバイダが渡る。debug token・reCAPTCHA の site key・Windows のプロバイダは使わない
+    expect(activateCalls.single, ['[DEFAULT]', 'debug', 'debug', null, null, null]);
   });
 
   test('本番と profile では端末認証を使い、再設定しても設定は変わらない', () async {
@@ -49,7 +49,7 @@ void main() {
 
     expect(activateCalls, hasLength(2));
     for (final arguments in activateCalls) {
-      expect(arguments, ['[DEFAULT]', 'playIntegrity', 'appAttestWithDeviceCheckFallback', null, null]);
+      expect(arguments, ['[DEFAULT]', 'playIntegrity', 'appAttestWithDeviceCheckFallback', null, null, null]);
     }
   });
 }
