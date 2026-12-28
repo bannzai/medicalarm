@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:medicalarm/components/error/error_alert.dart';
 import 'package:medicalarm/components/fab/layout.dart';
@@ -50,7 +51,7 @@ class MedicinesPageBody extends HookConsumerWidget {
         // 左右の safe area (iPhone Duo の右端のステータス表示の列) にカードの編集アイコンと Switch が重ならないよう避ける (#370)
         scaffoldBody: SafeArea(
           child: ListView(
-            // 下余白は 2 段の FAB (薬の追加・画像から登録) の高さぶん取り、末尾のカードが FAB と
+            // 下余白は画面下部の登録のボタンの高さぶん取り、末尾のカードが FAB と
             // FloatingActionButtonLayout が本文の末尾に重ねるフェード (24) のどちらにもかからないようにする (#288)
             padding: const EdgeInsets.only(top: 16.0, bottom: medicalAddFloatingActionButtonBottomInset),
             children: medicines
@@ -66,6 +67,7 @@ class MedicinesPageBody extends HookConsumerWidget {
         floatingActionButton: MedicalAddFloatingActionButtonChild(
           medicines: medicines,
           showsAddMedicineButton: true,
+          isImporting: useState(false),
         ),
       ),
     );

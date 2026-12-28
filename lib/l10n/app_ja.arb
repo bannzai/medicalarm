@@ -30,9 +30,13 @@
     "description": "オンボーディングのお薬登録画面で、登録せずに画面を閉じて後回しにするボタンのテキスト。時刻ではなく「今はやらない」の意味"
   },
   "onboardingMedicationPlaceholderTitle": "お薬が未登録です",
-  "onboardingMedicationPlaceholderBody": "この時刻にお薬の登録をお知らせします",
+  "onboardingMedicationPlaceholderBody": "薬を登録するまで、毎日この時刻に登録のお知らせが届きます",
   "@onboardingMedicationPlaceholderBody": {
-    "description": "仮の服用時刻だけがある状態のカードに出す説明文。「この時刻」は同じカードに表示している時刻を指し、その時刻になったらお薬の登録を通知で知らせると伝える"
+    "description": "仮の服用時刻だけがある状態のカードに出す説明文。「この時刻」は同じカードに表示している時刻を指し、薬を 1 つ登録するまでの間、薬の登録を促す通知が毎日その時刻に届くと伝える。薬を飲む時刻の通知ではない。「登録」は同じカードのボタン addMedicine と同じ動詞で、「薬」も addMedicine と同じ語で訳す"
+  },
+  "onboardingMedicationPlaceholderDelete": "この時刻を削除",
+  "@onboardingMedicationPlaceholderDelete": {
+    "description": "仮の服用時刻だけがある状態のカードから、そのカードの時刻を消すボタンのテキスト。「この時刻」は同じカードに表示している時刻を指す"
   },
   "onboardingMedicationPlanNotificationBody": "お薬を登録して服薬リマインダーを設定しましょう",
   "retry": "再試行",
@@ -483,9 +487,13 @@
   "@notificationScheduleLimit": {
     "description": "通知スケジュールの上限を説明するテキストの一部"
   },
-  "addMedicine": "お薬を追加",
+  "addMedicine": "お薬を登録",
   "@addMedicine": {
-    "description": "お薬を追加するボタンのテキスト"
+    "description": "お薬を登録するボタンのテキスト"
+  },
+  "medicineAddManually": "手入力で登録",
+  "@medicineAddManually": {
+    "description": "薬を登録するボタンを押した後に出す選択肢のうち、登録のフォームに手で入力する方。もう 1 つの選択肢 medicineImageImport (画像から登録) と並べて出す。日本語以外の addMedicine と medicineImageImport は「追加する」(add) に当たる動詞で訳してあるため、この文も同じ動詞で訳す (英語なら Add manually)"
   },
   "medicineMaxCount": "お薬は{count}つまで登録できます。",
   "@medicineMaxCount": {
@@ -1205,7 +1213,7 @@
       }
     }
   },
-  "medicineImageImportAddCount": "{count}件を追加",
+  "medicineImageImportAddCount": "{count}件を登録",
   "@medicineImageImportAddCount": {
     "description": "レビューシートで選択中の候補を登録する確定ボタンのラベル",
     "placeholders": {

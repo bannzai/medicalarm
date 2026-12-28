@@ -183,6 +183,8 @@ void main() {
     tester.view.physicalSize = const Size(320, 568);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+    final isImporting = ValueNotifier(false);
+    addTearDown(isImporting.dispose);
     await tester.pumpWidget(ProviderScope(
       overrides: [customerInfoProvider.overrideWith((ref) => const Stream<CustomerInfo>.empty())],
       child: MaterialApp(
@@ -193,6 +195,8 @@ void main() {
           plan: _plan(),
           schedule: _plan().schedules.first,
           doseReceiverName: '自分',
+          isImporting: isImporting,
+          onAddMedicine: ({required initialSchedules}) async {},
         ))),
       ),
     ));
@@ -200,7 +204,7 @@ void main() {
     expect(find.text('08:00'), findsOneWidget);
     expect(find.text('自分'), findsOneWidget);
     expect(find.text(L.onboardingMedicationPlaceholderTitle), findsOneWidget);
-    expect(find.text(L.delete), findsOneWidget);
+    expect(find.text(L.onboardingMedicationPlaceholderDelete), findsOneWidget);
     expect(find.byType(Checkbox), findsNothing);
     expect(tester.takeException(), isNull);
   });

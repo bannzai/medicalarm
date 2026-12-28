@@ -31,6 +31,7 @@ appId: com.bannzai.medicalarm
     optional: true
 - tapOn:
     id: "onboarding_placeholder_add_onboarding-8"
+- tapOn: "手入力で登録"
 - assertVisible: "08:00"
 - assertVisible: "19:00"
 - takeScreenshot: tmp/onboarding-followup-form
@@ -42,6 +43,7 @@ appId: com.bannzai.medicalarm
     optional: true
 - tapOn:
     id: "onboarding_placeholder_add_onboarding-8"
+- tapOn: "手入力で登録"
 - tapOn: "(?s)(.*\\n)?薬の名前(\\n.*)?"
 - inputText: "Onboarding QA"
 - tapOn: "完了"
