@@ -18,6 +18,7 @@ import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/analytics/error.dart';
 import 'package:medicalarm/features/localization/l.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 class PremiumIntroductionSheet extends HookConsumerWidget {
   /// 料金プランの表示に要る値 (customerInfo・offerings) の読み込みを待つ上限。
@@ -138,12 +139,14 @@ class _Body extends HookConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        leading: const SizedBox.shrink(),
-        // 直下のヘッダーと同じ塗り面。白の CloseButton とヘッダー文言が載るため primaryFilled を使う (#287)
-        backgroundColor: AppColors.primaryFilled,
-        toolbarHeight: 0,
-        elevation: 1,
+      appBar: HorizontalSafeAreaAppBar(
+        appBar: AppBar(
+          leading: const SizedBox.shrink(),
+          // 直下のヘッダーと同じ塗り面。白の CloseButton とヘッダー文言が載るため primaryFilled を使う (#287)
+          backgroundColor: AppColors.primaryFilled,
+          toolbarHeight: 0,
+          elevation: 1,
+        ),
       ),
       body: SafeArea(
         child: Container(

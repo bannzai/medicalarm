@@ -4,6 +4,7 @@ import 'package:medicalarm/components/sheet/full_screen_modal_bottom_sheet.dart'
 
 /// 端末の safe area (左右とステータスバー) を模した画面でシートを開き、シートの中身の位置を測る。
 /// 左右の safe area は iPhone Duo の右端のステータス表示の列を想定する。
+/// アプリではシートの外側の HorizontalSafeArea が左右を避ける。ここではシート自身が左右を重ねて避けないことを確かめる。
 void main() {
   const devicePixelRatio = 3.0;
   // iPhone 17 Pro と同じ画面の大きさ。既定のテスト画面 (800×600) は幅が BottomSheet の既定の上限 640 を超え、

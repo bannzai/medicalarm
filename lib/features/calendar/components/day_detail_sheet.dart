@@ -16,6 +16,7 @@ import 'package:medicalarm/theme/form.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/date_time/date_time_ext.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 /// カレンダーの日付タップで開く、その日の服薬記録の振り返りと日記の閲覧・投稿をまとめたシート (#62)
 class CalendarDayDetailSheet extends HookConsumerWidget {
@@ -39,8 +40,10 @@ class CalendarDayDetailSheet extends HookConsumerWidget {
       builder: (context, scrollController) {
         return FormTheme(
           child: Scaffold(
-            appBar: AppBar(
-              title: Text(DateFormat(DateFormat.YEAR_MONTH_DAY).format(date), style: TextStyle(color: primaryColor)),
+            appBar: HorizontalSafeAreaAppBar(
+              appBar: AppBar(
+                title: Text(DateFormat(DateFormat.YEAR_MONTH_DAY).format(date), style: const TextStyle(color: TextColor.main)),
+              ),
             ),
             body: SafeArea(
               child: SingleChildScrollView(
@@ -53,7 +56,7 @@ class CalendarDayDetailSheet extends HookConsumerWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
                       child: Row(
                         children: [
-                          Text(L.diary, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: primaryColor)),
+                          Text(L.diary, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: TextColor.main)),
                           const Spacer(),
                           if (diary != null) ...[
                             IconButton(
@@ -97,7 +100,7 @@ class CalendarDayDetailSheet extends HookConsumerWidget {
                     const SizedBox(height: 16),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: Text(L.medicationHistory, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: primaryColor)),
+                      child: Text(L.medicationHistory, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: TextColor.main)),
                     ),
                     const SizedBox(height: 8),
                     // 課金状態が未解決(customerInfo が null)の間は過去日の服薬記録を描画しない(フェイルクローズ)。

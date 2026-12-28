@@ -14,6 +14,7 @@ import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/local_notification/client.dart';
 import 'package:medicalarm/features/localization/l.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 class MedicinesPage extends HookConsumerWidget {
   const MedicinesPage({super.key});
@@ -40,8 +41,10 @@ class MedicinesPageBody extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(L.medicineList),
+      appBar: HorizontalSafeAreaAppBar(
+        appBar: AppBar(
+          title: Text(L.medicineList),
+        ),
       ),
       body: FloatingActionButtonLayout(
         // 左右の safe area (iPhone Duo の右端のステータス表示の列) にカードの編集アイコンと Switch が重ならないよう避ける (#370)
@@ -62,6 +65,7 @@ class MedicinesPageBody extends HookConsumerWidget {
         ),
         floatingActionButton: MedicalAddFloatingActionButtonChild(
           medicines: medicines,
+          showsAddMedicineButton: true,
         ),
       ),
     );
@@ -74,7 +78,6 @@ class MedicinesPageSection extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final primaryColor = Theme.of(context).colorScheme.primary;
 
     return Stack(
       children: [
@@ -100,10 +103,10 @@ class MedicinesPageSection extends HookConsumerWidget {
               children: [
                 Text(
                   medicine.name,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    color: primaryColor,
+                    color: TextColor.main,
                   ),
                 ),
                 const SizedBox(height: 4),

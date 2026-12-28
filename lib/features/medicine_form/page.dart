@@ -28,6 +28,7 @@ import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/date_time/date_time_ext.dart';
 import 'package:medicalarm/utils/local_notification/client.dart';
 import 'package:medicalarm/features/localization/l.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 class MedicineFormPage extends HookConsumerWidget {
   final Medicine? medicine;
@@ -45,7 +46,6 @@ class MedicineFormPage extends HookConsumerWidget {
     final begin = useState(medicine?.beganDateTime ?? today());
     final minimumDoseIntervalHours = useState(medicine?.minimumDoseIntervalHours);
     final schedules = useState(medicine?.schedules ?? initialSchedules);
-    final primaryColor = Theme.of(context).colorScheme.primary;
     final memo = useState(medicine?.memo ?? '');
     final memoImageURL = useState(medicine?.memoImageURL ?? '');
     final doseReceiver = useState<DoseReceiver>(medicine?.doseReceiver ?? DoseReceiver.firstUser(userID: userID));
@@ -106,30 +106,32 @@ class MedicineFormPage extends HookConsumerWidget {
               // 全画面モーダルの背後に SnackBar が表示されて見えないため、モーダル内に ScaffoldMessenger を持つ
               child: ScaffoldMessenger(
                 child: Scaffold(
-                  appBar: AppBar(
-                    title: Text(L.medicineRegistration, style: TextStyle(color: primaryColor)),
-                    actions: [
-                      IconButton(
-                        onPressed: () async {
-                          analytics.logEvent(name: 'medicine_form_delete_pressed');
-                          final medicineID = medicine?.id;
-                          if (medicineID != null) {
-                            try {
-                              unawaited(ref.read(registerReminderLocalNotificationProvider).call());
-                              await ref.read(medicineDeleteProvider).call(medicineID: medicineID);
-                              if (context.mounted) {
-                                Navigator.of(context).pop();
-                              }
-                            } catch (e) {
-                              if (context.mounted) {
-                                showErrorAlert(context, e.toString());
+                  appBar: HorizontalSafeAreaAppBar(
+                    appBar: AppBar(
+                      title: Text(L.medicineRegistration, style: const TextStyle(color: TextColor.main)),
+                      actions: [
+                        IconButton(
+                          onPressed: () async {
+                            analytics.logEvent(name: 'medicine_form_delete_pressed');
+                            final medicineID = medicine?.id;
+                            if (medicineID != null) {
+                              try {
+                                unawaited(ref.read(registerReminderLocalNotificationProvider).call());
+                                await ref.read(medicineDeleteProvider).call(medicineID: medicineID);
+                                if (context.mounted) {
+                                  Navigator.of(context).pop();
+                                }
+                              } catch (e) {
+                                if (context.mounted) {
+                                  showErrorAlert(context, e.toString());
+                                }
                               }
                             }
-                          }
-                        },
-                        icon: const Icon(Icons.delete),
-                      ),
-                    ],
+                          },
+                          icon: const Icon(Icons.delete),
+                        ),
+                      ],
+                    ),
                   ),
                   body: FloatingActionButtonLayout(
                     scaffoldBody: SafeArea(

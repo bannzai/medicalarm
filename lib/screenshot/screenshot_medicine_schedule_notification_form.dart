@@ -4,6 +4,8 @@ import 'package:medicalarm/entity/medicine.dart';
 import 'package:medicalarm/features/localization/l.dart';
 import 'package:medicalarm/features/medicine_form/components/section_layout.dart';
 import 'package:medicalarm/theme/form.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
+import 'package:medicalarm/style/color.dart';
 
 class ScreenshotMedicineScheduleNotificationFormPage extends HookWidget {
   const ScreenshotMedicineScheduleNotificationFormPage({
@@ -15,7 +17,6 @@ class ScreenshotMedicineScheduleNotificationFormPage extends HookWidget {
     final isReminderEnabled = useState(schedule.notificationSetting.isReminderEnabled);
     final isFollowupEnabled = useState(schedule.notificationSetting.isFollowupEnabled);
     final useCriticalAlert = useState(schedule.notificationSetting.useCriticalAlert);
-    final primaryColor = Theme.of(context).colorScheme.primary;
     isReminderEnabled.addListener(() {
       final copied = [...schedules.value];
       copied[index] = copied[index].copyWith(
@@ -44,8 +45,10 @@ class ScreenshotMedicineScheduleNotificationFormPage extends HookWidget {
       },
       child: FormTheme(
         child: Scaffold(
-          appBar: AppBar(
-            title: Text(L.medicationScheduleNotificationSetting, style: TextStyle(color: primaryColor)),
+          appBar: HorizontalSafeAreaAppBar(
+            appBar: AppBar(
+              title: Text(L.medicationScheduleNotificationSetting, style: const TextStyle(color: TextColor.main)),
+            ),
           ),
           body: SafeArea(
             child: SingleChildScrollView(

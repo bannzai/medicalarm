@@ -158,10 +158,10 @@ class PromotionStartPage extends HookConsumerWidget {
                           Center(
                             child: Text(
                               L.specialGift,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 fontSize: 32,
                                 fontWeight: FontWeight.bold,
-                                color: primaryColor,
+                                color: TextColor.main,
                               ),
                             ),
                           ),

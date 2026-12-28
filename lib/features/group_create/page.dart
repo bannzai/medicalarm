@@ -12,6 +12,7 @@ import 'package:medicalarm/provider/group_invitation.dart';
 import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/theme/form.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 /// グループを新規作成する画面。名前とアイコンを入力し、作成後に招待コードを発行して表示する。
 ///
@@ -21,7 +22,6 @@ class GroupCreatePage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final primaryColor = Theme.of(context).colorScheme.primary;
     final name = useState('');
     final iconName = useState('home');
     final isLoading = useState(false);
@@ -67,8 +67,10 @@ class GroupCreatePage extends HookConsumerWidget {
           },
           child: FormTheme(
             child: Scaffold(
-              appBar: AppBar(
-                title: Text(L.createGroup, style: TextStyle(color: primaryColor)),
+              appBar: HorizontalSafeAreaAppBar(
+                appBar: AppBar(
+                  title: Text(L.createGroup, style: const TextStyle(color: TextColor.main)),
+                ),
               ),
               body: SafeArea(
                 child: SingleChildScrollView(
@@ -153,7 +155,7 @@ class _GroupIconOption extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
           border: Border.all(color: isSelected ? primaryColor : AppColors.border, width: isSelected ? 2 : 1),
         ),
-        child: Icon(groupIconData(iconName), color: isSelected ? primaryColor : TextColor.gray, size: 32),
+        child: Icon(groupIconData(iconName), color: isSelected ? TextColor.main : TextColor.gray, size: 32),
       ),
     );
   }

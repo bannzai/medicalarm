@@ -7,6 +7,7 @@ import 'package:medicalarm/features/localization/l.dart';
 import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/date_time/date_time_ext.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 /// 月間カレンダーで服薬記録と日記を振り返る画面 (#62)。
 /// 日付タイルをタップすると、その日の服薬記録と日記をまとめた [CalendarDayDetailSheet] が開く
@@ -18,8 +19,10 @@ class CalendarPage extends HookConsumerWidget {
     final displayedMonth = useState(today());
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(L.calendar),
+      appBar: HorizontalSafeAreaAppBar(
+        appBar: AppBar(
+          title: Text(L.calendar),
+        ),
       ),
       body: SafeArea(
         child: SingleChildScrollView(

@@ -1,0 +1,51 @@
+# managed-by: setup-ci (bannzai/castle)
+# setup-ci の node-test のテンプレートに、firebase/firestore-rules-test を作業ディレクトリにする設定と、
+# Firestore Emulator の実行に要る Java と Firebase CLI を入れる手順を足している。
+name: CI 単体テスト (Firestore セキュリティルール)
+
+on:
+  pull_request:
+    paths:
+      - "firebase/firestore-rules-test/**"
+      - "firebase/firestore.rules"
+      - ".github/workflows/ci-firestore-rules-test.yml"
+  push:
+    branches: [main]
+    paths:
+      - "firebase/firestore-rules-test/**"
+      - "firebase/firestore.rules"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: firebase/firestore-rules-test
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: firebase/firestore-rules-test/package-lock.json
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      # package.json に firebase-tools が無く、README は PATH 上の firebase を前提にしている。
+      # 版は firebase/functions/package-lock.json の firebase-tools に揃える。
+      - name: Firebase CLI を入れる
+        run: npm install -g firebase-tools@15.27.0
+      - name: 依存関係をインストールする
+        run: npm ci
+      - name: 単体テストを実行する
+        run: npm test

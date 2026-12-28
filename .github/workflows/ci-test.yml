@@ -6,6 +6,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # 依存の更新を PR にする前に、評価用のブランチで同じ検査を流すため
+  workflow_dispatch:
 
 permissions:
   contents: read

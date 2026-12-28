@@ -17,6 +17,7 @@ import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/utils/date_time/date_time_ext.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
 import 'package:medicalarm/features/localization/l.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 // 撮影用の画面で、integration_test が ProviderScope の overrides で provider を差し替えて描画する。
 class ScreenshotMedicationHistoriesPage extends HookWidget {
@@ -56,8 +57,10 @@ class MedicationsHistoryPageBody extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final customerInfo = ref.watch(customerInfoProvider).asData?.value;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(L.medicationHistory),
+      appBar: HorizontalSafeAreaAppBar(
+        appBar: AppBar(
+          title: Text(L.medicationHistory),
+        ),
       ),
       body: SafeArea(
         child: Column(
@@ -153,7 +156,6 @@ class MedicationHistoryTile extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final medicine = history.medicine;
     final schedule = history.action.medicationSchedule;
-    final primaryColor = Theme.of(context).colorScheme.primary;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -180,7 +182,7 @@ class MedicationHistoryTile extends HookConsumerWidget {
                 // iPhone Duo の外側ディスプレイ (右端のステータス列を除くと iPhone 16 Pro Max より狭い) で
                 // ro の薬名「medicament împotriva durerilor de cap」が 25px あふれたため、折り返せるようにする
                 // (Spacer を残すと flex の折半で薬名が行の半分の幅で折り返すため、Expanded だけで右端まで押す)
-                Expanded(child: Text(medicine.name, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: primaryColor))),
+                Expanded(child: Text(medicine.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: TextColor.main))),
                 Text(
                   schedule.quantityMemo,
                   style: const TextStyle(fontSize: 12),
@@ -198,9 +200,9 @@ class MedicationHistoryTile extends HookConsumerWidget {
                     const Spacer(),
                     Text(
                       '${DateFormat(DateFormat.MONTH_DAY).format(history.scheduledRecordedDate)} ${schedule.toTimeString()}',
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontWeight: FontWeight.bold,
-                        color: primaryColor,
+                        color: TextColor.main,
                       ),
                     ),
                   ],
@@ -211,9 +213,9 @@ class MedicationHistoryTile extends HookConsumerWidget {
                     const Spacer(),
                     Text(
                       '${DateFormat(DateFormat.MONTH_DAY).format(history.recordedDateTime)} ${DateFormat(DateFormat.HOUR24_MINUTE).format(history.recordedDateTime)}',
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontWeight: FontWeight.bold,
-                        color: primaryColor,
+                        color: TextColor.main,
                       ),
                     ),
                   ],

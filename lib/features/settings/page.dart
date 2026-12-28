@@ -15,6 +15,7 @@ import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:medicalarm/features/localization/l.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
 class SettingPage extends StatelessWidget {
   const SettingPage({super.key});
@@ -22,8 +23,10 @@ class SettingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(L.settings),
+      appBar: HorizontalSafeAreaAppBar(
+        appBar: AppBar(
+          title: Text(L.settings),
+        ),
       ),
       body: SafeArea(
         child: SingleChildScrollView(

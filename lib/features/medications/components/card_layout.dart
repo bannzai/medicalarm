@@ -29,7 +29,7 @@ class MedicationCardLayout extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(time, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.primary)),
+            Text(time, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: TextColor.main)),
             const SizedBox(height: 4),
             child,
           ],

@@ -11,6 +11,8 @@ import 'package:medicalarm/features/medicine_form/components/schedule/notificati
 import 'package:medicalarm/provider/app_user.dart';
 import 'package:medicalarm/provider/group_member_notification_settings.dart';
 import 'package:medicalarm/theme/form.dart';
+import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
+import 'package:medicalarm/style/color.dart';
 
 /// スケジュールの通知設定画面。
 ///
@@ -114,7 +116,6 @@ class _ScheduleSettingScaffold extends HookWidget {
     final criticalAlertVolume = useState(initialSetting.criticalAlertVolume);
     final useAlarmKit = useState(initialSetting.useAlarmKit);
     final focusConnectScheduleID = useState(initialSetting.focusConnectScheduleID);
-    final primaryColor = Theme.of(context).colorScheme.primary;
 
     // onChanged は既存薬モードで memberSettings 更新のたびに差し替わるため、最新を参照して stale を避ける。
     final onChangedRef = useRef(onChanged);
@@ -155,8 +156,10 @@ class _ScheduleSettingScaffold extends HookWidget {
       },
       child: FormTheme(
         child: Scaffold(
-          appBar: AppBar(
-            title: Text(L.medicationScheduleNotificationSetting, style: TextStyle(color: primaryColor)),
+          appBar: HorizontalSafeAreaAppBar(
+            appBar: AppBar(
+              title: Text(L.medicationScheduleNotificationSetting, style: const TextStyle(color: TextColor.main)),
+            ),
           ),
           body: SafeArea(
             child: SingleChildScrollView(
