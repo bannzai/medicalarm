@@ -1,0 +1,22 @@
+# 開発ビルドで出る AdMob native ad validator のポップアップを、出ている時だけ閉じる helper (#699)。
+# ポップアップは広告の読み込みの後に遅れて出て、別の画面を開いても残り、下にある行のタップと画面の中央からのスクロールを受け取ってしまう
+# (run 52211583332 では、薬の編集フォームの scrollUntilVisible がポップアップの上を動かし続けて落ちた)。
+# `when: visible` は、出ていない時に約 7 秒待ってから飛ばす (同じ run で実測)。毎回の操作の前に呼べるよう、
+# 出ていなければすぐに成り立つ `when: notVisible` で、出ていない方を先に判定する。
+# helpers/ 配下は `maestro test maestro/flows` の実行対象に含まれない (allow_notification.yaml の先頭コメントを参照)。
+appId: com.bannzai.medicalarm
+---
+- evalScript: ${output.adValidatorVisible = true}
+- runFlow:
+    when:
+      notVisible: "AdMob native ad validator"
+    commands:
+      - evalScript: ${output.adValidatorVisible = false}
+- runFlow:
+    when:
+      true: ${output.adValidatorVisible}
+    commands:
+      - tapOn:
+          text: "Dismiss"
+          # 判定の後に自分で消えた時に失敗しないようにする
+          optional: true
