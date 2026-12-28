@@ -2,7 +2,7 @@
 // スケジュール数のプレミアム制限による切り捨て・時刻未抽出時の既定スケジュール・値の変換を検証する。
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:medicalarm/features/medicine_image_import/import_button.dart';
+import 'package:medicalarm/features/medicine_image_import/import_from_image.dart';
 
 void main() {
   test('抽出されたスケジュールが名前・時刻・服用量つきで変換される', () {
