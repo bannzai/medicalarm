@@ -20,7 +20,7 @@ class DebugSignInAnonymouslyTimeoutTile extends HookConsumerWidget {
       title: const Text('Time out next anonymous sign-in'),
       subtitle: timeoutReserved.value ? const Text('Reserved') : null,
       onTap: () async {
-        analytics.logEvent(name: 'settings_debug_sign_in_anonymously_timeout_reserved');
+        analytics.logEvent(name: 'settings_debug_sign_in_timeout_reserved');
         await sharedPreferences.setBool(BoolKey.debugSignInAnonymouslyTimeoutReserved, true);
         timeoutReserved.value = true;
       },
