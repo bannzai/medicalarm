@@ -28,9 +28,12 @@ last_verified_at: 2026-10-16
 初回のみシークレット生成が必要:
 
 ```bash
-make secret  # 環境変数 FILE_FIREBASE_IOS / REVENUE_CAT_PUBLIC_API_KEY が必要 (値の出どころは 1Password 等、リポジトリには置かない)
-             # 手元の動作確認では FILE_FIREBASE_IOS に dev の plist (1Password の vault medicalarm の GOOGLE_SERVICE_INFO_PLIST_DEV_BASE64) を入れる。
-             # 本番の plist で起動した debug ビルドは、サーバーが RevenueCat に顧客を作り、新規顧客数に入る (#597)
+# 環境変数 FILE_FIREBASE_IOS / REVENUE_CAT_PUBLIC_API_KEY が必要 (値の出どころは 1Password 等、リポジトリには置かない)。
+# 手元の動作確認では、dev の plist (1Password の vault medicalarm の GOOGLE_SERVICE_INFO_PLIST_DEV_BASE64) を、
+# シェルに export せず、この 1 回のコマンドにだけ渡す。export すると、同じシェルで後から実行した scripts/release.sh が
+# dev の plist を拾う (release.sh は PROJECT_ID が medicalarm-prod でなければビルドの前に止まる)。
+# 本番の plist で起動した debug ビルドは、サーバーが RevenueCat に顧客を作り、新規顧客数に入る (#597)
+FILE_FIREBASE_IOS="<dev の plist の base64>" make secret
 ```
 
 - `ios/Firebase/GoogleService-Info.plist` と `lib/secret/secret.dart` が生成される
@@ -191,7 +194,7 @@ iPhone Duo の Simulator (iOS 27.1、Xcode 27.1 27A9275) で主要画面を 3 �
 | feature | 理由 |
 | --- | --- |
 | `localization` | 文言解決の基盤（l.dart / resolver.dart）。画面を持たない |
-| `resolver` | DI・匿名認証・DB 解決・課金セットアップ・強制アップデート等の基盤。起動が成功して服薬画面に到達することを横断確認項目 1 でカバー |
+| `resolver` | DI・匿名認証・DB 解決・強制アップデート等の基盤。起動が成功して服薬画面に到達することを横断確認項目 1 でカバー。課金セットアップ (RevenueCat の SDK の初期化) は debug ビルドでは動かないため (#597)、release ビルドで確かめる |
 | `root` | レゾルバ積層と HomePage 表示のみ。横断確認項目 1 でカバー |
 | `group` | グループのアイコン（group_icon.dart）と招待コードダイアログ（invitation_code_dialog.dart）の共通部品で、単独の画面を持たない。利用元の group_create・group_setting・group_list・medications（グループ切替チップ）の QA.md でカバー |
 | `promotion_start` | ★5 レビュー訴求画面。表示条件は PromotionStartResolver（lib/features/promotion_start/resolver.dart）が判定する「プレミアム未加入・トライアル未使用・アカウント作成から1日超経過・前回キャンセルから7日超経過」の全成立で、クリーンインストール直後の初回起動では表示されない。時間経過に依存して安定再現できないため個別 QA.md は持たず、表示された場合に「今はしない」で閉じて服薬画面に到達できることは maestro/flows/helpers/allow_notification.yaml の条件付きタップでカバー |

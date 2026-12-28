@@ -55,6 +55,13 @@ run git switch -c release/$DATE origin/main
 
 run make secret
 
+# App Store に出すビルドが本番以外の Firebase につながらないよう、make secret が復元した設定ファイルの接続先を確かめる。
+# 手元の動作確認のために dev の設定ファイルを FILE_FIREBASE_IOS に入れたシェルで実行した時に、ビルドの前で止める (#597)
+if [[ "$DRY_RUN" != 1 && "$(/usr/libexec/PlistBuddy -c 'Print :PROJECT_ID' ios/Firebase/GoogleService-Info.plist)" != "medicalarm-prod" ]]; then
+  echo "ios/Firebase/GoogleService-Info.plist の PROJECT_ID が medicalarm-prod ではありません。FILE_FIREBASE_IOS に本番の設定ファイルを入れて実行し直す" >&2
+  exit 1
+fi
+
 CURRENT_VERSION=$(grep -E '^version:' "pubspec.yaml" | awk '{print $2}')
 BUILD_NUMBER=$(echo "$CURRENT_VERSION" | grep -oE '\+[0-9]+' | tr -d '+')
 NEW_BUILD_NUMBER=$((BUILD_NUMBER + 1))
