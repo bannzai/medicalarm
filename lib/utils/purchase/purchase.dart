@@ -181,18 +181,18 @@ Future<void> initializePurchase(String uid) async {
 }
 
 /// RevenueCat の SDK を [appUserID] の顧客で初期化し直し、SDK が持つ CustomerInfo のキャッシュを捨てさせる。
-/// [isPurchaseSDKEnabled] が false のビルドでは SDK を呼ばない
-Future<void> reconfigurePurchase({required String appUserID}) async {
-  if (!isPurchaseSDKEnabled) {
+/// [isSDKEnabled] (呼び出し元は [isPurchaseSDKEnabled] を渡す) が false の時は SDK を呼ばない
+Future<void> reconfigurePurchase({required String appUserID, required bool isSDKEnabled}) async {
+  if (!isSDKEnabled) {
     return;
   }
   await Purchases.configure(PurchasesConfiguration(Secret.revenueCatPublicAPIKey)..appUserID = appUserID);
 }
 
 /// RevenueCat の SDK から今の CustomerInfo を読む。
-/// [isPurchaseSDKEnabled] が false のビルドと、SDK が読めなかった時は null を返す
-Future<CustomerInfo?> currentCustomerInfoOrNull() async {
-  if (!isPurchaseSDKEnabled) {
+/// [isSDKEnabled] (呼び出し元は [isPurchaseSDKEnabled] を渡す) が false の時と、SDK が読めなかった時は null を返す
+Future<CustomerInfo?> currentCustomerInfoOrNull({required bool isSDKEnabled}) async {
+  if (!isSDKEnabled) {
     return null;
   }
   try {

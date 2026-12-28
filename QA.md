@@ -18,7 +18,7 @@ last_verified_at: 2026-10-16
 
 ## 対象環境
 
-- Firebase project: 自動テスト (E2E。`ci-e2e.yml`) と simtunnel の動作確認 (`simulator-session.yml`) は dev の `medicalarm-dev` に対して行う。本番の `medicalarm-prod` に対して起動すると、起動のたびにサーバーが RevenueCat に顧客を作り、ダッシュボードの新規顧客数に入るため (#597)。firebase CLI では `--project dev` / `--project prod` で選ぶ（firebase/.firebaserc の alias。`default` は置かない。`firebase/functions/package.json` の `serve`・`shell`・`deploy`・`logs` は、変更前の `default` と同じ `--project prod` を指定している）
+- Firebase project: 自動テスト (E2E。`ci-e2e.yml`) と simtunnel の動作確認 (`simulator-session.yml`) は dev の `medicalarm-dev` に対して行う。本番の `medicalarm-prod` に対して起動すると、起動のたびにサーバーが RevenueCat に顧客を作り、ダッシュボードの新規顧客数に入るため (#597)。firebase CLI では `--project dev` / `--project prod` で選ぶ（firebase/.firebaserc の alias。`default` は置かない。npm の script がどのプロジェクトを指すかは `firebase/functions/package.json` を見る）
 - debug ビルドは RevenueCat の SDK を初期化しない（`lib/utils/purchase/purchase.dart` の `isPurchaseSDKEnabled`。#597）。無課金の利用者として動き、プレミアム紹介シートは料金プランの代わりに読み込みの失敗の画面（閉じる・再試行）を出す。dev の Functions にも RevenueCat のキーを置いていないため、料金プランの表示・購入・復元・プレミアムの上限は debug ビルドと dev では確かめられない
 - 認証は匿名認証。AuthResolver は FirebaseAuth に currentUser が無い時のみ `signInAnonymously` を呼ぶため、再起動しても同じ匿名ユーザーが維持される。iOS は Firebase Auth の認証情報を Keychain に保持するため、アプリ削除 → 再インストールでも同じ匿名ユーザーが復元される（2026-07-15 に再インストール後も既存データが表示されることを実機確認済み）。新規の匿名ユーザーから始めたい場合は `xcrun simctl shutdown <UDID>` 後に `xcrun simctl erase <UDID>` でシミュレータごと初期化する（UDID は sim-boot / sim-list の出力で確認できる）。QA データは QA 用シミュレータの匿名ユーザー配下に閉じ、既存ユーザーのデータには触れないこと
 - iOS アプリ（Bundle ID: `com.bannzai.medicalarm`）。QA は iOS Simulator 上で行う

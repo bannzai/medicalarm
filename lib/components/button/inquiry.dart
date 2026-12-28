@@ -44,7 +44,7 @@ Future<String> debugInfo(String separator) async {
     package = await PackageInfo.fromPlatform();
   } catch (_) {}
 
-  final customerInfo = await currentCustomerInfoOrNull();
+  final customerInfo = await currentCustomerInfoOrNull(isSDKEnabled: isPurchaseSDKEnabled);
 
   final appName = package?.appName;
   final buildNumber = package?.buildNumber;

@@ -64,7 +64,7 @@ void main() async {
 
     await (
       _bootStep('MobileAds.initialize', MobileAds.instance.initialize()),
-      // emulator 接続時は本番プロジェクト(GoogleService-Info.plist)に触れないよう demo プロジェクト ID で初期化する。
+      // emulator 接続時は GoogleService-Info.plist のプロジェクト (配布のビルドは本番、E2E と simtunnel のビルドは dev) に触れないよう demo プロジェクト ID で初期化する。
       // demo-* プレフィックスは Firebase Emulator の完全オフラインモードで、非エミュレート API への到達を Emulator 側が遮断する。
       _bootStep(
         'Firebase.initializeApp',

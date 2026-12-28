@@ -39,7 +39,7 @@ class PromotionStartResolver extends HookConsumerWidget {
           await ref.read(startPromotionProvider).call(promotionDayCount: remoteConfigParameter.promotionDayCount);
           // サーバーからcustomerInfoを再取得して、promotionの状態を反映させる。しかし、FlutterのRevenueCatのSDKでlistenerを設定し直しても(ref.invalidate)、内部のキャッシュが返ってくる
           // なので、configureを呼び出して、キャッシュを更新する。エラーは無視する
-          await reconfigurePurchase(appUserID: appUserID);
+          await reconfigurePurchase(appUserID: appUserID, isSDKEnabled: isPurchaseSDKEnabled);
           ref.invalidate(customerInfoProvider);
 
           promotionStartPageIsPresented.value = false;
