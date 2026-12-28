@@ -31,13 +31,13 @@
   "@completed": {
     "description": "フォームの入力や設定の変更などの操作が完了した際に使用するボタンテキスト"
   },
-  "medicineRegistration": "お薬登録画面",
+  "medicineRegistration": "薬の登録",
   "@medicineRegistration": {
-    "description": "お薬の新規登録・編集画面のタイトル"
+    "description": "薬の新規登録・編集のフォームの見出し。「画面」に当たる語は付けず、短い名詞句で訳す"
   },
   "medicineName": "薬の名前",
   "@medicineName": {
-    "description": "お薬登録フォームでの薬の名前を入力するフィールドのプレースホルダー"
+    "description": "お薬登録フォームでの薬の名前を入力するフィールドのラベル"
   },
   "medicineList": "お薬一覧",
   "@medicineList": {
@@ -175,13 +175,33 @@
   "@specificWeekdaysDescription": {
     "description": "特定の曜日の服用頻度の説明文"
   },
-  "medicineFormValidationError": "名前と服用スケジュールを入力してください",
-  "@medicineFormValidationError": {
-    "description": "お薬登録フォームでの入力バリデーションエラーメッセージ"
+  "medicineNameExample": "例: 痛み止め、ビタミンC",
+  "@medicineNameExample": {
+    "description": "薬の名前の入力欄が空の時に欄の中に薄く出す入力の例"
   },
-  "quantity": "容量",
+  "medicineNameRequired": "薬の名前を入力してください",
+  "@medicineNameRequired": {
+    "description": "薬の名前が未入力の間、名前の欄のすぐ下に赤で出す案内。名前は人ではなく薬の名前"
+  },
+  "medicationScheduleRequired": "服用スケジュールを1つ以上追加してください",
+  "@medicationScheduleRequired": {
+    "description": "服用スケジュールが 1 つも無い間、服用スケジュールの見出しのすぐ下に赤で出す案内"
+  },
+  "medicationScheduleExample": "例: 8:00に1錠、20:00に1錠",
+  "@medicationScheduleExample": {
+    "description": "服用スケジュールが 1 つも無い間、追加を促す案内の下に出す例。時刻と 1 回に飲む量の組"
+  },
+  "deleteMedicine": "薬を削除",
+  "@deleteMedicine": {
+    "description": "薬の編集フォームの見出しの右に置く、薬そのものを削除するボタンの文字。幅が狭いため短く訳す"
+  },
+  "deleteMedicationSchedule": "服用スケジュールを削除",
+  "@deleteMedicationSchedule": {
+    "description": "服用スケジュールの行のゴミ箱のアイコンのボタンの tooltip。押すとその行だけを削除する"
+  },
+  "quantity": "1回の量",
   "@quantity": {
-    "description": "服用量を入力するフィールドのラベル"
+    "description": "1回に飲む量 (例: 1錠、100mg) を入力する幅の狭いフィールドのラベル。容器の容積・収容力の意味ではない。短く訳す"
   },
   "quantityExample": "例: 1錠、100mg",
   "@quantityExample": {
