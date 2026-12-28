@@ -113,5 +113,11 @@ void main() {
     // SnackBar の自動クローズタイマーを消化して pending timer を残さない
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
+
+    await tester.tap(find.descendant(of: find.byType(MedicinePauseTile), matching: find.byType(Switch)));
+    await tester.pumpAndSettle();
+    expect(find.text(L.medicineResumedSnackbar('テスト薬')), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
   });
 }

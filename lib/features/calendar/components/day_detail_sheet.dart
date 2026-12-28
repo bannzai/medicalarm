@@ -35,6 +35,7 @@ class CalendarDayDetailSheet extends HookConsumerWidget {
     final primaryColor = Theme.of(context).colorScheme.primary;
 
     return DraggableScrollableSheet(
+      // 記録の量によらずどの日も半分の高さで開き、後ろのカレンダーを見せたままにする。続きは上に引いて広げる (#697)
       initialChildSize: 0.5,
       minChildSize: 0.5,
       builder: (context, scrollController) {

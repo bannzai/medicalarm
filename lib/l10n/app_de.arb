@@ -199,7 +199,7 @@
   "currentlyInPremiumTrial": "Du nutzt derzeit die Premium-Testphase.",
   "medicationPause": "Medikament aktivieren",
   "medicationPauseDescription": "Wenn es deaktiviert wird, wird es aus dem Medikamentenbildschirm und den Benachrichtigungen entfernt.",
-  "medicinePausedSnackbar": "Die Einnahme von „{medicineName}“ wurde pausiert. Bis zur Fortsetzung erhalten Sie keine Benachrichtigungen.",
+  "medicinePausedSnackbar": "Die Einnahme von „{medicineName}“ wurde pausiert. Bis zur Fortsetzung erhältst du keine Benachrichtigungen.",
   "medicationHistoryDeletedSnackbar": "Medikamenteneintrag rückgängig gemacht",
   "undo": "Rückgängig",
   "medicationHistoryReverted": "Medikamenteneinnahme rückgängig gemacht",

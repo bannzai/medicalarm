@@ -199,7 +199,7 @@
   "currentlyInPremiumTrial": "Sul on praegu Premiumi prooviperiood.",
   "medicationPause": "Luba ravim",
   "medicationPauseDescription": "Väljalülitamisel eemaldatakse see ravimite ekraanilt ja märguannetest.",
-  "medicinePausedSnackbar": "Ravimi „{medicineName}“ võtmine on peatatud. Märguandeid ei saadeta enne, kui jätkate.",
+  "medicinePausedSnackbar": "Ravimi „{medicineName}“ võtmine on peatatud. Märguandeid ei saadeta enne, kui jätkad.",
   "medicationHistoryDeletedSnackbar": "Ravimi võtmise märge tühistati",
   "undo": "Võta tagasi",
   "medicationHistoryReverted": "Ravimi võtmise kirje tühistamine",

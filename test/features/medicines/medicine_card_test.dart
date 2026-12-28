@@ -17,9 +17,7 @@ import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/utils/local_notification/client.dart';
 
 import '../../support/contrast.dart';
-
-/// 画面の大きさ。iPhone 17 の論理解像度
-const _screenSize = Size(402, 874);
+import '../../support/screen_size.dart';
 
 /// カードの幅に 1 行では入らない薬の名前。
 const _longName = 'とても長い名前の薬とても長い名前の薬とても長い名前の薬とても長い名前の薬';
@@ -74,7 +72,7 @@ Medicine _medicine({required String name, required DateTime? pausedDateTime}) {
 /// [medicine] のカードを、実際の画面と同じく ListView の中に描く。
 Future<void> _pumpCard(WidgetTester tester, {required Medicine medicine, required String locale, required double textScaleFactor}) async {
   L = lookupAppLocalizations(Locale(locale));
-  tester.view.physicalSize = _screenSize;
+  tester.view.physicalSize = iPhone17ScreenSize;
   tester.view.devicePixelRatio = 1;
   tester.platformDispatcher.textScaleFactorTestValue = textScaleFactor;
   final displayedMedicine = ValueNotifier(medicine);

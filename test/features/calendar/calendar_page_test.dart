@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:medicalarm/components/calendar/const.dart';
+import 'package:medicalarm/components/calendar/monthly/calendar.dart';
 import 'package:medicalarm/components/calendar/monthly/pager.dart';
 import 'package:medicalarm/components/calendar/weekly/badge.dart';
 import 'package:medicalarm/entity/diary.dart';
@@ -18,15 +20,19 @@ import 'package:medicalarm/utils/purchase/purchase.dart';
 
 import '../../support/contrast.dart';
 import '../../support/customer_info.dart';
+import '../../support/screen_size.dart';
 
-/// 画面の大きさ。iPhone 17 の論理解像度
-const _screenSize = Size(402, 874);
-
-/// 2026 年 12 月 (火曜始まり・木曜終わりの 5 週の月) のカレンダーのタブを描く。[diaries] はどの期間にも返す日記。
-Future<void> _pumpCalendarPage(WidgetTester tester, {required String locale, required double textScaleFactor, required List<Diary> diaries}) async {
+/// 今日が [today] のカレンダーのタブを描く。[diaries] はどの期間にも返す日記。
+Future<void> _pumpCalendarPage(
+  WidgetTester tester, {
+  required String locale,
+  required double textScaleFactor,
+  required DateTime today,
+  required Stream<List<Diary>> diaries,
+}) async {
   L = lookupAppLocalizations(Locale(locale));
-  fixedNowForTesting = DateTime(2026, 12, 28, 9);
-  tester.view.physicalSize = _screenSize;
+  fixedNowForTesting = today;
+  tester.view.physicalSize = iPhone17ScreenSize;
   tester.view.devicePixelRatio = 1;
   tester.platformDispatcher.textScaleFactorTestValue = textScaleFactor;
   addTearDown(() {
@@ -38,15 +44,20 @@ Future<void> _pumpCalendarPage(WidgetTester tester, {required String locale, req
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        diariesForDateTimeRangeProvider.overrideWith((ref, dateTimeRange) => Stream.value(diaries)),
+        diariesForDateTimeRangeProvider.overrideWith((ref, dateTimeRange) => diaries),
         medicationHistoriesByDateProvider.overrideWith((ref, date) => Stream.value(<MedicationHistory>[])),
         customerInfoProvider.overrideWith((ref) => Stream.value(freeCustomerInfo())),
       ],
       child: MaterialApp(theme: appThemeData(), home: const CalendarPage()),
     ),
   );
-  await tester.pumpAndSettle();
+  // 読み込み中の表示は動き続けるため、pumpAndSettle では待てない
+  await tester.pump();
+  await tester.pump();
 }
+
+/// 5 週の月 (2026 年 12 月。火曜始まり・木曜終わり) の日。
+final _december28 = DateTime(2026, 12, 28, 9);
 
 /// 12 月 28 日の詳細のシートを開く。
 Future<void> _openDayDetailSheet(WidgetTester tester) async {
@@ -72,23 +83,42 @@ final _writeButtonFinder = find.descendant(of: _sheetFinder, matching: find.byWi
 // #697
 void main() {
   group('カレンダーのタブ', () {
-    testWidgets('5 週の月は、最後の週の下に罫線が無く、背景が画面と同じ白になる', (tester) async {
-      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, diaries: const []);
-      final lastWeekTop = tester.getRect(find.text('31')).top;
+    for (final (today, weekCount, lastDay, nextMonthDayCount) in [
+      (DateTime(2026, 2, 10, 9), 4, 28, 0),
+      (_december28, 5, 31, 2),
+      (DateTime(2026, 8, 10, 9), 6, 31, 5),
+    ]) {
+      testWidgets('$weekCount 週の月は、最後の週の下に罫線が無く、翌月の日付が $nextMonthDayCount 日ぶん出る', (tester) async {
+        await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, today: today, diaries: Stream.value(const []));
+        final lastDayText = find.text('$lastDay').last;
 
-      // 曜日の下と、週と週の間の 4 本
-      final dividers = find.descendant(of: find.byType(MonthCalendarPager), matching: find.byType(Divider));
-      expect(dividers, findsNWidgets(5));
-      for (var index = 0; index < 5; index++) {
-        expect(tester.getRect(dividers.at(index)).bottom, lessThanOrEqualTo(lastWeekTop));
-      }
-      // カレンダーは最後の週で終わる (1 週の行の高さは 80)
-      expect(tester.getRect(find.byType(MonthCalendarPager)).bottom, lessThanOrEqualTo(lastWeekTop + 80));
-      expect(tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor, Colors.white);
+        // 曜日の下と、週と週の間
+        final dividers = find.descendant(of: find.byType(MonthCalendarPager), matching: find.byType(Divider));
+        expect(dividers, findsNWidgets(weekCount));
+        for (var index = 0; index < weekCount; index++) {
+          expect(tester.getRect(dividers.at(index)).bottom, lessThanOrEqualTo(tester.getRect(lastDayText).top));
+        }
+        // カレンダーは最後の週で終わる
+        expect(
+          tester.getRect(find.byType(MonthCalendarPager)).bottom,
+          lessThanOrEqualTo(tester.getRect(lastDayText).top + CalendarConst.monthlyTileHeight),
+        );
+        for (var day = 1; day <= nextMonthDayCount; day++) {
+          expect(tester.getCenter(find.text('$day').last).dy, tester.getCenter(lastDayText).dy);
+        }
+        expect(tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor, Colors.white);
+      });
+    }
+
+    testWidgets('日記の読み込み中も、6 週の月と同じ高さを空けておく', (tester) async {
+      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, today: _december28, diaries: const Stream.empty());
+
+      expect(find.byType(WeekdayBadge), findsNothing);
+      expect(tester.getSize(find.byType(MonthCalendar)).height, CalendarConst.monthlyCalendarHeight);
     });
 
     testWidgets('曜日の文字は 12 以上の太字', (tester) async {
-      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, diaries: const []);
+      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, today: _december28, diaries: Stream.value(const []));
       final texts = tester.widgetList<Text>(find.descendant(of: find.byType(WeekdayBadge), matching: find.byType(Text)));
 
       expect(texts, hasLength(7));
@@ -100,19 +130,19 @@ void main() {
 
     for (final textScaleFactor in [1.0, 3.0]) {
       testWidgets('文字の倍率 $textScaleFactor でも、曜日の文字はマスの幅に収まる', (tester) async {
-        await _pumpCalendarPage(tester, locale: 'en', textScaleFactor: textScaleFactor, diaries: const []);
+        await _pumpCalendarPage(tester, locale: 'en', textScaleFactor: textScaleFactor, today: _december28, diaries: Stream.value(const []));
 
         expect(tester.takeException(), isNull);
         final weekdayTexts = find.descendant(of: find.byType(WeekdayBadge), matching: find.byType(Text));
         expect(weekdayTexts, findsNWidgets(7));
         for (var index = 0; index < 7; index++) {
-          expect(tester.getRect(weekdayTexts.at(index)).width, lessThanOrEqualTo(_screenSize.width / 7 + 0.01));
+          expect(tester.getRect(weekdayTexts.at(index)).width, lessThanOrEqualTo(iPhone17ScreenSize.width / 7 + 0.01));
         }
       });
     }
 
     testWidgets('最後の週に翌月の 1 日と 2 日が薄い日付で出て、押してもシートが開かない', (tester) async {
-      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, diaries: const []);
+      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, today: _december28, diaries: Stream.value(const []));
 
       for (final day in ['1', '2']) {
         // 1 つ目が当月、2 つ目が翌月の日付
@@ -132,7 +162,7 @@ void main() {
     });
 
     testWidgets('上部のバーは白い背景に読める赤の見出しで、選択中の日の丸の色は変わらない', (tester) async {
-      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, diaries: const []);
+      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, today: _december28, diaries: Stream.value(const []));
       final title = find.descendant(of: find.byType(AppBar), matching: find.text(L.calendar));
 
       expect(tester.widget<AppBar>(find.byType(AppBar)).backgroundColor, Colors.white);
@@ -149,18 +179,18 @@ void main() {
 
   group('日の詳細のシート', () {
     testWidgets('画面の半分の高さで開き、上に引くと 8 割以上まで広がる', (tester) async {
-      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, diaries: const []);
+      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, today: _december28, diaries: Stream.value(const []));
       await _openDayDetailSheet(tester);
 
-      expect(tester.getSize(_sheetFinder).height, moreOrLessEquals(_screenSize.height * 0.5, epsilon: 1));
+      expect(tester.getSize(_sheetFinder).height, moreOrLessEquals(iPhone17ScreenSize.height * 0.5, epsilon: 1));
 
       await tester.drag(find.descendant(of: _sheetFinder, matching: find.text(L.medicationHistory)), const Offset(0, -500));
       await tester.pumpAndSettle();
-      expect(tester.getSize(_sheetFinder).height, greaterThanOrEqualTo(_screenSize.height * 0.8));
+      expect(tester.getSize(_sheetFinder).height, greaterThanOrEqualTo(iPhone17ScreenSize.height * 0.8));
     });
 
     testWidgets('上の左右の角が丸く、左上の「×」で閉じる', (tester) async {
-      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, diaries: const []);
+      await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, today: _december28, diaries: Stream.value(const []));
       await _openDayDetailSheet(tester);
 
       final borderRadius =
@@ -176,7 +206,7 @@ void main() {
     for (final locale in ['ja', 'en']) {
       for (final textScaleFactor in [1.0, 3.0]) {
         testWidgets('$locale・文字の倍率 $textScaleFactor: 日記が無い日は、見出しと左端がそろった枠線のボタンと、記録が無い文が出る', (tester) async {
-          await _pumpCalendarPage(tester, locale: locale, textScaleFactor: textScaleFactor, diaries: const []);
+          await _pumpCalendarPage(tester, locale: locale, textScaleFactor: textScaleFactor, today: _december28, diaries: Stream.value(const []));
           await _openDayDetailSheet(tester);
 
           expect(tester.takeException(), isNull);
@@ -197,7 +227,8 @@ void main() {
             tester,
             locale: locale,
             textScaleFactor: textScaleFactor,
-            diaries: [Diary(id: 'diary-1', userID: 'user-a', memo: '体調メモ', diaryDate: DateTime(2026, 12, 28))],
+            today: _december28,
+            diaries: Stream.value([Diary(id: 'diary-1', userID: 'user-a', memo: '体調メモ', diaryDate: DateTime(2026, 12, 28))]),
           );
           await _openDayDetailSheet(tester);
 
@@ -205,7 +236,7 @@ void main() {
           expect(_writeButtonFinder, findsNothing);
           expect(find.descendant(of: _editButtonFinder, matching: find.byIcon(Icons.edit)), findsOneWidget);
           final label = find.descendant(of: _editButtonFinder, matching: find.text(L.edit));
-          expect(tester.getRect(label).right, moreOrLessEquals(_screenSize.width - 16, epsilon: 0.01));
+          expect(tester.getRect(label).right, moreOrLessEquals(iPhone17ScreenSize.width - 16, epsilon: 0.01));
           expect(paintedColor(tester, finder: label), TextColor.main);
           expect(tester.getSize(_editButtonFinder).width, greaterThanOrEqualTo(48));
           expect(tester.getSize(_editButtonFinder).height, greaterThanOrEqualTo(48));

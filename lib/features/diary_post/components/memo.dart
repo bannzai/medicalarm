@@ -1,9 +1,11 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:medicalarm/features/localization/l.dart';
 
-/// 日記のメモに入力できる文字数の上限。
+/// 日記のメモに入力できる文字数の上限。保存済みの日記を編集で開いた時に上限を超えないよう、最初の版からの値を変えない。
 const _memoMaxLength = 120;
 
 class DiaryPostMemo extends HookConsumerWidget {
@@ -32,6 +34,7 @@ class DiaryPostMemo extends HookConsumerWidget {
               ),
               initialValue: memo.value,
               onChanged: (value) => memo.value = value,
+              // 4 行 (約 120) なら、キーボードを出しても欄の下の文字数の表示が隠れない (#700)
               minLines: 4,
               maxLines: null,
               maxLength: _memoMaxLength,
@@ -43,7 +46,8 @@ class DiaryPostMemo extends HookConsumerWidget {
         Text(
           '$memoLength/$_memoMaxLength',
           style: Theme.of(context).textTheme.bodySmall,
-          semanticsLabel: MaterialLocalizations.of(context).remainingTextFieldCharacterCount(_memoMaxLength - memoLength),
+          // iOS では日本語の変換中の文字は確定するまで切り詰められず、上限を超えた長さが届く
+          semanticsLabel: MaterialLocalizations.of(context).remainingTextFieldCharacterCount(max(0, _memoMaxLength - memoLength)),
         ),
       ],
     );

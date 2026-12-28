@@ -199,7 +199,7 @@
   "currentlyInPremiumTrial": "În prezent utilizați perioada de probă Premium.",
   "medicationPause": "Activează medicamentul",
   "medicationPauseDescription": "Când este dezactivat, medicamentul va fi exclus de pe ecranul medicamentelor și din notificări.",
-  "medicinePausedSnackbar": "Administrarea „{medicineName}” a fost întreruptă. Nu vei primi notificări până când nu o reiei.",
+  "medicinePausedSnackbar": "Administrarea „{medicineName}” a fost întreruptă. Nu veți primi notificări până când nu o reluați.",
   "medicationHistoryDeletedSnackbar": "Înregistrarea administrării medicamentului a fost anulată",
   "undo": "Anulează",
   "medicationHistoryReverted": "Anularea înregistrării administrării medicamentului",

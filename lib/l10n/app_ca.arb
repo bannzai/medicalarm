@@ -199,7 +199,7 @@
   "currentlyInPremiumTrial": "Actualment esteu en el període de prova Premium.",
   "medicationPause": "Activar la medicació",
   "medicationPauseDescription": "En desactivar-lo, s'exclourà de la pantalla de medicaments i de les notificacions.",
-  "medicinePausedSnackbar": "La presa de «{medicineName}» s’ha aturat temporalment. No rebràs notificacions fins que la reprenguis.",
+  "medicinePausedSnackbar": "La presa de «{medicineName}» s’ha aturat temporalment. No rebreu notificacions fins que la reprengueu.",
   "medicationHistoryDeletedSnackbar": "S'ha desfet el registre de presa del medicament",
   "undo": "Desfés",
   "medicationHistoryReverted": "Cancel·lació del registre de presa de medicació",
