@@ -10,7 +10,7 @@ appId: com.bannzai.medicalarm
     file: helpers/tap_until_visible.yaml
     env:
       TAP_TEXT: "Onboarding QA"
-      NEXT_TEXT: "お薬登録画面"
+      NEXT_TEXT: "薬の登録"
       NEXT_TIMEOUT: "15000"
 - runFlow:
     file: helpers/tap_until_visible.yaml
@@ -51,17 +51,18 @@ appId: com.bannzai.medicalarm
             PAGE_TEXT: "キャンセル"
             CLOSE_TEXT: "完了"
       - assertVisible: "(?s)服用間隔.*[0-9]+時間以上.*"
-# 時刻ごとの歯車のボタンには文言も識別子も無いため、フォームを開いた直後のスクロール位置での 08:00 の行の歯車の座標を押す
+# ベルのボタンは時刻の行ごとにあり、tooltip がどれも「通知設定」のため、一番上の 08:00 の行のものを押す
 - retry:
     maxRetries: 3
     commands:
       - runFlow: helpers/dismiss_ad_validator.yaml
       - runFlow:
           when:
-            visible: "お薬登録画面"
+            visible: "薬の登録"
           commands:
             - tapOn:
-                point: "78%,75%"
+                text: "通知設定"
+                index: 0
       - extendedWaitUntil:
           visible: "服用スケジュール通知設定"
           timeout: 15000
@@ -101,7 +102,7 @@ appId: com.bannzai.medicalarm
 - runFlow:
     file: helpers/close_until_hidden.yaml
     env:
-      PAGE_TEXT: "お薬登録画面"
+      PAGE_TEXT: "薬の登録"
       CLOSE_TEXT: "保存"
 # 未チェックのチェックボックスは「0」の要素として取れる。08:00 を記録すると「0」は 19:00 の 1 つだけになり、
 # 続けて押すと最低服用間隔が空いていない 2 回目の記録になる

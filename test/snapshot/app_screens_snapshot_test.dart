@@ -34,6 +34,7 @@ import 'package:medicalarm/utils/local_notification/client.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import '../support/app_links.dart';
+import '../support/customer_info.dart';
 
 /// 画面が描く日付の基準。基準画像が実行日で変わらないように固定する。
 /// 週カレンダーが月をまたがず、月カレンダーの週の行が埋まる日付として 2026-01-15 (木) を使う
@@ -89,7 +90,23 @@ void main() {
       height: _medicineFormHeight,
       screen: () => MedicineFormPage(medicine: _medicines().first),
     );
+    // 無料会員は服用スケジュール 2 つで上限に達し、上限の案内とプレミアムへのリンクが出る (#694)
+    _snapshotTest(
+      name: 'medicine_form_schedule_limit',
+      locale: locale,
+      height: _medicineFormHeight,
+      customerInfo: freeCustomerInfo,
+      screen: () => MedicineFormPage(medicine: _medicines().first),
+    );
   }
+
+  // フランス語は「薬を削除」の訳が長く、見出しとボタンが幅を取り合う (#694)
+  _snapshotTest(
+    name: 'medicine_form_edit',
+    locale: const Locale('fr'),
+    height: _medicineFormHeight,
+    screen: () => MedicineFormPage(medicine: _medicines().first),
+  );
 
   // 英語・文字サイズ最大は、単語の途中の折り返しやはみ出しが起きやすい条件 (#474)
   _snapshotTest(
@@ -106,6 +123,15 @@ void main() {
     textScaleFactor: _largestTextScaleFactor,
     screen: () => MedicineFormPage(medicine: _medicines().first),
   );
+
+  // ウェールズ語は「薬を削除」の訳の 1 つの単語が最も長い (#694)
+  _snapshotTest(
+    name: 'medicine_form_edit_largest_text',
+    locale: const Locale('cy'),
+    height: _medicineFormLargestTextHeight,
+    textScaleFactor: _largestTextScaleFactor,
+    screen: () => MedicineFormPage(medicine: _medicines().first),
+  );
 }
 
 /// [screen] が返す画面を [locale] で描いて `goldens/<name>_<言語>.png` と比べるテストを登録する。
@@ -118,6 +144,8 @@ void _snapshotTest({
   double height = _screenHeight,
   // 利用者の多くは端末の文字サイズを変えていないため、OS の既定の倍率 1.0 を既定にする
   double textScaleFactor = 1.0,
+  // 無料会員の広告は snapshot に写らないため、広告が出ないプレミアム会員を既定にする
+  CustomerInfo Function() customerInfo = _premiumCustomerInfo,
 }) {
   testWidgets(
     '$name (${locale.languageCode})',
@@ -142,7 +170,7 @@ void _snapshotTest({
             userGroupsProvider.overrideWith((ref) => Stream.value([])),
             isAppleLinkedProvider.overrideWith((ref) => false),
             isGoogleLinkedProvider.overrideWith((ref) => false),
-            customerInfoProvider.overrideWith((ref) => Stream.value(_premiumCustomerInfo())),
+            customerInfoProvider.overrideWith((ref) => Stream.value(customerInfo())),
             activeMedicinesProvider.overrideWith((ref) => Stream.value(_medicines())),
             medicationHistoriesByDateProvider.overrideWith((ref, date) => Stream.value([_takenMedicationHistory()])),
             diariesForDateTimeRangeProvider.overrideWith((ref, dateTimeRange) => Stream.value([_diary()])),
