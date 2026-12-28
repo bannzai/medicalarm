@@ -59,7 +59,7 @@ const _medicineFormHeight = 1300.0;
 const _medicineFormLargestTextHeight = 3200.0;
 
 /// 設定画面を末尾まで写す論理高さ。実測で内容がスクロールせずに収まる高さ
-const _settingsHeight = 1000.0;
+const _settingsHeight = 1140.0;
 
 /// 文字を最大にした時の倍率。iOS のアクセシビリティの文字サイズの最大 (AX5) が本文の約 3 倍のため 3.0 を使う
 const _largestTextScaleFactor = 3.0;
