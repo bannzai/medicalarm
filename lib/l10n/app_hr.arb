@@ -47,7 +47,7 @@
   "everyXDaysDescription": "Primjer) svaka 2 dana, svaka 3 dana",
   "specificWeekdaysDescription": "Primjer) Samo ponedjeljkom, srijedom i petkom",
   "medicineNameExample": "Npr. lijek protiv bolova, vitamin C",
-  "medicineNameRequired": "Unesite naziv lijeka",
+  "medicineNameRequired": "Unesite ime lijeka",
   "medicationScheduleRequired": "Dodajte barem jedan raspored uzimanja lijeka.",
   "medicationScheduleExample": "Npr. 1 tableta u 8:00 i 1 tableta u 20:00",
   "deleteMedicine": "Izbriši lijek",

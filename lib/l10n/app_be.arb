@@ -76,7 +76,7 @@
   "increaseMedicationScheduleLimit": "Павышэнне верхняга парога да {count} у прэміум-плане",
   "addMedicationSchedule": "Дадаць расклад прыёму лекі",
   "medicationScheduleNotificationSetting": "Наладка апавяшчэння графіка прыёму",
-  "notificationSetting": "Настройка апавядання",
+  "notificationSetting": "Налады апавяшчэнняў",
   "enableFollowupNotification": "Уключыць апавяшчэнні аб дадатковым маніторынгу",
   "followupNotificationDescription": "Калі на працягу 30 хвілін з моманту першай апавяшчэння не будзе запісана прымаанне лекі, будзе адпраўлена дадатковае апавяшчэнне.",
   "enableNotificationInSilentMode": "Апавясціць нават у рэжыме маўчання",

@@ -47,7 +47,7 @@
   "everyXDaysDescription": "hver dag",
   "specificWeekdaysDescription": "Eksempel) Bare mandag, onsdag og fredag",
   "medicineNameExample": "F.eks. smertestillende, vitamin C",
-  "medicineNameRequired": "Skriv inn navnet på legemidlet",
+  "medicineNameRequired": "Skriv inn navnet på medisinen",
   "medicationScheduleRequired": "Legg til minst én plan for medisininntak.",
   "medicationScheduleExample": "F.eks. 1 tablett kl. 8:00 og 1 tablett kl. 20:00",
   "deleteMedicine": "Slett medisin",

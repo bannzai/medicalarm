@@ -47,7 +47,7 @@
   "everyXDaysDescription": "ഉദാഹരണം) 2 ദിവസം കൂടി, 3 ദിവസം കൂടി",
   "specificWeekdaysDescription": "ഉദാഹരണം) തിങ്കളാഴ്ച മാത്രവും, ബുധനാഴ്ചയും വെള്ളിയാഴ്ചയും",
   "medicineNameExample": "ഉദാ: വേദനസംഹാരി, വിറ്റാമിൻ C",
-  "medicineNameRequired": "മരുന്നിന്റെ പേര് നൽകുക",
+  "medicineNameRequired": "മരുന്നിന്റെ നാമം നൽകുക",
   "medicationScheduleRequired": "മരുന്ന് കഴിക്കുന്നതിന് കുറഞ്ഞത് ഒരു സമയക്രമമെങ്കിലും ചേർക്കുക.",
   "medicationScheduleExample": "ഉദാ: 8:00-ന് 1 ഗുളികയും 20:00-ന് 1 ഗുളികയും",
   "deleteMedicine": "മരുന്ന് നീക്കുക",

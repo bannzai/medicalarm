@@ -47,7 +47,7 @@
   "everyXDaysDescription": "Каждые 2 дня, каждые 3 дня",
   "specificWeekdaysDescription": "Например) Только понедельник, среда и пятница",
   "medicineNameExample": "Например: обезболивающее, витамин C",
-  "medicineNameRequired": "Введите название лекарства",
+  "medicineNameRequired": "Введите название препарата",
   "medicationScheduleRequired": "Добавьте хотя бы одно расписание приёма лекарства.",
   "medicationScheduleExample": "Например: 1 таблетка в 8:00 и 1 таблетка в 20:00",
   "deleteMedicine": "Удалить лекарство",

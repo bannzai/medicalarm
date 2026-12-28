@@ -47,7 +47,7 @@
   "everyXDaysDescription": "ہر دو دن بعد، ہر تین دن بعد",
   "specificWeekdaysDescription": "مثال) صرف پیر, بدھ اور جمعہ",
   "medicineNameExample": "مثلاً: درد کم کرنے والی دوا، وٹامن C",
-  "medicineNameRequired": "دوا کا نام درج کریں",
+  "medicineNameRequired": "دوائی کا نام درج کریں",
   "medicationScheduleRequired": "براہِ کرم دوا لینے کا کم از کم ایک شیڈول شامل کریں۔",
   "medicationScheduleExample": "مثلاً: 8:00 بجے 1 گولی اور 20:00 بجے 1 گولی",
   "deleteMedicine": "دوا حذف کریں",

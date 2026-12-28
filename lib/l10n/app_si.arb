@@ -76,7 +76,7 @@
   "increaseMedicationScheduleLimit": "ප්‍රීමියම් සැලසුමෙන් උපරිමය {count} දක්වා වැඩි කරනු ලැබේ.",
   "addMedicationSchedule": "ඖෂධ ගැනීමේ කාලසටහනක් එක් කරන්න",
   "medicationScheduleNotificationSetting": "ඖෂධ ගැනීමේ කාලසටහනේ දැනුම්දීම් සැකසීම්",
-  "notificationSetting": "යොමනාවන් සකසන්න",
+  "notificationSetting": "දැනුම්දීම් සැකසුම්",
   "enableFollowupNotification": "ආධාරක නිවේදන ක්‍රියාත්මක කිරීම",
   "followupNotificationDescription": "පළමු දැනුම්දීමෙන් මිනිත්තු 30ක් ඇතුළත ඖෂධය ගත් බව සටහන් නොකළහොත්, පසු විපරම් දැනුම්දීමක් යවනු ලැබේ.",
   "enableNotificationInSilentMode": "නිහඬ ප්‍රකාරයේදීත් දැනුම් දෙන්න",

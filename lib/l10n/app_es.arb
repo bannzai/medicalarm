@@ -48,7 +48,7 @@
   "specificWeekdaysDescription": "Ejemplo) Solo los lunes, miércoles y viernes",
   "medicineNameExample": "P. ej., analgésico, vitamina C",
   "medicineNameRequired": "Introduce el nombre del medicamento",
-  "medicationScheduleRequired": "Añade al menos un horario para tomar el medicamento.",
+  "medicationScheduleRequired": "Añade al menos un horario de medicación.",
   "medicationScheduleExample": "Ej.: 1 comprimido a las 8:00 y 1 a las 20:00",
   "deleteMedicine": "Eliminar medicamento",
   "deleteMedicationSchedule": "Eliminar horario de medicación",

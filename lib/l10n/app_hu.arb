@@ -51,7 +51,7 @@
   "medicationScheduleRequired": "Adjon hozzá legalább egy gyógyszerszedési ütemtervet.",
   "medicationScheduleExample": "Például: 1 tabletta 8:00-kor és 1 tabletta 20:00-kor",
   "deleteMedicine": "Gyógyszer törlése",
-  "deleteMedicationSchedule": "Gyógyszerszedési ütemezés törlése",
+  "deleteMedicationSchedule": "Gyógyszerszedési ütemterv törlése",
   "quantity": "Egyszeri adag",
   "quantityExample": "Példa: 1 tabletta, 100mg",
   "medicationStartDate": "Kezdési dátum",

@@ -47,7 +47,7 @@
   "everyXDaysDescription": "მაგალითად) 2 დღეში ერთხელ, 3 დღეში ერთხელ",
   "specificWeekdaysDescription": "მაგალითად) მხოლოდ ორშაბათი, ოთხშაბათისა და პარასკევის",
   "medicineNameExample": "მაგ.: ტკივილგამაყუჩებელი, ვიტამინი C",
-  "medicineNameRequired": "შეიყვანეთ წამლის დასახელება",
+  "medicineNameRequired": "შეიყვანეთ წამლის სახელი",
   "medicationScheduleRequired": "დაამატეთ წამლის მიღების სულ მცირე ერთი განრიგი.",
   "medicationScheduleExample": "მაგ.: 1 ტაბლეტი 8:00-ზე და 1 ტაბლეტი 20:00-ზე",
   "deleteMedicine": "წამლის წაშლა",

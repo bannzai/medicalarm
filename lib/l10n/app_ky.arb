@@ -51,7 +51,7 @@
   "medicationScheduleRequired": "Дары ичүүнүн кеминде бир графигин кошуңуз.",
   "medicationScheduleExample": "Мисалы: 8:00дө 1 таблетка, 20:00дө 1 таблетка",
   "deleteMedicine": "Дарыны өчүрүү",
-  "deleteMedicationSchedule": "Дары ичүү жадыбалын өчүрүү",
+  "deleteMedicationSchedule": "Дары ичүү графигин өчүрүү",
   "quantity": "Бир жолку доза",
   "quantityExample": "Мисал: 1 таблетка, 100мг",
   "medicationStartDate": "Дары кабыл алуунун башталыш күнү",
