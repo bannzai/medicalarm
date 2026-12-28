@@ -33,6 +33,7 @@ last_verified_at: 2026-10-16
 # シェルに export せず、この 1 回のコマンドにだけ渡す。export すると、同じシェルで後から実行した scripts/release.sh が
 # dev の plist を拾う (release.sh は PROJECT_ID が medicalarm-prod でなければビルドの前に止まる)。
 # 本番の plist で起動した debug ビルドは、サーバーが RevenueCat に顧客を作り、新規顧客数に入る (#597)
+# dev の plist では画像からの薬の登録の抽出は確かめられない (dev の Functions に OpenAI のキーが無い。手順は lib/features/medicine_image_import/QA.md)
 FILE_FIREBASE_IOS="<dev の plist の base64>" make secret
 ```
 

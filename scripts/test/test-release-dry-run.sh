@@ -100,7 +100,15 @@ run_release ASC_API_KEY_ID=UNREADABLE ASC_API_KEY_ISSUER_ID=FAKEISSUER zsh -f sc
 assert "読み取れない API key のファイルでは失敗する" [ "$exit_code" -ne 0 ]
 assert "読み取れない API key のファイルでは何も実行しない" calls_are ""
 
-run_release ASC_API_KEY_ID=FAKEKEYID ASC_API_KEY_ISSUER_ID=FAKEISSUER zsh -f scripts/release.sh
+# release.sh が接続先を確かめる設定ファイルの代わりを、PROJECT_ID を第 2 引数にして第 1 引数のパスに作る。
+# 開発者の ios/Firebase/GoogleService-Info.plist を使わず、上書きもしないため、作業用のディレクトリに置く
+write_firebase_plist() {
+  printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' '<plist version="1.0"><dict><key>PROJECT_ID</key>' "<string>$2</string>" '</dict></plist>' >"$1"
+}
+write_firebase_plist "$work_dir/prod.plist" medicalarm-prod
+write_firebase_plist "$work_dir/dev.plist" medicalarm-dev
+
+run_release ASC_API_KEY_ID=FAKEKEYID ASC_API_KEY_ISSUER_ID=FAKEISSUER RELEASE_GOOGLE_SERVICE_INFO_PLIST="$work_dir/prod.plist" zsh -f scripts/release.sh
 # 偽物のコマンドの呼び出しの記録が固定文字列を含むかを返す。
 calls_have() { grep -qF -- "$1" "$calls_file"; }
 # 偽物のコマンドの呼び出しの記録が正規表現に一致しないかを返す。
@@ -110,6 +118,19 @@ assert "本番の実行は fvm の Flutter でビルドする" calls_have "fvm f
 assert "本番の実行は PATH の Flutter を呼ばない" calls_lack '^flutter '
 assert "本番の実行は ASC の API key でアップロードする" calls_have "xcrun altool --upload-app --type ios -f ./build/ios/ipa/medicalarm.ipa --api-key FAKEKEYID --api-issuer FAKEISSUER"
 assert "本番の実行は tag と release まで進む" calls_have "gh release create"
+
+run_release ASC_API_KEY_ID=FAKEKEYID ASC_API_KEY_ISSUER_ID=FAKEISSUER RELEASE_GOOGLE_SERVICE_INFO_PLIST="$work_dir/dev.plist" zsh -f scripts/release.sh
+assert "設定ファイルの接続先が dev なら失敗する" [ "$exit_code" -ne 0 ]
+assert "接続先が本番でないことを出す" output_has "PROJECT_ID が medicalarm-prod ではありません"
+assert "接続先が dev ならビルドしない" calls_lack 'fvm flutter build'
+assert "接続先が dev ならアップロードしない" calls_lack 'xcrun altool'
+
+run_release ASC_API_KEY_ID=FAKEKEYID ASC_API_KEY_ISSUER_ID=FAKEISSUER RELEASE_GOOGLE_SERVICE_INFO_PLIST="$work_dir/missing.plist" zsh -f scripts/release.sh
+assert "設定ファイルが無ければ失敗する" [ "$exit_code" -ne 0 ]
+assert "設定ファイルが無ければビルドしない" calls_lack 'fvm flutter build'
+
+run_release ASC_API_KEY_ID=FAKEKEYID ASC_API_KEY_ISSUER_ID=FAKEISSUER RELEASE_GOOGLE_SERVICE_INFO_PLIST="$work_dir/dev.plist" zsh -f scripts/release.sh --dry-run
+assert "--dry-run は設定ファイルの接続先を確かめずに exit 0" [ "$exit_code" -eq 0 ]
 
 if [ "$failures" -ne 0 ]; then
   echo "$failures 件失敗"
