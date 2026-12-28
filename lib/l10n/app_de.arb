@@ -1,7 +1,7 @@
 {
   "@@locale": "de",
   "onboardingMedicationRegistrationTitle": "Registrieren Sie Ihr erstes Medikament",
-  "onboardingMedicationExampleBody": "Beispiele für Einnahmepläne, die du hinzufügen kannst",
+  "onboardingMedicationExampleBody": "Beispiele für Einnahmepläne, die Sie hinzufügen können",
   "onboardingMedicationExampleChild": "Kind",
   "onboardingMedicationExampleChildDosage": "2-mal täglich, jeweils 1 Tablette",
   "onboardingMedicationExampleSelfDosage": "Einmal täglich, 3 Tabletten pro Einnahme",

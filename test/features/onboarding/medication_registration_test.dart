@@ -113,8 +113,10 @@ void main() {
 
   // 高さに余りのある大きい端末 (iPhone 17 Pro Max・iPad Pro 13 インチ) の論理サイズ
   for (final size in const [Size(440, 956), Size(1032, 1376)]) {
-    testWidgets('登録誘導は大きい画面 ($size) でも例のカードのすぐ下に登録ボタンを置く', (tester) async {
+    testWidgets('登録誘導は大きい画面 ($size) でも見出しを上端から始め、例のカードのすぐ下に登録ボタンを置く', (tester) async {
       await _pumpRegistrationPage(tester, schedules: _plan().schedules, size: size, textScale: 1);
+      // オンボーディングのほかの画面と同じ、本文の上の余白 24 の位置
+      expect(tester.getTopLeft(find.text(L.onboardingMedicationRegistrationTitle)).dy, 24);
       expect(
         tester.getTopLeft(find.byIcon(Icons.medication_outlined)).dy - tester.getBottomLeft(find.byType(OnboardingMedicationExampleCard).last).dy,
         // カード同士の間隔 16 と画面の余白 24 を足した程度までを、大きな空きに当たらない距離とする (ボタンの内側の余白を含む)

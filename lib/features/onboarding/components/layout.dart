@@ -7,7 +7,7 @@ class OnboardingStepLayout extends StatelessWidget {
   final Widget child;
   final Widget? bottom;
 
-  /// true は、本文が画面より短い時に [bottom] を本文のすぐ下へ置き、全体を縦の中央に寄せる。false は [bottom] を常に画面の下端に置く
+  /// true は、本文が画面より短い時に [bottom] を本文のすぐ下へ置く。false は [bottom] を常に画面の下端に置く
   final bool isBottomAttachedToContent;
 
   const OnboardingStepLayout({
@@ -27,7 +27,6 @@ class OnboardingStepLayout extends StatelessWidget {
 
     return SafeArea(
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Flexible(
             fit: isBottomAttachedToContent ? FlexFit.loose : FlexFit.tight,
