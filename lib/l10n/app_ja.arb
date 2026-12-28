@@ -1,6 +1,6 @@
 {
   "@@locale": "ja",
-  "onboardingMedicationRegistrationTitle": "最初のお薬を登録しましょう",
+  "onboardingMedicationRegistrationTitle": "最初の薬を登録しましょう",
   "onboardingMedicationExampleBody": "登録できる飲み方の例です",
   "@onboardingMedicationExampleBody": {
     "description": "最初の薬の登録を勧める画面の説明文。下に並ぶカードが、このアプリに登録できる薬の飲み方の見本だと伝える"
@@ -27,9 +27,9 @@
   },
   "onboardingMedicationLater": "あとで",
   "@onboardingMedicationLater": {
-    "description": "オンボーディングのお薬登録画面で、登録せずに画面を閉じて後回しにするボタンのテキスト。時刻ではなく「今はやらない」の意味"
+    "description": "オンボーディングの薬登録画面で、登録せずに画面を閉じて後回しにするボタンのテキスト。時刻ではなく「今はやらない」の意味"
   },
-  "onboardingMedicationPlaceholderTitle": "お薬が未登録です",
+  "onboardingMedicationPlaceholderTitle": "薬が未登録です",
   "onboardingMedicationPlaceholderBody": "薬を登録するまで、毎日この時刻に登録のお知らせが届きます",
   "@onboardingMedicationPlaceholderBody": {
     "description": "仮の服用時刻だけがある状態のカードに出す説明文。「この時刻」は同じカードに表示している時刻を指し、薬を 1 つ登録するまでの間、薬の登録を促す通知が毎日その時刻に届くと伝える。薬を飲む時刻の通知ではない。「登録」は同じカードのボタン addMedicine と同じ動詞で、「薬」も addMedicine と同じ語で訳す"
@@ -38,7 +38,7 @@
   "@onboardingMedicationPlaceholderDelete": {
     "description": "仮の服用時刻だけがある状態のカードから、そのカードの時刻を消すボタンのテキスト。「この時刻」は同じカードに表示している時刻を指す"
   },
-  "onboardingMedicationPlanNotificationBody": "お薬を登録して服薬リマインダーを設定しましょう",
+  "onboardingMedicationPlanNotificationBody": "薬を登録して服薬リマインダーを設定しましょう",
   "retry": "再試行",
   "@retry": {
     "description": "エラーが発生した際やデータの読み込みに失敗した際に、再度処理を実行するためのボタンテキスト"
@@ -61,11 +61,11 @@
   },
   "medicineName": "薬の名前",
   "@medicineName": {
-    "description": "お薬登録フォームでの薬の名前を入力するフィールドのラベル"
+    "description": "薬登録フォームでの薬の名前を入力するフィールドのラベル"
   },
-  "medicineList": "お薬一覧",
+  "medicineList": "薬一覧",
   "@medicineList": {
-    "description": "登録されているお薬の一覧を表示する画面のタイトル"
+    "description": "登録されている薬の一覧を表示する画面のタイトル"
   },
   "medicationSchedule": "服用スケジュール",
   "@medicationSchedule": {
@@ -303,9 +303,9 @@
   "@viewFaq": {
     "description": "FAQページを表示するためのボタンテキスト"
   },
-  "medicine": "お薬",
+  "medicine": "薬",
   "@medicine": {
-    "description": "お薬タブのタイトル"
+    "description": "薬タブのタイトル"
   },
   "inquiry": "お問い合わせ",
   "@inquiry": {
@@ -487,17 +487,17 @@
   "@notificationScheduleLimit": {
     "description": "通知スケジュールの上限を説明するテキストの一部"
   },
-  "addMedicine": "お薬を登録",
+  "addMedicine": "薬を登録",
   "@addMedicine": {
-    "description": "お薬を登録するボタンのテキスト"
+    "description": "薬を登録するボタンのテキスト"
   },
   "medicineAddManually": "手入力で登録",
   "@medicineAddManually": {
     "description": "薬を登録するボタンを押した後に出す選択肢のうち、登録のフォームに手で入力する方。もう 1 つの選択肢 medicineImageImport (画像から登録) と並べて出す。日本語以外の addMedicine と medicineImageImport は「追加する」(add) に当たる動詞で訳してあるため、この文も同じ動詞で訳す (英語なら Add manually)"
   },
-  "medicineMaxCount": "お薬は{count}つまで登録できます。",
+  "medicineMaxCount": "薬は{count}つまで登録できます。",
   "@medicineMaxCount": {
-    "description": "お薬の最大登録数を表示するメッセージ",
+    "description": "薬の最大登録数を表示するメッセージ",
     "placeholders": {
       "count": {
         "type": "int",
@@ -507,7 +507,7 @@
   },
   "increaseMedicineLimitWithPremium": "プレミアムプランで上限を{count}に増やす",
   "@increaseMedicineLimitWithPremium": {
-    "description": "お薬の登録上限をプレミアムプランで増やすことを案内するメッセージ",
+    "description": "薬の登録上限をプレミアムプランで増やすことを案内するメッセージ",
     "placeholders": {
       "count": {
         "type": "int",
@@ -863,7 +863,7 @@
   "@screenshotMedicationName2": {
     "description": "薬の名前の例"
   },
-  "notificationTitle": "お薬の時間です",
+  "notificationTitle": "薬の時間です",
   "@notificationTitle": {
     "description": "薬の通知のタイトル"
   },
@@ -1005,7 +1005,7 @@
   },
   "medicineEditTooltip": "薬を編集",
   "@medicineEditTooltip": {
-    "description": "お薬一覧カード右上の編集アイコンの tooltip"
+    "description": "薬一覧カード右上の編集アイコンの tooltip"
   },
   "groups": "グループ",
   "@groups": {
@@ -1195,11 +1195,11 @@
   "@medicineImageImport": {
     "description": "お薬手帳・処方箋などの画像から薬を登録するボタンのラベル"
   },
-  "medicineImageImportReviewTitle": "読み取ったお薬",
+  "medicineImageImportReviewTitle": "読み取った薬",
   "@medicineImageImportReviewTitle": {
     "description": "画像から読み取った薬の候補を確認するシートのタイトル"
   },
-  "medicineImageImportEmpty": "画像からお薬を読み取れませんでした",
+  "medicineImageImportEmpty": "画像から薬を読み取れませんでした",
   "@medicineImageImportEmpty": {
     "description": "画像から薬の候補を 1 件も読み取れなかった場合にシートへ表示する文言"
   },
@@ -1223,7 +1223,7 @@
       }
     }
   },
-  "medicineImageImportCompletedSnackbar": "{count}件のお薬を登録しました",
+  "medicineImageImportCompletedSnackbar": "{count}件の薬を登録しました",
   "@medicineImageImportCompletedSnackbar": {
     "description": "画像から読み取った薬の登録完了時に表示する SnackBar",
     "placeholders": {
@@ -1255,7 +1255,7 @@
   "@medicineImageImportConsentTitle": {
     "description": "画像から登録で、選んだ画像を外部の AI に送る前に出す確認ダイアログのタイトル"
   },
-  "medicineImageImportConsentMessage": "選んだ画像を OpenAI の AI に送り、お薬の名前と服用時刻を読み取ります。画像は本サービスのサーバーには保存しません。",
+  "medicineImageImportConsentMessage": "選んだ画像を OpenAI の AI に送り、薬の名前と服用時刻を読み取ります。画像は本サービスのサーバーには保存しません。",
   "@medicineImageImportConsentMessage": {
     "description": "画像から登録で、選んだ画像の送り先 (OpenAI の AI) と目的を説明する確認ダイアログの本文"
   },

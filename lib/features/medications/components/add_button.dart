@@ -14,7 +14,7 @@ import 'package:medicalarm/features/localization/l.dart';
 
 /// [MedicalAddFloatingActionButtonChild] を FloatingActionButtonLayout に載せた時に、
 /// スクロール内容の下端が隠れないよう各画面が確保する余白。
-/// 内訳は「お薬を登録」ボタン(ElevatedButton の minimumSize 48) +
+/// 内訳は「薬を登録」ボタン(ElevatedButton の minimumSize 48) +
 /// FloatingActionButtonLayout が末尾に足す 20 + 余裕 16。
 const double medicalAddFloatingActionButtonBottomInset = 84;
 
@@ -91,7 +91,7 @@ class MedicalAddFloatingActionButtonChild extends HookConsumerWidget {
 
   final List<Medicine> medicines;
 
-  /// 「お薬を登録」のボタンを出すか。同じ文言のボタンを持つ未登録の時刻のカードが本文に出ている間は false を渡す。
+  /// 「薬を登録」のボタンを出すか。同じ文言のボタンを持つ未登録の時刻のカードが本文に出ている間は false を渡す。
   final bool showsAddMedicineButton;
 
   /// 画像からの登録の処理中か。同じ画面のほかの登録のボタンと共有し、処理中はどのボタンからも登録を始めさせない。

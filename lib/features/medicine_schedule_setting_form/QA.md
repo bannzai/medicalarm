@@ -9,7 +9,7 @@ last_verified_at: 2026-10-16
 
 ## 1. 通知設定
 
-お薬登録画面の各服用スケジュール行のベルのアイコンをタップして開く。設定変更は即座に反映され、保存ボタンはない。
+薬登録画面の各服用スケジュール行のベルのアイコンをタップして開く。設定変更は即座に反映され、保存ボタンはない。
 
 Critical Alert（マナーモードでも通知）・AlarmKit（アラーム機能）の許可ダイアログは一度許可すると同一インストールでは二度と表示されない。`xcrun simctl privacy <UDID> reset all <bundle-id>` は通知/AlarmKit 許可を含まないため無効。再度ダイアログを表示させて確認する場合は `mobile_uninstall_app` → `mobile_install_app`（ビルド済み `.app` を再指定）でアプリを再インストールする（Firestore 上の匿名ユーザーデータ・登録済みの薬はこのシミュレータでは再インストール後も保持されていた）。
 
@@ -29,7 +29,7 @@ Critical Alert（マナーモードでも通知）・AlarmKit（アラーム機�
 <details><summary>動作確認スクショ</summary>
 
 **確認日: 2026-10-15**
-お薬登録画面 (編集) のスケジュール行の歯車から開くと、AppBar に「服用スケジュール通知設定」と表示された。
+薬登録画面 (編集) のスケジュール行の歯車から開くと、AppBar に「服用スケジュール通知設定」と表示された。
 <img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/2026/10/15/356b6dc2-2bd7-4cad-ad03-f6eaf5d8eee3-ss01-schedule-setting.jpg" width="320">
 
 </details>
