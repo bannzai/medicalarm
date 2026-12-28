@@ -14,6 +14,7 @@ import 'package:medicalarm/provider/user_groups.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
 import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
+import 'package:medicalarm/style/color.dart';
 
 /// 所属グループの一覧画面。設定画面から遷移する。
 ///
@@ -96,9 +97,8 @@ class GroupListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final primaryColor = Theme.of(context).colorScheme.primary;
     return ListTile(
-      leading: Icon(groupIconData(group.iconName), color: primaryColor),
+      leading: Icon(groupIconData(group.iconName), color: TextColor.main),
       title: Text(group.name ?? L.soloGroupName),
       subtitle: Text(L.groupMemberCount(group.memberUserIDs.length)),
       trailing: Row(
@@ -108,10 +108,10 @@ class GroupListTile extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
               decoration: BoxDecoration(
-                color: primaryColor.withValues(alpha: 0.1),
+                color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(4),
               ),
-              child: Text(L.defaultGroupBadge, style: TextStyle(fontSize: 12, color: primaryColor)),
+              child: Text(L.defaultGroupBadge, style: const TextStyle(fontSize: 12, color: TextColor.main)),
             ),
             const SizedBox(width: 8),
           ],

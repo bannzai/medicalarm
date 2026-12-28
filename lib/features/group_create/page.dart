@@ -22,7 +22,6 @@ class GroupCreatePage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final primaryColor = Theme.of(context).colorScheme.primary;
     final name = useState('');
     final iconName = useState('home');
     final isLoading = useState(false);
@@ -70,7 +69,7 @@ class GroupCreatePage extends HookConsumerWidget {
             child: Scaffold(
               appBar: HorizontalSafeAreaAppBar(
                 appBar: AppBar(
-                  title: Text(L.createGroup, style: TextStyle(color: primaryColor)),
+                  title: Text(L.createGroup, style: const TextStyle(color: TextColor.main)),
                 ),
               ),
               body: SafeArea(
@@ -156,7 +155,7 @@ class _GroupIconOption extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
           border: Border.all(color: isSelected ? primaryColor : AppColors.border, width: isSelected ? 2 : 1),
         ),
-        child: Icon(groupIconData(iconName), color: isSelected ? primaryColor : TextColor.gray, size: 32),
+        child: Icon(groupIconData(iconName), color: isSelected ? TextColor.main : TextColor.gray, size: 32),
       ),
     );
   }

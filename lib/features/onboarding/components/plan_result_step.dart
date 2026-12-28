@@ -83,7 +83,7 @@ class OnboardingPlanResultStep extends StatelessWidget {
                       Expanded(
                         child: Text(
                           L.onboardingPremiumRecommendedTitle,
-                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: primaryColor),
+                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: TextColor.main),
                         ),
                       ),
                     ],

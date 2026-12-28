@@ -70,7 +70,7 @@ class OnboardingQuestionStep<T extends Enum> extends StatelessWidget {
                         Expanded(
                           child: Text(option.label, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
                         ),
-                        Icon(Icons.chevron_right, color: primaryColor),
+                        const Icon(Icons.chevron_right, color: TextColor.main),
                       ],
                     ),
                   ),

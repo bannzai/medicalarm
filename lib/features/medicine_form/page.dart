@@ -46,7 +46,6 @@ class MedicineFormPage extends HookConsumerWidget {
     final begin = useState(medicine?.beganDateTime ?? today());
     final minimumDoseIntervalHours = useState(medicine?.minimumDoseIntervalHours);
     final schedules = useState(medicine?.schedules ?? initialSchedules);
-    final primaryColor = Theme.of(context).colorScheme.primary;
     final memo = useState(medicine?.memo ?? '');
     final memoImageURL = useState(medicine?.memoImageURL ?? '');
     final doseReceiver = useState<DoseReceiver>(medicine?.doseReceiver ?? DoseReceiver.firstUser(userID: userID));
@@ -109,7 +108,7 @@ class MedicineFormPage extends HookConsumerWidget {
                 child: Scaffold(
                   appBar: HorizontalSafeAreaAppBar(
                     appBar: AppBar(
-                      title: Text(L.medicineRegistration, style: TextStyle(color: primaryColor)),
+                      title: Text(L.medicineRegistration, style: const TextStyle(color: TextColor.main)),
                       actions: [
                         IconButton(
                           onPressed: () async {
