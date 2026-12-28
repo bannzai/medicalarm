@@ -129,7 +129,7 @@ void main() {
     });
 
     for (final textScaleFactor in [1.0, 3.0]) {
-      testWidgets('文字の倍率 $textScaleFactor でも、曜日の文字はマスの幅に収まる', (tester) async {
+      testWidgets('文字の倍率 $textScaleFactor でも、曜日の文字は折り返さず、マスの幅に収まる', (tester) async {
         await _pumpCalendarPage(tester, locale: 'en', textScaleFactor: textScaleFactor, today: _december28, diaries: const []);
 
         expect(tester.takeException(), isNull);
@@ -138,6 +138,11 @@ void main() {
         for (var index = 0; index < 7; index++) {
           expect(tester.getRect(weekdayTexts.at(index)).width, lessThanOrEqualTo(iPhone17ScreenSize.width / 7 + 0.01));
         }
+        // getSize は縮める前の大きさ。折り返すと、縮めなくてもマスの幅に入る
+        expect(
+          [for (var index = 0; index < 7; index++) tester.getSize(weekdayTexts.at(index)).width],
+          textScaleFactor == 1 ? everyElement(lessThanOrEqualTo(iPhone17ScreenSize.width / 7)) : contains(greaterThan(iPhone17ScreenSize.width / 7)),
+        );
       });
     }
 

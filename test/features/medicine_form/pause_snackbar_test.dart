@@ -13,6 +13,8 @@ import 'package:medicalarm/provider/medicine.dart';
 import 'package:medicalarm/utils/local_notification/client.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
 
+import '../../support/local_notification.dart';
+
 /// Firestore に接続せず、pausedDateTime を反映した Medicine を返すだけのテスト用 MedicineSetPaused。
 class _FakeMedicineSetPaused extends MedicineSetPaused {
   _FakeMedicineSetPaused() : super(database: GroupDatabase(groupID: 'test-group'));
@@ -25,14 +27,6 @@ class _FakeMedicineSetPaused extends MedicineSetPaused {
   }) async {
     return medicine.copyWith(pausedDateTime: pausedDateTime);
   }
-}
-
-/// ローカル通知プラグインに触れないテスト用の RegisterReminderLocalNotification。
-class _FakeRegisterReminderLocalNotification extends RegisterReminderLocalNotification {
-  _FakeRegisterReminderLocalNotification(super.ref);
-
-  @override
-  Future<void> call() async {}
 }
 
 /// 8:00 に服用する薬。[pausedDateTime] があれば一時停止中。
@@ -87,7 +81,7 @@ void main() {
           activeMedicinesProvider.overrideWith((ref) => Stream.value([medicine])),
           customerInfoProvider.overrideWith((ref) => const Stream.empty()),
           medicineSetPausedProvider.overrideWith((ref) => _FakeMedicineSetPaused()),
-          registerReminderLocalNotificationProvider.overrideWith((ref) => _FakeRegisterReminderLocalNotification(ref)),
+          registerReminderLocalNotificationProvider.overrideWith((ref) => FakeRegisterReminderLocalNotification(ref)),
         ],
         child: MaterialApp(
           home: Scaffold(
@@ -126,7 +120,7 @@ void main() {
       ProviderScope(
         overrides: [
           medicineSetPausedProvider.overrideWith((ref) => _FakeMedicineSetPaused()),
-          registerReminderLocalNotificationProvider.overrideWith((ref) => _FakeRegisterReminderLocalNotification(ref)),
+          registerReminderLocalNotificationProvider.overrideWith((ref) => FakeRegisterReminderLocalNotification(ref)),
         ],
         child: MaterialApp(
           home: Scaffold(body: MedicinePauseTile(medicine: _medicine(pausedDateTime: DateTime(2026, 1, 2)))),

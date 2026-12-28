@@ -40,6 +40,7 @@ class CalendarDayDetailSheet extends HookConsumerWidget {
       minChildSize: 0.5,
       builder: (context, scrollController) {
         return ClipRRect(
+          // ほかの下から出るシート (テキストの編集) と同じ角の丸み
           borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
           child: FormTheme(
             child: Scaffold(

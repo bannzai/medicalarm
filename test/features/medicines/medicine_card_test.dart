@@ -17,6 +17,7 @@ import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/utils/local_notification/client.dart';
 
 import '../../support/contrast.dart';
+import '../../support/local_notification.dart';
 import '../../support/screen_size.dart';
 
 /// カードの幅に 1 行では入らない薬の名前。
@@ -32,14 +33,6 @@ class _FakeMedicineSetPaused extends MedicineSetPaused {
   Future<Medicine> call({required String medicineID, required Medicine medicine, required DateTime? pausedDateTime}) async {
     return displayedMedicine.value = medicine.copyWith(pausedDateTime: pausedDateTime);
   }
-}
-
-/// ローカル通知プラグインに触れないテスト用の RegisterReminderLocalNotification。
-class _FakeRegisterReminderLocalNotification extends RegisterReminderLocalNotification {
-  _FakeRegisterReminderLocalNotification(super.ref);
-
-  @override
-  Future<void> call() async {}
 }
 
 /// 時刻が 2 つあり、量のメモとメモがある薬。
@@ -86,7 +79,7 @@ Future<void> _pumpCard(WidgetTester tester, {required Medicine medicine, require
     ProviderScope(
       overrides: [
         medicineSetPausedProvider.overrideWith((ref) => _FakeMedicineSetPaused(displayedMedicine: displayedMedicine)),
-        registerReminderLocalNotificationProvider.overrideWith((ref) => _FakeRegisterReminderLocalNotification(ref)),
+        registerReminderLocalNotificationProvider.overrideWith((ref) => FakeRegisterReminderLocalNotification(ref)),
       ],
       child: MaterialApp(
         theme: appThemeData(),
