@@ -64,39 +64,39 @@ class _FakeCurrentGroupID extends CurrentGroupID {
 
 /// [hour] 時ちょうどの服用スケジュール。
 MedicationSchedule _schedule({required int hour}) => MedicationSchedule(
-  id: 'schedule-$hour',
-  hour: hour,
-  minute: 0,
-  quantityMemo: '',
-  notificationSetting: const MedicineScheduleNotificationSetting(isReminderEnabled: true, isFollowupEnabled: false, useCriticalAlert: false),
-  focusConnectSetting: null,
-);
+      id: 'schedule-$hour',
+      hour: hour,
+      minute: 0,
+      quantityMemo: '',
+      notificationSetting: const MedicineScheduleNotificationSetting(isReminderEnabled: true, isFollowupEnabled: false, useCriticalAlert: false),
+      focusConnectSetting: null,
+    );
 
 /// [hours] の時刻を決めて薬を登録していない利用者の保存済みプラン。
 OnboardingMedicationPlan _plan({required List<int> hours, required DateTime createdDateTime}) => OnboardingMedicationPlan(
-  userID: _userID,
-  groupID: _groupID,
-  doseReceiverID: DoseReceiver.firstUserID,
-  createdDateTime: createdDateTime,
-  schedules: [for (final hour in hours) _schedule(hour: hour)],
-);
+      userID: _userID,
+      groupID: _groupID,
+      doseReceiverID: DoseReceiver.firstUserID,
+      createdDateTime: createdDateTime,
+      schedules: [for (final hour in hours) _schedule(hour: hour)],
+    );
 
 /// 登録済みの薬を [count] 件返す。
 List<Medicine> _medicines({required int count}) => [
-  for (var index = 0; index < count; index++)
-    Medicine(
-      id: 'medicine-$index',
-      userID: _userID,
-      name: '薬$index',
-      frequency: const MedicationFrequency.daily(),
-      schedules: [_schedule(hour: 8)],
-      doseReceiver: DoseReceiver.firstUser(userID: _userID),
-      memo: '',
-      memoImageURL: '',
-      minimumDoseIntervalHours: null,
-      beganDateTime: DateTime(2026, 1, 1),
-    ),
-];
+      for (var index = 0; index < count; index++)
+        Medicine(
+          id: 'medicine-$index',
+          userID: _userID,
+          name: '薬$index',
+          frequency: const MedicationFrequency.daily(),
+          schedules: [_schedule(hour: 8)],
+          doseReceiver: DoseReceiver.firstUser(userID: _userID),
+          memo: '',
+          memoImageURL: '',
+          minimumDoseIntervalHours: null,
+          beganDateTime: DateTime(2026, 1, 1),
+        ),
+    ];
 
 /// プレミアムに加入しているかが [hasPremiumEntitlement] の CustomerInfo。
 CustomerInfo _customerInfo({required bool hasPremiumEntitlement}) {
@@ -148,35 +148,36 @@ Future<void> _pumpScreen(
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({
-    if (plan != null) '${StringKey.onboardingMedicationPlan}:${jsonEncode([_userID, _groupID])}': jsonEncode(plan.toJson()),
+    if (plan != null)
+      '${StringKey.onboardingMedicationPlan}:${jsonEncode([_userID, _groupID])}': jsonEncode(plan.toJson()),
   });
-  await tester.pumpWidget(
-    ProviderScope(
-      overrides: [
-        sharedPreferencesProvider.overrideWithValue(await SharedPreferences.getInstance()),
-        userDatabaseProvider.overrideWith((ref) => UserDatabase(userID: _userID)),
-        currentGroupDatabaseProvider.overrideWith((ref) => GroupDatabase(groupID: _groupID)),
-        currentGroupIDProvider.overrideWith(_FakeCurrentGroupID.new),
-        appUserIDProvider.overrideWith((ref) => _userID),
-        userGroupsProvider.overrideWith((ref) => Stream.value([])),
-        isAppleLinkedProvider.overrideWith((ref) => false),
-        isGoogleLinkedProvider.overrideWith((ref) => false),
-        customerInfoProvider.overrideWith((ref) => Stream.value(_customerInfo(hasPremiumEntitlement: hasPremiumEntitlement))),
-        activeMedicinesProvider.overrideWith((ref) => activeMedicines ?? Stream.value(medicines)),
-        hasRegisteredMedicinesProvider.overrideWith((ref) => hasRegisteredMedicines ?? Stream.value(medicines.isNotEmpty)),
-        doseReceiversProvider.overrideWith((ref) => doseReceivers ?? Stream.value([DoseReceiver.firstUser(userID: _userID)])),
-        medicationHistoriesByDateProvider.overrideWith((ref, date) => Stream.value([])),
-        registerReminderLocalNotificationProvider.overrideWith((ref) => _FakeRegisterReminderLocalNotification(ref)),
-      ],
-      child: MaterialApp(home: screen),
-    ),
-  );
+  await tester.pumpWidget(ProviderScope(
+    overrides: [
+      sharedPreferencesProvider.overrideWithValue(await SharedPreferences.getInstance()),
+      userDatabaseProvider.overrideWith((ref) => UserDatabase(userID: _userID)),
+      currentGroupDatabaseProvider.overrideWith((ref) => GroupDatabase(groupID: _groupID)),
+      currentGroupIDProvider.overrideWith(_FakeCurrentGroupID.new),
+      appUserIDProvider.overrideWith((ref) => _userID),
+      userGroupsProvider.overrideWith((ref) => Stream.value([])),
+      isAppleLinkedProvider.overrideWith((ref) => false),
+      isGoogleLinkedProvider.overrideWith((ref) => false),
+      customerInfoProvider.overrideWith((ref) => Stream.value(_customerInfo(hasPremiumEntitlement: hasPremiumEntitlement))),
+      activeMedicinesProvider.overrideWith((ref) => activeMedicines ?? Stream.value(medicines)),
+      hasRegisteredMedicinesProvider.overrideWith((ref) => hasRegisteredMedicines ?? Stream.value(medicines.isNotEmpty)),
+      doseReceiversProvider.overrideWith((ref) => doseReceivers ?? Stream.value([DoseReceiver.firstUser(userID: _userID)])),
+      medicationHistoriesByDateProvider.overrideWith((ref, date) => Stream.value([])),
+      registerReminderLocalNotificationProvider.overrideWith((ref) => _FakeRegisterReminderLocalNotification(ref)),
+    ],
+    child: MaterialApp(home: screen),
+  ));
   await tester.pumpAndSettle();
 }
 
 /// [ancestorType] の中にある「お薬を登録」のボタン。
-Finder _addMedicineButton({required Type ancestorType}) =>
-    find.descendant(of: find.byType(ancestorType), matching: find.widgetWithText(ElevatedButton, L.addMedicine));
+Finder _addMedicineButton({required Type ancestorType}) => find.descendant(
+      of: find.byType(ancestorType),
+      matching: find.widgetWithText(ElevatedButton, L.addMedicine),
+    );
 
 /// 登録のボタンを押して、手入力と画像の 2 つの選択肢を出す。
 Future<void> _openAddMethodDialog(WidgetTester tester, {required Finder button}) async {

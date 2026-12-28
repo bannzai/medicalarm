@@ -1,7 +1,7 @@
 {
   "@@locale": "de",
   "onboardingMedicationRegistrationTitle": "Registrieren Sie Ihr erstes Medikament",
-  "onboardingMedicationRegistrationBody": "Wir haben die Einnahmezeiten vorläufig eingerichtet\nDu kannst sie an deine Medikamente anpassen",
+  "onboardingMedicationRegistrationBody": "Wir haben die Einnahmezeiten vorläufig eingerichtet\nSie können sie an Ihre Medikamente anpassen",
   "onboardingMedicationLater": "Später",
   "onboardingMedicationPlaceholderTitle": "Keine Medikamente registriert",
   "onboardingMedicationPlaceholderBody": "Bis Sie ein Medikament hinzufügen, erhalten Sie täglich um diese Uhrzeit eine Erinnerung daran.",

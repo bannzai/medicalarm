@@ -158,7 +158,6 @@ class MedicationsPageBody extends HookConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            // カードを出すかが決まる前に広告を出すと、未登録の利用者に広告が一瞬見えてから消えるため、読み込みの間は出さない
                             if (!customerInfo.hasPremiumEntitlement &&
                                 !showsPlaceholder &&
                                 ref.watch(hasRegisteredMedicinesProvider) is! AsyncLoading &&

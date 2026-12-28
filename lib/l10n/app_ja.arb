@@ -1173,7 +1173,7 @@
       }
     }
   },
-  "medicineImageImportAddCount": "{count}件を追加",
+  "medicineImageImportAddCount": "{count}件を登録",
   "@medicineImageImportAddCount": {
     "description": "レビューシートで選択中の候補を登録する確定ボタンのラベル",
     "placeholders": {
