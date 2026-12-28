@@ -261,7 +261,8 @@ void main() {
 
   testWidgets('日記の入力の画面の、入力中だけ出る「完了」', (tester) async {
     await _pump(tester, home: DiaryPostPage(diaryDate: DateTime(2026, 1, 15), diary: null));
-    await tester.tap(find.byType(TextField));
+    // フォーカスだけでは画面が描き直されず「完了」が出ないため、文字を入れて描き直させる
+    await tester.enterText(find.byType(TextField), 'メモ');
     await tester.pumpAndSettle();
 
     _expectReadableText(tester, find.descendant(of: find.byType(AlertButton), matching: find.text(L.completed)));
