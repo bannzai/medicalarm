@@ -46,9 +46,11 @@ Future<String> debugInfo(String separator) async {
   } catch (_) {}
 
   CustomerInfo? customerInfo;
-  try {
-    customerInfo = await Purchases.getCustomerInfo();
-  } catch (_) {}
+  if (isPurchaseSDKEnabled) {
+    try {
+      customerInfo = await Purchases.getCustomerInfo();
+    } catch (_) {}
+  }
 
   final appName = package?.appName;
   final buildNumber = package?.buildNumber;

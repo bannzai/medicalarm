@@ -153,7 +153,8 @@ void main() async {
         // emulator 環境では RevenueCat の実キー(lib/secret/secret.dart)が無くても動かせるよう、
         // customerInfo に無課金状態の fake を流す。実キー無しだと customerInfo が永遠に emit されず
         // MedicationsPage(groupAsyncValues2 で customerInfo を待つ)が表示できないため。
-        if (const bool.fromEnvironment('USE_FIREBASE_EMULATOR'))
+        // RevenueCat の SDK を使わないビルド (debug。#597) も SDK から customerInfo が届かないため、同じ fake を流す。
+        if (!isPurchaseSDKEnabled || const bool.fromEnvironment('USE_FIREBASE_EMULATOR'))
           customerInfoProvider.overrideWith(
             (ref) => Stream.value(CustomerInfo.fromJson({
               'entitlements': {'all': <String, dynamic>{}, 'active': <String, dynamic>{}, 'verification': 'FAILED'},
@@ -167,6 +168,9 @@ void main() async {
               'requestDate': '2026-01-01T00:00:00Z',
             })),
           ),
+        // RevenueCat の SDK を使わないビルドでは料金プランを取得できない。プレミアム紹介シートは読み込みの失敗の画面 (閉じる・再試行) を出す (#597)
+        if (!isPurchaseSDKEnabled)
+          offeringsProvider.overrideWith((ref) => Future<Offerings>.error(StateError('debug ビルドは RevenueCat に接続しないため料金プランを表示できません'))),
       ],
       child: const App(),
     ));

@@ -1,4 +1,4 @@
-# 初回起動のオンボーディング (JP 短尺) を完走し、結果画面からプレミアム紹介シート (ペイウォール) を開いて閉じ、
+# 初回起動のオンボーディング (JP 短尺) を完走し、結果画面からプレミアム紹介シート (debug ビルドでは読み込みの失敗の画面) を開いて閉じ、
 # 服薬画面に到達する helper。新規の匿名ユーザー (AppUser 作成から 1 日以内・オンボーディング未完了) でのみ表示される。
 # `runFlow: onboarding.yaml` で allow_notification.yaml から呼び出して使用する。
 # helpers/ 配下は `maestro test maestro/flows` の実行対象に含まれない (allow_notification.yaml の先頭コメントを参照)。
@@ -37,12 +37,13 @@ appId: com.bannzai.medicalarm
       TAP_TEXT: "1〜2種類"
       NEXT_TEXT: "プランを始める"
       NEXT_TIMEOUT: "10000"
-# 既存のプレミアム紹介シート。待ちの 10000ms は変更前にシートを待っていた値
+# 既存のプレミアム紹介シート。E2E の debug ビルドは RevenueCat に接続しない (#597) ため、料金プランの代わりに
+# 読み込みの失敗の画面 (閉じる・再試行) が出る。待ちの 10000ms は変更前にシートを待っていた値
 - runFlow:
     file: tap_until_visible.yaml
     env:
       TAP_TEXT: "プランを始める"
-      NEXT_TEXT: "プレミアムプラン"
+      NEXT_TEXT: ".*料金プランを表示できません.*"
       NEXT_TIMEOUT: "10000"
 # 左上の閉じるボタン (CloseButton のツールチップ「閉じる」) で閉じると、薬登録の案内の画面が出る。
 # 待ちの 15000ms は変更前に案内の画面を待っていた値
@@ -52,7 +53,7 @@ appId: com.bannzai.medicalarm
       TAP_TEXT: "閉じる"
       NEXT_TEXT: "最初のお薬を登録しましょう"
       NEXT_TIMEOUT: "15000"
-- assertNotVisible: "プレミアムプラン"
+- assertNotVisible: ".*料金プランを表示できません.*"
 - assertVisible: "08:00"
 - assertVisible: "19:00"
 - takeScreenshot: tmp/onboarding-followup-registration

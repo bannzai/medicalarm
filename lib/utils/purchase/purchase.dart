@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:medicalarm/utils/platform/environment.dart';
@@ -160,7 +161,16 @@ Package? monthlyPremiumPackage(Ref ref) {
   return offering.availablePackages.firstWhereOrNull((element) => element.packageType == PackageType.monthly);
 }
 
+/// RevenueCat の SDK を使うビルドか。
+/// debug ビルドは自動テスト (E2E) と動作確認で起動され、SDK を初期化するたびに RevenueCat に顧客が作られてダッシュボードの新規顧客数に入るため、SDK を使わない (#597)。
+/// SDK は初期化 (configure) の後にしか呼べない (https://www.revenuecat.com/docs/getting-started/configuring-sdk ) ため、SDK を呼ぶ箇所はこの値で分ける
+const isPurchaseSDKEnabled = !kDebugMode;
+
+/// RevenueCat の SDK を [uid] の顧客で初期化する。[isPurchaseSDKEnabled] が false のビルドでは SDK を呼ばない
 Future<void> initializePurchase(String uid) async {
+  if (!isPurchaseSDKEnabled) {
+    return;
+  }
   await Purchases.setLogLevel(Environment.isDevelopment ? LogLevel.debug : LogLevel.info);
   // 起動の時間を変えないよう await しないまま、SDK の呼び出しごとに完了・失敗を起動の段階として記録する (#516)
   traceLaunchStage(

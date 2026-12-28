@@ -55,17 +55,17 @@ jobs:
         with:
           persist-credentials: false
       # ビルドが参照する git 管理外の 2 ファイルを Secrets から復元する（Makefile の make secret と同じ生成物）:
-      # - ios/Firebase/GoogleService-Info.plist（FILE_FIREBASE_IOS: base64 化した plist）
+      # - ios/Firebase/GoogleService-Info.plist（GOOGLE_SERVICE_INFO_PLIST_DEV_BASE64: base64 化した plist）
       # - lib/secret/secret.dart（secret.dart.sample の REVENUE_CAT_PUBLIC_API_KEY 置換）
       - name: Restore GoogleService-Info.plist / secret.dart
         env:
-          FILE_FIREBASE_IOS: ${{ secrets.FILE_FIREBASE_IOS }}
+          GOOGLE_SERVICE_INFO_PLIST_DEV_BASE64: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_DEV_BASE64 }}
           REVENUE_CAT_PUBLIC_API_KEY: ${{ secrets.REVENUE_CAT_PUBLIC_API_KEY }}
         run: |
           # secret が空のまま進むと後段の Xcode / Dart コンパイルで分かりにくく失敗するため、ここで検査して止める
-          [ -n "$FILE_FIREBASE_IOS" ] || { echo "Error: FILE_FIREBASE_IOS が空" >&2; exit 1; }
+          [ -n "$GOOGLE_SERVICE_INFO_PLIST_DEV_BASE64" ] || { echo "Error: GOOGLE_SERVICE_INFO_PLIST_DEV_BASE64 が空" >&2; exit 1; }
           [ -n "$REVENUE_CAT_PUBLIC_API_KEY" ] || { echo "Error: REVENUE_CAT_PUBLIC_API_KEY が空" >&2; exit 1; }
-          printf '%s' "$FILE_FIREBASE_IOS" | base64 -d > ios/Firebase/GoogleService-Info.plist
+          printf '%s' "$GOOGLE_SERVICE_INFO_PLIST_DEV_BASE64" | base64 -d > ios/Firebase/GoogleService-Info.plist
           [ -s ios/Firebase/GoogleService-Info.plist ] || { echo "Error: GoogleService-Info.plist の復元に失敗" >&2; exit 1; }
           sed -e "s|\[REVENUE_CAT_PUBLIC_API_KEY\]|$REVENUE_CAT_PUBLIC_API_KEY|g" lib/secret/secret.dart.sample > lib/secret/secret.dart
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
