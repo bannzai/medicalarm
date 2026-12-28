@@ -201,9 +201,7 @@ Future<void> importMedicinesFromImage({
           (
             name: candidate.name,
             frequency: const MedicationFrequency.daily(),
-            // スケジュール数の切り捨ては medicineImageImportCandidate (変換時) で適用済み。
-            // ここの take はプレミアム失効等で build 間に上限が変わった場合の保険。
-            schedules: candidate.schedules.take(scheduleMaxCount).toList(),
+            schedules: candidate.schedules,
             doseReceiver: DoseReceiver.firstUser(userID: appUserID),
             memo: '',
             memoImageURL: '',

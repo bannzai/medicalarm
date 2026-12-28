@@ -64,39 +64,39 @@ class _FakeCurrentGroupID extends CurrentGroupID {
 
 /// [hour] 時ちょうどの服用スケジュール。
 MedicationSchedule _schedule({required int hour}) => MedicationSchedule(
-      id: 'schedule-$hour',
-      hour: hour,
-      minute: 0,
-      quantityMemo: '',
-      notificationSetting: const MedicineScheduleNotificationSetting(isReminderEnabled: true, isFollowupEnabled: false, useCriticalAlert: false),
-      focusConnectSetting: null,
-    );
+  id: 'schedule-$hour',
+  hour: hour,
+  minute: 0,
+  quantityMemo: '',
+  notificationSetting: const MedicineScheduleNotificationSetting(isReminderEnabled: true, isFollowupEnabled: false, useCriticalAlert: false),
+  focusConnectSetting: null,
+);
 
 /// [hours] の時刻を決めて薬を登録していない利用者の保存済みプラン。
 OnboardingMedicationPlan _plan({required List<int> hours, required DateTime createdDateTime}) => OnboardingMedicationPlan(
-      userID: _userID,
-      groupID: _groupID,
-      doseReceiverID: DoseReceiver.firstUserID,
-      createdDateTime: createdDateTime,
-      schedules: [for (final hour in hours) _schedule(hour: hour)],
-    );
+  userID: _userID,
+  groupID: _groupID,
+  doseReceiverID: DoseReceiver.firstUserID,
+  createdDateTime: createdDateTime,
+  schedules: [for (final hour in hours) _schedule(hour: hour)],
+);
 
 /// 登録済みの薬を [count] 件返す。
 List<Medicine> _medicines({required int count}) => [
-      for (var index = 0; index < count; index++)
-        Medicine(
-          id: 'medicine-$index',
-          userID: _userID,
-          name: '薬$index',
-          frequency: const MedicationFrequency.daily(),
-          schedules: [_schedule(hour: 8)],
-          doseReceiver: DoseReceiver.firstUser(userID: _userID),
-          memo: '',
-          memoImageURL: '',
-          minimumDoseIntervalHours: null,
-          beganDateTime: DateTime(2026, 1, 1),
-        ),
-    ];
+  for (var index = 0; index < count; index++)
+    Medicine(
+      id: 'medicine-$index',
+      userID: _userID,
+      name: '薬$index',
+      frequency: const MedicationFrequency.daily(),
+      schedules: [_schedule(hour: 8)],
+      doseReceiver: DoseReceiver.firstUser(userID: _userID),
+      memo: '',
+      memoImageURL: '',
+      minimumDoseIntervalHours: null,
+      beganDateTime: DateTime(2026, 1, 1),
+    ),
+];
 
 /// プレミアムに加入しているかが [hasPremiumEntitlement] の CustomerInfo。
 CustomerInfo _customerInfo({required bool hasPremiumEntitlement}) {
@@ -148,36 +148,35 @@ Future<void> _pumpScreen(
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({
-    if (plan != null)
-      '${StringKey.onboardingMedicationPlan}:${jsonEncode([_userID, _groupID])}': jsonEncode(plan.toJson()),
+    if (plan != null) '${StringKey.onboardingMedicationPlan}:${jsonEncode([_userID, _groupID])}': jsonEncode(plan.toJson()),
   });
-  await tester.pumpWidget(ProviderScope(
-    overrides: [
-      sharedPreferencesProvider.overrideWithValue(await SharedPreferences.getInstance()),
-      userDatabaseProvider.overrideWith((ref) => UserDatabase(userID: _userID)),
-      currentGroupDatabaseProvider.overrideWith((ref) => GroupDatabase(groupID: _groupID)),
-      currentGroupIDProvider.overrideWith(_FakeCurrentGroupID.new),
-      appUserIDProvider.overrideWith((ref) => _userID),
-      userGroupsProvider.overrideWith((ref) => Stream.value([])),
-      isAppleLinkedProvider.overrideWith((ref) => false),
-      isGoogleLinkedProvider.overrideWith((ref) => false),
-      customerInfoProvider.overrideWith((ref) => Stream.value(_customerInfo(hasPremiumEntitlement: hasPremiumEntitlement))),
-      activeMedicinesProvider.overrideWith((ref) => activeMedicines ?? Stream.value(medicines)),
-      hasRegisteredMedicinesProvider.overrideWith((ref) => hasRegisteredMedicines ?? Stream.value(medicines.isNotEmpty)),
-      doseReceiversProvider.overrideWith((ref) => doseReceivers ?? Stream.value([DoseReceiver.firstUser(userID: _userID)])),
-      medicationHistoriesByDateProvider.overrideWith((ref, date) => Stream.value([])),
-      registerReminderLocalNotificationProvider.overrideWith((ref) => _FakeRegisterReminderLocalNotification(ref)),
-    ],
-    child: MaterialApp(home: screen),
-  ));
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(await SharedPreferences.getInstance()),
+        userDatabaseProvider.overrideWith((ref) => UserDatabase(userID: _userID)),
+        currentGroupDatabaseProvider.overrideWith((ref) => GroupDatabase(groupID: _groupID)),
+        currentGroupIDProvider.overrideWith(_FakeCurrentGroupID.new),
+        appUserIDProvider.overrideWith((ref) => _userID),
+        userGroupsProvider.overrideWith((ref) => Stream.value([])),
+        isAppleLinkedProvider.overrideWith((ref) => false),
+        isGoogleLinkedProvider.overrideWith((ref) => false),
+        customerInfoProvider.overrideWith((ref) => Stream.value(_customerInfo(hasPremiumEntitlement: hasPremiumEntitlement))),
+        activeMedicinesProvider.overrideWith((ref) => activeMedicines ?? Stream.value(medicines)),
+        hasRegisteredMedicinesProvider.overrideWith((ref) => hasRegisteredMedicines ?? Stream.value(medicines.isNotEmpty)),
+        doseReceiversProvider.overrideWith((ref) => doseReceivers ?? Stream.value([DoseReceiver.firstUser(userID: _userID)])),
+        medicationHistoriesByDateProvider.overrideWith((ref, date) => Stream.value([])),
+        registerReminderLocalNotificationProvider.overrideWith((ref) => _FakeRegisterReminderLocalNotification(ref)),
+      ],
+      child: MaterialApp(home: screen),
+    ),
+  );
   await tester.pumpAndSettle();
 }
 
 /// [ancestorType] の中にある「お薬を登録」のボタン。
-Finder _addMedicineButton({required Type ancestorType}) => find.descendant(
-      of: find.byType(ancestorType),
-      matching: find.widgetWithText(ElevatedButton, L.addMedicine),
-    );
+Finder _addMedicineButton({required Type ancestorType}) =>
+    find.descendant(of: find.byType(ancestorType), matching: find.widgetWithText(ElevatedButton, L.addMedicine));
 
 /// 登録のボタンを押して、手入力と画像の 2 つの選択肢を出す。
 Future<void> _openAddMethodDialog(WidgetTester tester, {required Finder button}) async {
@@ -379,6 +378,52 @@ void main() {
     await _openAddMethodDialog(tester, button: _addMedicineButton(ancestorType: MedicationPlaceholderTile));
   });
 
+  testWidgets('カードのボタンは、選択肢を開いている間は押せず、閉じると押せる', (tester) async {
+    await _pumpScreen(
+      tester,
+      screen: const MedicationsPage(),
+      plan: _plan(hours: [8], createdDateTime: _fixedNow),
+      medicines: [],
+    );
+    final button = _addMedicineButton(ancestorType: MedicationPlaceholderTile);
+
+    await _openAddMethodDialog(tester, button: button);
+    expect(tester.widget<ElevatedButton>(button).onPressed, isNull);
+    // 画像の読み取りは始まっていないため、処理中の表示は出ない
+    expect(find.byType(Indicator), findsNothing);
+
+    await tester.tap(find.text(L.close));
+    await tester.pumpAndSettle();
+    expect(tester.widget<ElevatedButton>(button).onPressed, isNotNull);
+  });
+
+  for (final methodText in [L.medicineAddManually, L.medicineImageImport]) {
+    testWidgets('選択肢を開いている間に元の画面が無くなった時は、$methodTextを選んでも何も始まらない', (tester) async {
+      final isScreenVisible = ValueNotifier(true);
+      addTearDown(isScreenVisible.dispose);
+      await _pumpScreen(
+        tester,
+        screen: ValueListenableBuilder(
+          valueListenable: isScreenVisible,
+          builder: (context, value, _) => value ? const MedicinesPage() : const SizedBox.shrink(),
+        ),
+        plan: null,
+        medicines: [],
+      );
+      await _openAddMethodDialog(tester, button: _addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild));
+
+      isScreenVisible.value = false;
+      await tester.pumpAndSettle();
+      expect(find.byType(MedicinesPage), findsNothing);
+      await tester.tap(find.text(methodText));
+      await tester.pumpAndSettle();
+
+      expect(find.text(methodText), findsNothing);
+      expect(find.byType(MedicineFormPage), findsNothing);
+      expect(find.byType(ImagePickerDialog), findsNothing);
+    });
+  }
+
   for (final (description, screen) in <(String, Widget)>[('服薬のタブ', const MedicationsPage()), ('お薬の一覧', const MedicinesPage())]) {
     testWidgets('$descriptionの画面の下のボタンは、画像の読み取り中は処理中の表示になって押せず、終わると押せる', (tester) async {
       await _pumpScreen(tester, screen: screen, plan: null, medicines: []);
@@ -458,21 +503,25 @@ void main() {
     expect(find.byType(AdMob), findsNothing);
   });
 
-  testWidgets('プレミアムに未加入でも、登録済みの薬があるかの読み込みが終わるまでは広告を出さない', (tester) async {
-    final hasRegisteredMedicines = StreamController<bool>();
-    addTearDown(hasRegisteredMedicines.close);
-    await _pumpScreen(
-      tester,
-      screen: const MedicationsPage(),
-      plan: _plan(hours: [8], createdDateTime: _fixedNow),
-      medicines: [],
-      hasPremiumEntitlement: false,
-      hasRegisteredMedicines: hasRegisteredMedicines.stream,
-    );
+  for (final (description, hasRegisteredMedicines, doseReceivers) in <(String, Stream<bool>?, Stream<List<DoseReceiver>>?)>[
+    ('登録済みの薬があるか', Stream.fromFuture(Completer<bool>().future), null),
+    ('服用者', null, Stream.fromFuture(Completer<List<DoseReceiver>>().future)),
+  ]) {
+    testWidgets('プレミアムに未加入でも、$descriptionの読み込みが終わるまでは広告を出さない', (tester) async {
+      await _pumpScreen(
+        tester,
+        screen: const MedicationsPage(),
+        plan: _plan(hours: [8], createdDateTime: _fixedNow),
+        medicines: [],
+        hasPremiumEntitlement: false,
+        hasRegisteredMedicines: hasRegisteredMedicines,
+        doseReceivers: doseReceivers,
+      );
 
-    expect(find.byType(MedicationsPageBody), findsOneWidget);
-    expect(find.byType(AdMob), findsNothing);
-  });
+      expect(find.byType(MedicationsPageBody), findsOneWidget);
+      expect(find.byType(AdMob), findsNothing);
+    });
+  }
 
   testWidgets('プレミアムに未加入で薬を登録した後は、広告を出す', (tester) async {
     await _pumpScreen(

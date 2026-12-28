@@ -4,7 +4,7 @@
   "onboardingMedicationRegistrationBody": "زمان‌های مصرف دارو را به‌طور موقت آماده کردیم\nمی‌توانید آن‌ها را متناسب با داروهایتان تغییر دهید",
   "onboardingMedicationLater": "بعداً",
   "onboardingMedicationPlaceholderTitle": "هیچ دارویی ثبت نشده است",
-  "onboardingMedicationPlaceholderBody": "تا زمانی که دارویی ثبت کنید، هر روز در این ساعت اعلان یادآوری ثبت دارو دریافت می‌کنید",
+  "onboardingMedicationPlaceholderBody": "تا زمانی که دارویی اضافه کنید، هر روز در این ساعت اعلان یادآوری اضافه کردن دارو دریافت می‌کنید",
   "onboardingMedicationPlaceholderDelete": "حذف این ساعت",
   "onboardingMedicationPlanNotificationBody": "داروی خود را ثبت کنید و یادآور مصرف دارو تنظیم کنید",
   "retry": "تلاش مجدد",

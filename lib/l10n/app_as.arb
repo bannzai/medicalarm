@@ -4,7 +4,7 @@
   "onboardingMedicationRegistrationBody": "ঔষধ খোৱাৰ সময়সমূহ অস্থায়ীভাৱে প্ৰস্তুত কৰা হৈছে\nআপোনাৰ ঔষধ অনুসৰি সেইসমূহ সলনি কৰিব পাৰে",
   "onboardingMedicationLater": "পিছত",
   "onboardingMedicationPlaceholderTitle": "কোনো ঔষধ পঞ্জীয়ন কৰা হোৱা নাই",
-  "onboardingMedicationPlaceholderBody": "ঔষধ পঞ্জীয়ন নকৰালৈকে, প্ৰতিদিনে এই সময়ত ঔষধ পঞ্জীয়নৰ সোঁৱৰাই দিয়া জাননী পাব",
+  "onboardingMedicationPlaceholderBody": "ঔষধ যোগ নকৰালৈকে, প্ৰতিদিনে এই সময়ত ঔষধ যোগ কৰিবলৈ সোঁৱৰাই দিয়া জাননী পাব",
   "onboardingMedicationPlaceholderDelete": "এই সময়টো মচক",
   "onboardingMedicationPlanNotificationBody": "আপোনাৰ ঔষধ পঞ্জীয়ন কৰি ঔষধ সেৱনৰ সোঁৱৰণী ছেট কৰক",
   "retry": "পুনরায় চেষ্টা করুন",

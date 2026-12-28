@@ -4,7 +4,7 @@
   "onboardingMedicationRegistrationBody": "Preparamos provisoriamente os horários de toma dos medicamentos\nPode alterá-los de acordo com os seus medicamentos",
   "onboardingMedicationLater": "Mais tarde",
   "onboardingMedicationPlaceholderTitle": "Nenhum medicamento registrado",
-  "onboardingMedicationPlaceholderBody": "Até adicionares um medicamento, receberás todos os dias a esta hora um lembrete para o adicionar.",
+  "onboardingMedicationPlaceholderBody": "Até adicionar um medicamento, receberá todos os dias a esta hora um lembrete para o adicionar.",
   "onboardingMedicationPlaceholderDelete": "Eliminar esta hora",
   "onboardingMedicationPlanNotificationBody": "Registe o seu medicamento e defina um lembrete para o tomar",
   "retry": "Tentar novamente",

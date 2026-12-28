@@ -4,7 +4,7 @@
   "onboardingMedicationRegistrationBody": "የመድኃኒት መውሰጃ ሰዓቶችን በጊዜያዊነት አዘጋጅተናል\nእንደ መድኃኒቶችዎ መሠረት መቀየር ይችላሉ",
   "onboardingMedicationLater": "በኋላ",
   "onboardingMedicationPlaceholderTitle": "ምንም መድኃኒት አልተመዘገበም",
-  "onboardingMedicationPlaceholderBody": "መድኃኒት እስኪመዘግቡ ድረስ፣ በየቀኑ በዚህ ሰዓት መድኃኒት እንዲመዘግቡ የሚያስታውስ ማሳወቂያ ይደርስዎታል",
+  "onboardingMedicationPlaceholderBody": "መድኃኒት እስኪጨምሩ ድረስ፣ በየቀኑ በዚህ ሰዓት መድኃኒት እንዲጨምሩ የሚያስታውስ ማሳወቂያ ይደርስዎታል",
   "onboardingMedicationPlaceholderDelete": "ይህን ሰዓት ይሰርዙ",
   "onboardingMedicationPlanNotificationBody": "መድኃኒትዎን ይመዝግቡና የመድኃኒት ማስታወሻ ያዘጋጁ",
   "retry": "መደገፍ",

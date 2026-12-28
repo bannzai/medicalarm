@@ -135,7 +135,7 @@ widget のテスト `test/features/medications/add_medicine_button_test.dart` �
 <details><summary>動作確認スクショ</summary>
 
 **確認日: 2026-10-15**
-「画像から登録」ボタン内にローディングが表示される（二重実行はこのローディングと同じ isLoading ガードで抑止。連打の再現は未実施）
+当時の「画像から登録」ボタン内にローディングが表示される（連打の再現は未実施）。今は「お薬を登録」ボタンに処理中の表示が出て押せなくなり、test/features/medications/add_medicine_button_test.dart でカバー
 <img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/2026/10/15/3f468a61-696f-40e9-bfb7-5fb422effb55-05_after_select_photo.png" width="320" alt="画像から登録ボタンが読み取り中のローディング表示になっている">
 
 </details>

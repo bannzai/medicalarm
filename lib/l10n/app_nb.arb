@@ -4,7 +4,7 @@
   "onboardingMedicationRegistrationBody": "Vi har satt opp tidspunkter for medisininntak foreløpig\nDu kan endre dem etter medisinene dine",
   "onboardingMedicationLater": "Senere",
   "onboardingMedicationPlaceholderTitle": "Ingen medisiner er registrert",
-  "onboardingMedicationPlaceholderBody": "Frem til du legger til et legemiddel, får du en påminnelse om å gjøre det hver dag på dette tidspunktet.",
+  "onboardingMedicationPlaceholderBody": "Frem til du legger til en medisin, får du en påminnelse om å gjøre det hver dag på dette tidspunktet.",
   "onboardingMedicationPlaceholderDelete": "Slett dette tidspunktet",
   "onboardingMedicationPlanNotificationBody": "Registrer medisinen din og sett opp en påminnelse om å ta den",
   "retry": "Prøv igjen",
