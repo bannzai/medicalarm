@@ -165,6 +165,32 @@ describe("sendMedicationRecordNotification", () => {
     );
   });
 
+  test.each([
+    { doseReceiverName: "太郎", body: "太郎の「薬」を記録しました" },
+    { doseReceiverName: "", body: "「薬」を記録しました" },
+  ])("薬の名前が空の時の push 本文は「$body」になる", async ({ doseReceiverName, body }) => {
+    setup({
+      members: ["me", "other"],
+      medicineName: "",
+      doseReceiverName,
+      tokensByUser: { other: ["real-token"] },
+    });
+    mockSendEach.mockResolvedValue({
+      successCount: 1,
+      failureCount: 0,
+      responses: [{ success: true }],
+    });
+
+    await handler({
+      auth: { uid: "me" },
+      data: { groupID: "group-1", medicineID: "med-1", medicationHistoryID: "hist-1" },
+    });
+
+    expect(mockSendEach).toHaveBeenCalledWith(
+      expect.objectContaining({ notification: expect.objectContaining({ body }) })
+    );
+  });
+
   test("push 本文は薬ドキュメントからサーバ側で導出する (クライアント引数は使わない)", async () => {
     setup({
       members: ["me", "other"],

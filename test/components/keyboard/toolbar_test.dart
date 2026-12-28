@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:medicalarm/components/keyboard/toolbar.dart';
+import 'package:medicalarm/style/color.dart';
 
 /// [viewInsetsBottom] をキーボードの高さとして渡した MediaQuery の下に KeyboardToolbar を置く。
 Widget keyboardToolbarApp({required double viewInsetsBottom}) {
@@ -40,6 +41,17 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(tester.getSize(find.byType(KeyboardToolbar)).height, keyboardToolbarHeight);
+    });
+
+    // #700: 画面の内容との境目が分かるようにする
+    testWidgets('行の上の端に区切り線が出る', (tester) async {
+      await tester.pumpWidget(keyboardToolbarApp(viewInsetsBottom: 0));
+
+      final decoration = tester
+          .widget<Container>(find.descendant(of: find.byType(KeyboardToolbar), matching: find.byType(Container)).first)
+          .decoration as BoxDecoration;
+      expect((decoration.border as Border).top.color, AppColors.border);
+      expect((decoration.border as Border).top.width, greaterThan(0));
     });
 
     testWidgets('キーボードが出ている時は toolbar の下にキーボードの高さの余白を取る', (tester) async {

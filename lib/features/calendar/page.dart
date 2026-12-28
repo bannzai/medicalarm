@@ -19,8 +19,12 @@ class CalendarPage extends HookConsumerWidget {
     final displayedMonth = useState(today());
 
     return Scaffold(
+      // カレンダーの白い領域と下の余白の境目を出さないため、画面の背景も白にする
+      backgroundColor: Colors.white,
       appBar: HorizontalSafeAreaAppBar(
         appBar: AppBar(
+          backgroundColor: Colors.white,
+          foregroundColor: TextColor.main,
           title: Text(L.calendar),
         ),
       ),

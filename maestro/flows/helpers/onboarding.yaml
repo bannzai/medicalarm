@@ -62,7 +62,7 @@ appId: com.bannzai.medicalarm
     file: tap_until_visible.yaml
     env:
       TAP_TEXT: "閉じる"
-      NEXT_TEXT: "最初のお薬を登録しましょう"
+      NEXT_TEXT: "最初の薬を登録しましょう"
       NEXT_TIMEOUT: "15000"
 - assertNotVisible: "プレミアムプラン"
 # 案内の画面には飲み方の例のカードだけが出て、回答から作った時刻 (08:00・19:00) は出ない
@@ -81,5 +81,5 @@ appId: com.bannzai.medicalarm
           commands:
             - tapOn: "あとで"
       - extendedWaitUntil:
-          notVisible: "最初のお薬を登録しましょう"
+          notVisible: "最初の薬を登録しましょう"
           timeout: 15000

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:medicalarm/style/color.dart';
 
-/// 実際のお薬と未登録のプランに共通する時刻付きカードの外観。
+/// 実際の薬と未登録のプランに共通する時刻付きカードの外観。
 class MedicationCardLayout extends StatelessWidget {
   /// カードの時刻見出し。
   final String time;
 
-  /// 服用者とお薬、または登録案内。
+  /// 服用者と薬、または登録案内。
   final Widget child;
 
   const MedicationCardLayout({super.key, required this.time, required this.child});

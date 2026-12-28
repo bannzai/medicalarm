@@ -112,7 +112,7 @@ String _quantityMemoText(WidgetTester tester, {required int index}) {
   return tester.widget<EditableText>(editableText).controller.text;
 }
 
-// お薬登録フォームの服用スケジュール行の容量欄の入力・初期表示を検証する。
+// 薬登録フォームの服用スケジュール行の容量欄の入力・初期表示を検証する。
 // https://github.com/bannzai/medicalarm/issues/402
 void main() {
   testWidgets('容量を保存済みの薬を編集で開くと容量欄に保存済みの値が表示される', (WidgetTester tester) async {

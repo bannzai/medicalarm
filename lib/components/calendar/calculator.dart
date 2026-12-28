@@ -13,12 +13,6 @@ class WeekCalendarDateTimeRangeCalculator {
         end: DateTime(dateForMonth.year, dateForMonth.month, Weekday.values.length - _previousMonthDayCount()),
       );
     }
-    if (line == weeklineCount()) {
-      return DateTimeRange(
-        start: DateTime(dateForMonth.year, dateForMonth.month, Weekday.values.length * (line - 1) + 1 - _previousMonthDayCount()),
-        end: DateTime(dateForMonth.year, dateForMonth.month, _lastDay()),
-      );
-    }
     var beginDay = Weekday.values.length * (line - 1) - _previousMonthDayCount() + 1;
     var endDay = Weekday.values.length * line - _previousMonthDayCount();
     return DateTimeRange(

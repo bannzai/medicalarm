@@ -275,12 +275,12 @@ void main() {
       (await pumpWithScaffoldMessengerKey(
         tester,
         SwitchableClient(inMaintenanceWithButton).client,
-      )).currentState!.showSnackBar(const SnackBar(content: Text('お薬の時間です')));
+      )).currentState!.showSnackBar(const SnackBar(content: Text('薬の時間です')));
       await tester.pump();
 
       expect(tester.takeException(), isNull);
       expect(find.text('復旧までお待ちください'), findsOneWidget);
-      expect(find.text('お薬の時間です'), findsOneWidget);
+      expect(find.text('薬の時間です'), findsOneWidget);
     });
 
     testWidgets('状態を読み終わるまでの間に SnackBar を出しても例外にならず、SnackBar が画面に出る', (tester) async {
@@ -289,11 +289,11 @@ void main() {
         tester,
         MockClient((_) => pendingResponse.future),
         settle: false,
-      )).currentState!.showSnackBar(const SnackBar(content: Text('お薬の時間です')));
+      )).currentState!.showSnackBar(const SnackBar(content: Text('薬の時間です')));
       await tester.pump();
 
       expect(tester.takeException(), isNull);
-      expect(find.text('お薬の時間です'), findsOneWidget);
+      expect(find.text('薬の時間です'), findsOneWidget);
       pendingResponse.complete(http.Response.bytes(utf8.encode(jsonEncode(notInMaintenance)), 200));
       await tester.pumpAndSettle();
     });

@@ -63,7 +63,7 @@ class MedicineImageImportReviewSheet extends HookWidget {
   /// 画像から読み取った薬の候補。
   final List<MedicineImageImportCandidate> candidates;
 
-  /// 選択できる候補数の上限。お薬の登録数のプレミアム制限 (Medicine.maxCount) の残り枠。
+  /// 選択できる候補数の上限。薬の登録数のプレミアム制限 (Medicine.maxCount) の残り枠。
   final int maxSelectableCount;
 
   const MedicineImageImportReviewSheet({super.key, required this.candidates, required this.maxSelectableCount});

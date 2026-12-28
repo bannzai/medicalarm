@@ -25,7 +25,7 @@ appId: com.bannzai.medicalarm
     optional: true
 - tapOn:
     id: "onboarding_placeholder_delete_onboarding-19"
-- assertNotVisible: "お薬が未登録です"
+- assertNotVisible: "薬が未登録です"
 - stopApp
 - launchApp:
     clearState: false
@@ -35,7 +35,7 @@ appId: com.bannzai.medicalarm
     file: helpers/wait_for_launch_screen.yaml
     env:
       LAUNCH_TEXT: "設定.*"
-- assertNotVisible: "お薬が未登録です"
+- assertNotVisible: "薬が未登録です"
 - runFlow: helpers/open_settings_page.yaml
 - runFlow: helpers/open_local_notifications_page.yaml
 - assertNotVisible: "(?s).*900000001.*"

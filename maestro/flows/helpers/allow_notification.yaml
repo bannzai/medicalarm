@@ -51,7 +51,7 @@ appId: com.bannzai.medicalarm
 - runFlow:
     file: wait_for_launch_screen.yaml
     env:
-      LAUNCH_TEXT: "はじめる|設定.*|お薬が未登録です"
+      LAUNCH_TEXT: "はじめる|設定.*|薬が未登録です"
 - runFlow:
     when:
       visible: "はじめる"
