@@ -28,11 +28,13 @@ import 'package:medicalarm/provider/app_user.dart';
 import 'package:medicalarm/provider/diary.dart';
 import 'package:medicalarm/provider/medication_history.dart';
 import 'package:medicalarm/provider/medicine.dart';
+import 'package:medicalarm/provider/shared_preferences.dart';
 import 'package:medicalarm/provider/user_groups.dart';
 import 'package:medicalarm/utils/date_time/date_time_ext.dart';
 import 'package:medicalarm/utils/local_notification/client.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../support/app_links.dart';
 
 /// 画面が描く日付の基準。基準画像が実行日で変わらないように固定する。
@@ -133,9 +135,12 @@ void _snapshotTest({
       Intl.defaultLocale = locale.languageCode;
       addTearDown(() => Intl.defaultLocale = null);
 
+      SharedPreferences.setMockInitialValues({});
+      final sharedPreferences = await SharedPreferences.getInstance();
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            sharedPreferencesProvider.overrideWith((ref) => sharedPreferences),
             userDatabaseProvider.overrideWith((ref) => UserDatabase(userID: _userID)),
             currentGroupDatabaseProvider.overrideWith((ref) => GroupDatabase(groupID: 'snapshot-group')),
             appUserIDProvider.overrideWith((ref) => _userID),
