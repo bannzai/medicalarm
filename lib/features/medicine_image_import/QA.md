@@ -61,9 +61,8 @@ bash scripts/e2e/generate_medicines_from_image.sh
 
 <details><summary>動作確認スクショ</summary>
 
-**確認日: 2026-10-15**
-ローカル sim-boot（SIMSLIM_EXCEPT=store,photos）の iPhone シミュレータで確認
-<img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/2026/10/15/be17aca9-dd49-43d0-abed-ed9e6eb2d2e1-13_medicines_list.png" width="320" alt="お薬一覧の「お薬を追加」の下に「画像から登録」ボタンが表示されている">
+**確認日: 2026-12-28**
+widget のテスト `test/features/medications/add_medicine_button_test.dart` で、お薬一覧の「お薬を登録」を押すと 2 つの選択肢が出て、「画像から登録」を選ぶと画像選択ダイアログが開くことを確認した。
 
 </details>
 

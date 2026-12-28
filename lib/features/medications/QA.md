@@ -206,9 +206,8 @@ last_verified_at: 2026-10-16
 
 <details><summary>動作確認スクショ</summary>
 
-**確認日: 2026-10-15**
-プレミアム未加入で、一覧の上部に AdMob の広告 (Test mode) が表示された。
-<img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/2026/10/15/8d0d68de-fd86-44d6-aa03-7c00d31447a6-m01-home-cards.jpg" width="320">
+**確認日: 2026-12-28**
+widget のテスト `test/features/medications/add_medicine_button_test.dart` で、プレミアム未加入の時、仮カードが出ている間と読み込みが終わるまでは広告の部品が無く、薬を登録した後は出ることを確認した。
 
 </details>
 
@@ -248,9 +247,8 @@ last_verified_at: 2026-10-16
 
 <details><summary>動作確認スクショ</summary>
 
-**確認日: 2026-10-15**
-下部の「お薬を追加」をタップすると新規のお薬登録フォームが開いた。
-<img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/2026/10/15/677bb164-60d2-490a-872d-17b79a4118eb-mf09-new-defaults-validation.jpg" width="320">
+**確認日: 2026-12-28**
+E2E (iPhone SE 第 3 世代・iPhone 17 Pro Max) で、薬の登録後の画面下部のボタンが「お薬を登録」だけになることを画面で確認した。押した後の 2 つの選択肢と、選んだ後に開く画面は widget のテスト `test/features/medications/add_medicine_button_test.dart` で確認した。
 
 </details>
 
@@ -497,10 +495,8 @@ A の画面で B が記録した行に「13:36 服用済 · メンバーさん�
 
 <details><summary>動作確認スクショ</summary>
 
-**確認日: 2026-10-15**
-仮カードの「お薬を追加」から時刻入りのフォームへ進み、登録すると仮カードがすべて消えて実際の薬のカードになった。
-<img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/2026/10/15/26cef2f6-b5ad-45a9-bd5a-5463250c683e-mf01-form-prefilled.jpg" width="320">
-<img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/2026/10/15/f3ce287f-706d-4159-a8b9-ca62991f221c-ob14-registered.jpg" width="320">
+**確認日: 2026-12-28**
+E2E (iPhone SE 第 3 世代・iPhone 17 Pro Max) で、仮カードの「お薬を登録」から 2 つの選択肢が出て、手入力を選ぶと 08:00・19:00 が入ったフォームが開き、登録すると仮カードがすべて消えて実際の薬のカードになった。
 
 </details>
 

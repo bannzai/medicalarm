@@ -80,7 +80,6 @@ class MedicinesPageSection extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final primaryColor = Theme.of(context).colorScheme.primary;
 
     return Stack(
       children: [
@@ -106,10 +105,10 @@ class MedicinesPageSection extends HookConsumerWidget {
               children: [
                 Text(
                   medicine.name,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    color: primaryColor,
+                    color: TextColor.main,
                   ),
                 ),
                 const SizedBox(height: 4),

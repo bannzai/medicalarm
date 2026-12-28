@@ -20,7 +20,6 @@ class _AccountLinkSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final primaryColor = Theme.of(context).colorScheme.primary;
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 24.0),
@@ -30,7 +29,7 @@ class _AccountLinkSheet extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0),
-              child: Text(L.accountLink, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: primaryColor)),
+              child: Text(L.accountLink, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: TextColor.main)),
             ),
             const SizedBox(height: 8),
             Padding(

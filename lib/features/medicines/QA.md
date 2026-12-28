@@ -83,9 +83,8 @@ last_verified_at: 2026-10-16
 
 <details><summary>動作確認スクショ</summary>
 
-**確認日: 2026-10-15**
-お薬一覧の下部の「お薬を追加」をタップすると、空の新規お薬登録画面 (モーダル) が開いた。
-<img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/2026/10/15/fdff9733-855f-4377-a7d0-c92bdbb584af-med06-add-from-list.jpg" width="320">
+**確認日: 2026-12-28**
+widget のテスト `test/features/medications/add_medicine_button_test.dart` で、お薬一覧の「お薬を登録」を押すと 2 つの選択肢が出ることを確認した。手入力を選んだ先の空の新規お薬登録画面は、同じ処理を使う服薬画面のボタンで確認した。
 
 </details>
 

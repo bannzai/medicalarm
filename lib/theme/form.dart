@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:medicalarm/style/color.dart';
 
 class FormTheme extends StatelessWidget {
   final Widget child;
@@ -6,13 +7,11 @@ class FormTheme extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final primaryColor = Theme.of(context).colorScheme.primary;
-
     return Theme(
       data: Theme.of(context).copyWith(
         appBarTheme: AppBarTheme(
           backgroundColor: Colors.white,
-          iconTheme: IconThemeData(color: primaryColor),
+          iconTheme: const IconThemeData(color: TextColor.main),
           elevation: 1,
         ),
       ),
