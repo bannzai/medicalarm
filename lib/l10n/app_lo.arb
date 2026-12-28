@@ -1,7 +1,6 @@
 {
   "@@locale": "lo",
   "onboardingMedicationRegistrationTitle": "ລົງທະບຽນຢາຊະນິດທຳອິດຂອງທ່ານ",
-  "onboardingMedicationRegistrationBody": "ພວກເຮົາໄດ້ຈັດກຽມເວລາກິນຢາໄວ້ຊົ່ວຄາວ\nທ່ານສາມາດປ່ຽນໃຫ້ກົງກັບຢາຂອງທ່ານໄດ້",
   "onboardingMedicationLater": "ພາຍຫຼັງ",
   "onboardingMedicationPlaceholderTitle": "ບໍ່ມີຢາທີ່ລົງທະບຽນ",
   "onboardingMedicationPlaceholderBody": "ເຮົາຈະແຈ້ງເຕືອນໃຫ້ທ່ານລົງບັນທຶກຢາໃນເວລານີ້",

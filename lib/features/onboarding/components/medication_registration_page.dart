@@ -9,9 +9,9 @@ import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
 
-/// 回答で用意した仮の時刻を見せ、最初のお薬の登録へ案内する。
+/// 登録できる飲み方の例を見せ、最初の薬の登録へ案内する。
 class OnboardingMedicationRegistrationPage extends HookConsumerWidget {
-  /// 回答から作った保存済みプランの時刻。
+  /// 回答から作った保存済みプランの時刻。この画面には出さず、登録フォームの初期値に使う。
   final List<MedicationSchedule> schedules;
 
   const OnboardingMedicationRegistrationPage({super.key, required this.schedules});
@@ -27,7 +27,8 @@ class OnboardingMedicationRegistrationPage extends HookConsumerWidget {
         backgroundColor: AppColors.background,
         body: OnboardingStepLayout(
           title: L.onboardingMedicationRegistrationTitle,
-          subtitle: L.onboardingMedicationRegistrationBody,
+          subtitle: L.onboardingMedicationExampleBody,
+          isBottomAttachedToContent: true,
           bottom: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
@@ -65,26 +66,85 @@ class OnboardingMedicationRegistrationPage extends HookConsumerWidget {
               ),
             ],
           ),
-          child: OnboardingCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Icon(Icons.alarm, color: Theme.of(context).colorScheme.primary, size: 48),
-                const SizedBox(height: 16),
-                for (final schedule in schedules)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: Text(
-                      schedule.toTimeString(),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-                    ),
-                  ),
-                const SizedBox(height: 16),
-                Text(L.onboardingMedicationPlaceholderBody, textAlign: TextAlign.center),
-              ],
-            ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              OnboardingMedicationExampleCard(
+                icon: Icons.child_care,
+                doseReceiverName: L.onboardingMedicationExampleChild,
+                times: const ['8:00', '19:00'],
+                dosage: L.onboardingMedicationExampleChildDosage,
+              ),
+              const SizedBox(height: 16),
+              OnboardingMedicationExampleCard(
+                icon: Icons.person_outline,
+                doseReceiverName: L.onboardingCareTargetSelf,
+                times: const ['20:00'],
+                dosage: L.onboardingMedicationExampleSelfDosage,
+              ),
+              const SizedBox(height: 16),
+              OnboardingMedicationExampleCard(
+                icon: Icons.elderly,
+                doseReceiverName: L.onboardingMedicationExampleParent,
+                times: const ['8:00', '12:00', '19:00'],
+                dosage: L.onboardingMedicationExampleParentDosage,
+              ),
+            ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 登録できる飲み方の例 1 件を見せるカード。見本のため、押しても何も起きない。
+class OnboardingMedicationExampleCard extends StatelessWidget {
+  /// 飲む人を表すアイコン。
+  final IconData icon;
+
+  /// 飲む人の呼び名。
+  final String doseReceiverName;
+
+  /// 飲む時刻の表示。
+  final List<String> times;
+
+  /// 1 日に飲む回数と、1 回に飲む量。
+  final String dosage;
+
+  const OnboardingMedicationExampleCard({
+    super.key,
+    required this.icon,
+    required this.doseReceiverName,
+    required this.times,
+    required this.dosage,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return MergeSemantics(
+      child: OnboardingCard(
+        child: Row(
+          children: [
+            Icon(icon, color: Theme.of(context).colorScheme.primary, size: 32),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(doseReceiverName, style: const TextStyle(fontSize: 15)),
+                  const SizedBox(height: 4),
+                  Wrap(
+                    spacing: 16,
+                    children: [
+                      for (final time in times) Text(time, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(dosage, style: const TextStyle(fontSize: 15)),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -34,6 +34,7 @@ class OnboardingQuestionStep<T extends Enum> extends StatelessWidget {
     final primaryColor = Theme.of(context).colorScheme.primary;
 
     return OnboardingStepLayout(
+      isBottomAttachedToContent: false,
       title: title,
       subtitle: subtitle,
       bottom: null,
