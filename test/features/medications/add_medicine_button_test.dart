@@ -210,6 +210,7 @@ void _expectImporting(WidgetTester tester, {required Finder buttons, required in
 
 /// 薬を登録する入口が 1 つのボタンにまとまり、押した後に手入力か画像かを選べることを検証する。
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   setupFirebaseCoreMocks();
   // 画像の読み取りが参照する Cloud Functions のインスタンスを作れるようにする
   setUpAll(Firebase.initializeApp);
