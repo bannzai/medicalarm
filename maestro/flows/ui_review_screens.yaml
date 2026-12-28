@@ -30,26 +30,32 @@ appId: com.bannzai.medicalarm
       CLOSE_TEXT: "保存"
 # 服用間隔の注意のダイアログを出すため、最低服用間隔を設定する。ピッカーの数字は選択の要素として取れないため、
 # 0 の位置からゆっくり上へ動かして 1 時間以上にする。値は決め打ちせず、「なし」でなくなったことだけを確かめる
-- runFlow:
-    file: helpers/tap_until_visible.yaml
-    env:
-      TAP_TEXT: "(?s)服用間隔.*"
-      NEXT_TEXT: "キャンセル"
-      NEXT_TIMEOUT: "15000"
-- swipe:
-    start: "50%,83%"
-    end: "50%,68%"
-    duration: 1500
-- runFlow:
-    file: helpers/close_until_hidden.yaml
-    env:
-      PAGE_TEXT: "キャンセル"
-      CLOSE_TEXT: "完了"
-- assertVisible: "(?s)服用間隔.*[0-9]+時間以上.*"
+# ピッカーを開いた後に出たポップアップが swipe を受け取ると「なし」のままになるため、開くところからやり直す
+- retry:
+    maxRetries: 3
+    commands:
+      - runFlow:
+          file: helpers/tap_until_visible.yaml
+          env:
+            TAP_TEXT: "(?s)服用間隔.*"
+            NEXT_TEXT: "キャンセル"
+            NEXT_TIMEOUT: "15000"
+      - runFlow: helpers/dismiss_ad_validator.yaml
+      - swipe:
+          start: "50%,83%"
+          end: "50%,68%"
+          duration: 1500
+      - runFlow:
+          file: helpers/close_until_hidden.yaml
+          env:
+            PAGE_TEXT: "キャンセル"
+            CLOSE_TEXT: "完了"
+      - assertVisible: "(?s)服用間隔.*[0-9]+時間以上.*"
 # 時刻ごとの歯車のボタンには文言も識別子も無いため、フォームを開いた直後のスクロール位置での 08:00 の行の歯車の座標を押す
 - retry:
     maxRetries: 3
     commands:
+      - runFlow: helpers/dismiss_ad_validator.yaml
       - runFlow:
           when:
             visible: "お薬登録画面"

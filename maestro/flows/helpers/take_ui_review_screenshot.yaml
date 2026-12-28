@@ -5,8 +5,13 @@
 # helpers/ 配下は `maestro test maestro/flows` の実行対象に含まれない (allow_notification.yaml の先頭コメントを参照)。
 appId: com.bannzai.medicalarm
 ---
-- runFlow: dismiss_ad_validator.yaml
-# 待ちの 3000ms は上限。カーソルの点滅のように止まらない動きがある画面では、上限まで待ってから撮る
-- waitForAnimationToEnd:
-    timeout: 3000
-- takeScreenshot: tmp/ui-review/${SCREEN_ID}
+# ポップアップは待っている間にも出るため、撮る直前に無いことを確かめ、出ていれば閉じるところからやり直す
+- retry:
+    maxRetries: 3
+    commands:
+      - runFlow: dismiss_ad_validator.yaml
+      # 待ちの 3000ms は上限。カーソルの点滅のように止まらない動きがある画面では、上限まで待ってから撮る
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - assertNotVisible: "AdMob native ad validator"
+      - takeScreenshot: tmp/ui-review/${SCREEN_ID}
