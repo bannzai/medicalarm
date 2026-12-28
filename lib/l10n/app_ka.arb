@@ -1,7 +1,12 @@
 {
   "@@locale": "ka",
   "onboardingMedicationRegistrationTitle": "დაარეგისტრირეთ თქვენი პირველი მედიკამენტი",
-  "onboardingMedicationRegistrationBody": "წამლების მიღების დროები დროებით მოვამზადეთ\nშეგიძლიათ შეცვალოთ ისინი თქვენი წამლების შესაბამისად",
+  "onboardingMedicationExampleBody": "წამლის მიღების წესების მაგალითები, რომელთა დამატებაც შეგიძლიათ",
+  "onboardingMedicationExampleChild": "შვილი",
+  "onboardingMedicationExampleChildDosage": "დღეში 2-ჯერ, თითო ჯერზე 1 ტაბლეტი",
+  "onboardingMedicationExampleSelfDosage": "დღეში ერთხელ, თითო მიღებაზე 3 ტაბლეტი",
+  "onboardingMedicationExampleParent": "მშობელი",
+  "onboardingMedicationExampleParentDosage": "დღეში 3-ჯერ, ყოველ ჯერზე 1 პაკეტი ფხვნილისებრი წამალი",
   "onboardingMedicationLater": "მოგვიანებით",
   "onboardingMedicationPlaceholderTitle": "მედიკამენტები რეგისტრირებული არ არის",
   "onboardingMedicationPlaceholderBody": "ამ დროს შეგატყობინებთ, რომ დაარეგისტრიროთ თქვენი წამალი",

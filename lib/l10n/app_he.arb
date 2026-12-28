@@ -1,7 +1,12 @@
 {
   "@@locale": "he",
   "onboardingMedicationRegistrationTitle": "רשמו את התרופה הראשונה שלכם",
-  "onboardingMedicationRegistrationBody": "הגדרנו את זמני נטילת התרופות באופן זמני\nאפשר לשנות אותם בהתאם לתרופות שלך",
+  "onboardingMedicationExampleBody": "דוגמאות לאופני נטילת תרופות שאפשר להוסיף",
+  "onboardingMedicationExampleChild": "הילד או הילדה שלי",
+  "onboardingMedicationExampleChildDosage": "פעמיים ביום, טבליה אחת בכל פעם",
+  "onboardingMedicationExampleSelfDosage": "פעם ביום, 3 טבליות בכל נטילה",
+  "onboardingMedicationExampleParent": "הורה",
+  "onboardingMedicationExampleParentDosage": "3 פעמים ביום, שקית אחת של תרופה באבקה בכל פעם",
   "onboardingMedicationLater": "מאוחר יותר",
   "onboardingMedicationPlaceholderTitle": "לא נרשמו תרופות",
   "onboardingMedicationPlaceholderBody": "נזכיר לך לרשום את התרופה שלך בשעה זו",

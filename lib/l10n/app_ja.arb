@@ -1,9 +1,29 @@
 {
   "@@locale": "ja",
   "onboardingMedicationRegistrationTitle": "最初のお薬を登録しましょう",
-  "onboardingMedicationRegistrationBody": "服用時刻を仮に用意しました\nお薬に合わせて変更できます",
-  "@onboardingMedicationRegistrationBody": {
-    "description": "オンボーディングの回答から服用時刻を仮に作ってあることを伝え、お薬に合わせて変えられると案内する説明文。「仮に用意した」は、アプリが下書きとして先に作った状態を指す"
+  "onboardingMedicationExampleBody": "登録できる飲み方の例です",
+  "@onboardingMedicationExampleBody": {
+    "description": "最初の薬の登録を勧める画面の説明文。下に並ぶカードが、このアプリに登録できる薬の飲み方の見本だと伝える"
+  },
+  "onboardingMedicationExampleChild": "子供",
+  "@onboardingMedicationExampleChild": {
+    "description": "飲み方の例のカードの見出し。薬を飲む人が利用者の子供であることを表す。onboardingCareTargetSelf (自分) と同じ並びに出すため、同じ言い回しにそろえる"
+  },
+  "onboardingMedicationExampleChildDosage": "1日2回、1回に1錠",
+  "@onboardingMedicationExampleChildDosage": {
+    "description": "飲み方の例のカードで、1日に飲む回数と1回に飲む錠剤の数を表す"
+  },
+  "onboardingMedicationExampleSelfDosage": "1日1回、1回に3錠",
+  "@onboardingMedicationExampleSelfDosage": {
+    "description": "飲み方の例のカードで、1日に飲む回数と1回に飲む錠剤の数を表す"
+  },
+  "onboardingMedicationExampleParent": "親",
+  "@onboardingMedicationExampleParent": {
+    "description": "飲み方の例のカードの見出し。薬を飲む人が利用者の親 (高齢の父か母) であることを表す。onboardingCareTargetSelf (自分) と同じ並びに出すため、同じ言い回しにそろえる"
+  },
+  "onboardingMedicationExampleParentDosage": "1日3回、1回に粉薬1包",
+  "@onboardingMedicationExampleParentDosage": {
+    "description": "飲み方の例のカードで、1日に飲む回数と1回に飲む粉薬の袋の数を表す"
   },
   "onboardingMedicationLater": "あとで",
   "@onboardingMedicationLater": {

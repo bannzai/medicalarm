@@ -1,7 +1,12 @@
 {
   "@@locale": "or",
   "onboardingMedicationRegistrationTitle": "ଆପଣଙ୍କର ପ୍ରଥମ ଔଷଧ ପଞ୍ଜୀକରଣ କରନ୍ତୁ",
-  "onboardingMedicationRegistrationBody": "ଔଷଧ ସେବନ ସମୟଗୁଡ଼ିକୁ ଅସ୍ଥାୟୀ ଭାବେ ପ୍ରସ୍ତୁତ କରିଛୁ\nଆପଣ ନିଜ ଔଷଧ ଅନୁଯାୟୀ ସେଗୁଡ଼ିକୁ ବଦଳାଇପାରିବେ",
+  "onboardingMedicationExampleBody": "ଆପଣ ଯୋଡ଼ିପାରିବା ଔଷଧ ସେବନ ପଦ୍ଧତିର ଉଦାହରଣ",
+  "onboardingMedicationExampleChild": "ସନ୍ତାନ",
+  "onboardingMedicationExampleChildDosage": "ଦିନକୁ ୨ ଥର, ପ୍ରତିଥର ୧ଟି ବଟିକା",
+  "onboardingMedicationExampleSelfDosage": "ଦିନକୁ ଥରେ, ପ୍ରତିଥର ୩ଟି ବଟିକା",
+  "onboardingMedicationExampleParent": "ବାପା କିମ୍ବା ମାଆ",
+  "onboardingMedicationExampleParentDosage": "ଦିନକୁ ୩ ଥର, ପ୍ରତିଥର ୧ ପ୍ୟାକେଟ୍ ଗୁଣ୍ଡ ଔଷଧ",
   "onboardingMedicationLater": "ପରେ",
   "onboardingMedicationPlaceholderTitle": "କୌଣସି ଔଷଧ ପଞ୍ଜୀକୃତ ହୋଇନାହିଁ",
   "onboardingMedicationPlaceholderBody": "ଏହି ସମୟରେ ଔଷଧ ପଞ୍ଜୀକରଣ କରିବାକୁ ଆପଣଙ୍କୁ ଜଣାଇବୁ",

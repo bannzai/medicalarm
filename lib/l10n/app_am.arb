@@ -1,7 +1,12 @@
 {
   "@@locale": "am",
   "onboardingMedicationRegistrationTitle": "የመጀመሪያውን መድኃኒትዎን ይመዝግቡ",
-  "onboardingMedicationRegistrationBody": "የመድኃኒት መውሰጃ ሰዓቶችን በጊዜያዊነት አዘጋጅተናል\nእንደ መድኃኒቶችዎ መሠረት መቀየር ይችላሉ",
+  "onboardingMedicationExampleBody": "መመዝገብ የሚችሉት የመድኃኒት አወሳሰድ ምሳሌዎች ናቸው",
+  "onboardingMedicationExampleChild": "ልጅ",
+  "onboardingMedicationExampleChildDosage": "በቀን 2 ጊዜ፣ በእያንዳንዱ ጊዜ 1 እንክብል",
+  "onboardingMedicationExampleSelfDosage": "በቀን አንድ ጊዜ፣ በእያንዳንዱ ጊዜ 3 እንክብሎች",
+  "onboardingMedicationExampleParent": "ወላጅ",
+  "onboardingMedicationExampleParentDosage": "በቀን 3 ጊዜ፣ በእያንዳንዱ ጊዜ 1 ፓኬት የዱቄት መድኃኒት",
   "onboardingMedicationLater": "በኋላ",
   "onboardingMedicationPlaceholderTitle": "ምንም መድኃኒት አልተመዘገበም",
   "onboardingMedicationPlaceholderBody": "በዚህ ሰዓት መድኃኒትዎን እንዲመዘግቡ እናሳውቅዎታለን",

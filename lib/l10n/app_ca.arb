@@ -1,7 +1,12 @@
 {
   "@@locale": "ca",
   "onboardingMedicationRegistrationTitle": "Registra el teu primer medicament",
-  "onboardingMedicationRegistrationBody": "Hem preparat provisionalment les hores de presa dels medicaments\nPots canviar-les segons la teva medicació",
+  "onboardingMedicationExampleBody": "Exemples de pautes de medicació que pots afegir",
+  "onboardingMedicationExampleChild": "Fill o filla",
+  "onboardingMedicationExampleChildDosage": "2 cops al dia, 1 comprimit cada vegada",
+  "onboardingMedicationExampleSelfDosage": "Un cop al dia, 3 comprimits per presa",
+  "onboardingMedicationExampleParent": "Pare o mare",
+  "onboardingMedicationExampleParentDosage": "3 cops al dia, 1 sobre de medicament en pols cada vegada",
   "onboardingMedicationLater": "Més tard",
   "onboardingMedicationPlaceholderTitle": "No hi ha cap medicament registrat",
   "onboardingMedicationPlaceholderBody": "En aquesta hora t’avisarem perquè registris la medicació",

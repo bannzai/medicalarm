@@ -1,7 +1,12 @@
 {
   "@@locale": "fr",
   "onboardingMedicationRegistrationTitle": "Enregistrez votre premier médicament",
-  "onboardingMedicationRegistrationBody": "Nous avons configuré provisoirement les heures de prise des médicaments\nVous pouvez les modifier selon vos médicaments",
+  "onboardingMedicationExampleBody": "Exemples de prises de médicaments que vous pouvez ajouter",
+  "onboardingMedicationExampleChild": "Enfant",
+  "onboardingMedicationExampleChildDosage": "2 fois par jour, 1 comprimé à chaque fois",
+  "onboardingMedicationExampleSelfDosage": "Une fois par jour, 3 comprimés par prise",
+  "onboardingMedicationExampleParent": "Parent",
+  "onboardingMedicationExampleParentDosage": "3 fois par jour, 1 sachet de médicament en poudre à chaque prise",
   "onboardingMedicationLater": "Plus tard",
   "onboardingMedicationPlaceholderTitle": "Aucun médicament enregistré",
   "onboardingMedicationPlaceholderBody": "Nous vous rappellerons d’enregistrer votre médicament à cette heure",

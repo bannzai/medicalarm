@@ -1,7 +1,12 @@
 {
   "@@locale": "ko",
   "onboardingMedicationRegistrationTitle": "첫 번째 약을 등록해 보세요",
-  "onboardingMedicationRegistrationBody": "약 복용 시간을 임시로 설정했어요\n복용 중인 약에 맞게 변경할 수 있어요",
+  "onboardingMedicationExampleBody": "등록할 수 있는 복용 방법의 예시입니다",
+  "onboardingMedicationExampleChild": "자녀",
+  "onboardingMedicationExampleChildDosage": "하루 2회, 1회 1정",
+  "onboardingMedicationExampleSelfDosage": "하루 1회, 1회 3정",
+  "onboardingMedicationExampleParent": "부모님",
+  "onboardingMedicationExampleParentDosage": "하루 3회, 1회에 가루약 1포",
   "onboardingMedicationLater": "나중에",
   "onboardingMedicationPlaceholderTitle": "등록된 약이 없습니다",
   "onboardingMedicationPlaceholderBody": "이 시간에 복약을 등록하라고 알려드려요",

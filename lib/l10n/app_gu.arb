@@ -1,7 +1,12 @@
 {
   "@@locale": "gu",
   "onboardingMedicationRegistrationTitle": "તમારી પ્રથમ દવા રજીસ્ટર કરો",
-  "onboardingMedicationRegistrationBody": "દવા લેવાના સમય અમે અસ્થાયી રીતે તૈયાર કર્યા છે\nતમે તમારી દવા મુજબ તેમાં ફેરફાર કરી શકો છો",
+  "onboardingMedicationExampleBody": "તમે ઉમેરી શકો તેવી દવા લેવાની રીતોનાં ઉદાહરણો",
+  "onboardingMedicationExampleChild": "બાળક",
+  "onboardingMedicationExampleChildDosage": "દિવસમાં ૨ વાર, દર વખતે ૧ ગોળી",
+  "onboardingMedicationExampleSelfDosage": "દિવસમાં એક વાર, દરેક વખતે ૩ ગોળીઓ",
+  "onboardingMedicationExampleParent": "માતા કે પિતા",
+  "onboardingMedicationExampleParentDosage": "દિવસમાં ૩ વાર, દર વખતે પાઉડર દવાની ૧ પડીકી",
   "onboardingMedicationLater": "પછી",
   "onboardingMedicationPlaceholderTitle": "કોઈ દવા નોંધાયેલ નથી",
   "onboardingMedicationPlaceholderBody": "આ સમયે તમારી દવા નોંધવા માટે તમને સૂચિત કરવામાં આવશે",

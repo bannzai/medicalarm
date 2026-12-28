@@ -1,7 +1,12 @@
 {
   "@@locale": "id",
   "onboardingMedicationRegistrationTitle": "Daftarkan obat pertama Anda",
-  "onboardingMedicationRegistrationBody": "Kami telah menyiapkan jadwal minum obat untuk sementara\nAnda dapat mengubahnya sesuai dengan obat Anda",
+  "onboardingMedicationExampleBody": "Contoh jadwal minum obat yang dapat Anda tambahkan",
+  "onboardingMedicationExampleChild": "Anak",
+  "onboardingMedicationExampleChildDosage": "2 kali sehari, 1 tablet setiap kali",
+  "onboardingMedicationExampleSelfDosage": "Sekali sehari, 3 tablet setiap kali minum",
+  "onboardingMedicationExampleParent": "Orang tua",
+  "onboardingMedicationExampleParentDosage": "3 kali sehari, 1 bungkus obat bubuk setiap kali minum",
   "onboardingMedicationLater": "Nanti",
   "onboardingMedicationPlaceholderTitle": "Belum ada obat yang terdaftar",
   "onboardingMedicationPlaceholderBody": "Kami akan mengingatkan Anda untuk mencatat obat pada waktu ini",

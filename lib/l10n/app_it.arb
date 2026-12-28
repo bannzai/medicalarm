@@ -1,7 +1,12 @@
 {
   "@@locale": "it",
   "onboardingMedicationRegistrationTitle": "Registra il tuo primo farmaco",
-  "onboardingMedicationRegistrationBody": "Abbiamo impostato provvisoriamente gli orari di assunzione dei farmaci\nPuoi modificarli in base ai tuoi farmaci",
+  "onboardingMedicationExampleBody": "Esempi di modalità di assunzione dei farmaci che puoi aggiungere",
+  "onboardingMedicationExampleChild": "Figlio o figlia",
+  "onboardingMedicationExampleChildDosage": "2 volte al giorno, 1 compressa per volta",
+  "onboardingMedicationExampleSelfDosage": "Una volta al giorno, 3 compresse per dose",
+  "onboardingMedicationExampleParent": "Genitore",
+  "onboardingMedicationExampleParentDosage": "3 volte al giorno, 1 bustina di medicinale in polvere per volta",
   "onboardingMedicationLater": "Più tardi",
   "onboardingMedicationPlaceholderTitle": "Nessun farmaco registrato",
   "onboardingMedicationPlaceholderBody": "Ti ricorderemo di registrare il farmaco a quest’ora",

@@ -1,7 +1,12 @@
 {
   "@@locale": "mn",
   "onboardingMedicationRegistrationTitle": "Анхны эмээ бүртгүүлээрэй",
-  "onboardingMedicationRegistrationBody": "Эм уух цагийг түр тохирууллаа\nТа эмэндээ тохируулан өөрчилж болно",
+  "onboardingMedicationExampleBody": "Нэмж болох эм уух хуваарийн жишээнүүд",
+  "onboardingMedicationExampleChild": "Хүүхэд",
+  "onboardingMedicationExampleChildDosage": "Өдөрт 2 удаа, нэг удаад 1 шахмал",
+  "onboardingMedicationExampleSelfDosage": "Өдөрт 1 удаа, нэг удаад 3 шахмал",
+  "onboardingMedicationExampleParent": "Эцэг эх",
+  "onboardingMedicationExampleParentDosage": "Өдөрт 3 удаа, нэг удаад 1 уут нунтаг эм",
   "onboardingMedicationLater": "Дараа",
   "onboardingMedicationPlaceholderTitle": "Бүртгэгдсэн эм байхгүй байна",
   "onboardingMedicationPlaceholderBody": "Энэ цагт эмээ бүртгэхийг танд сануулна",

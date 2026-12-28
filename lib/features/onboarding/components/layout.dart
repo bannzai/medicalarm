@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:medicalarm/style/color.dart';
 
-/// オンボーディング各画面の共通レイアウト。本文はスクロール可能にし、主ボタンは下部に固定する
+/// オンボーディング各画面の共通レイアウト。本文はスクロール可能にし、主ボタンは本文と一緒にスクロールさせず常に見せる
 class OnboardingStepLayout extends StatelessWidget {
   final String title;
   final String? subtitle;
   final Widget child;
   final Widget? bottom;
+
+  /// true は、本文が画面より短い時に [bottom] を本文のすぐ下へ置く。false は [bottom] を常に画面の下端に置く
+  final bool isBottomAttachedToContent;
 
   const OnboardingStepLayout({
     super.key,
@@ -14,6 +17,7 @@ class OnboardingStepLayout extends StatelessWidget {
     required this.subtitle,
     required this.child,
     required this.bottom,
+    required this.isBottomAttachedToContent,
   });
 
   @override
@@ -24,7 +28,8 @@ class OnboardingStepLayout extends StatelessWidget {
     return SafeArea(
       child: Column(
         children: [
-          Expanded(
+          Flexible(
+            fit: isBottomAttachedToContent ? FlexFit.loose : FlexFit.tight,
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
               child: Column(
