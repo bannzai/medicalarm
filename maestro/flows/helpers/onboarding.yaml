@@ -45,6 +45,7 @@ appId: com.bannzai.medicalarm
       TAP_TEXT: "プランを始める"
       NEXT_TEXT: ".*料金プランを表示できません.*"
       NEXT_TIMEOUT: "10000"
+- takeScreenshot: tmp/onboarding-premium-sheet-debug
 # 左上の閉じるボタン (CloseButton のツールチップ「閉じる」) で閉じると、薬登録の案内の画面が出る。
 # 待ちの 15000ms は変更前に案内の画面を待っていた値
 - runFlow:
