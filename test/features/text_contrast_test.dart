@@ -391,7 +391,7 @@ void main() {
       // OnboardingPage と同じ背景の上に置く
       home: const Scaffold(
         backgroundColor: AppColors.background,
-        body: OnboardingStepLayout(title: '見出し', subtitle: null, bottom: null, child: SizedBox.shrink()),
+        body: OnboardingStepLayout(title: '見出し', subtitle: null, bottom: null, isBottomAttachedToContent: false, child: SizedBox.shrink()),
       ),
     );
 
