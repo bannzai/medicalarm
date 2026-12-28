@@ -21,7 +21,8 @@ import 'package:medicalarm/provider/medicine.dart';
 import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/utils/local_notification/client.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
-import 'package:purchases_flutter/purchases_flutter.dart';
+
+import '../../support/customer_info.dart';
 
 /// ローカル通知プラグインに触れないテスト用の RegisterReminderLocalNotification。
 class _FakeRegisterReminderLocalNotification extends RegisterReminderLocalNotification {
@@ -49,21 +50,6 @@ const _screenWidth = 390.0;
 
 /// ステータスバーの高さ。iPhone 13 / 14 に合わせた
 const _statusBarHeight = 47.0;
-
-/// プレミアムではない利用者の CustomerInfo。服用スケジュールの上限が 2 つになる
-CustomerInfo _freeCustomerInfo() {
-  return CustomerInfo.fromJson({
-    'entitlements': {'all': <String, dynamic>{}, 'active': <String, dynamic>{}, 'verification': 'FAILED'},
-    'allPurchaseDates': <String, dynamic>{},
-    'activeSubscriptions': <String>[],
-    'allPurchasedProductIdentifiers': <String>[],
-    'nonSubscriptionTransactions': <dynamic>[],
-    'firstSeen': '2026-01-01T00:00:00Z',
-    'originalAppUserId': 'test_user',
-    'allExpirationDates': <String, dynamic>{},
-    'requestDate': '2026-01-01T00:00:00Z',
-  });
-}
 
 /// [count] 件の服用スケジュール。
 List<MedicationSchedule> _schedules({required int count}) {
@@ -103,6 +89,7 @@ Future<_FakeMedicineDelete> _openMedicineForm(
   List<MedicationSchedule> initialSchedules = const [],
   // iPhone 13 / 14 の高さ。スクロールの要否に関係しないテストでも利用者の画面と同じ大きさで描く
   double height = 844,
+  // 端末の文字サイズの既定 (拡大なし)
   double textScaleFactor = 1.0,
 }) async {
   tester.platformDispatcher.textScaleFactorTestValue = textScaleFactor;
@@ -121,7 +108,7 @@ Future<_FakeMedicineDelete> _openMedicineForm(
         currentGroupDatabaseProvider.overrideWith((ref) => GroupDatabase(groupID: 'test-group')),
         appUserIDProvider.overrideWith((ref) => 'test-user'),
         activeMedicinesProvider.overrideWith((ref) => Stream.value([if (medicine != null) medicine])),
-        customerInfoProvider.overrideWith((ref) => Stream.value(_freeCustomerInfo())),
+        customerInfoProvider.overrideWith((ref) => Stream.value(freeCustomerInfo())),
         medicineDeleteProvider.overrideWith((ref) => medicineDelete),
         registerReminderLocalNotificationProvider.overrideWith((ref) => _FakeRegisterReminderLocalNotification(ref)),
       ],

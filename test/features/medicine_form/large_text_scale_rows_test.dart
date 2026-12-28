@@ -245,4 +245,25 @@ void main() {
       expect(valueRect.center.dy, moreOrLessEquals(chevronRect.center.dy, epsilon: 1));
     });
   });
+
+  // 値の訳が最も長いアイスランド語で確かめる。値が先に幅を取ると、ラベルと説明文が 1 文字ずつ縦に並ぶ
+  testWidgets('服用間隔の値が長い言語でも、値は幅 140 以内で折り返しラベルの幅が残る', (WidgetTester tester) async {
+    L = lookupAppLocalizations(const Locale('is'));
+    addTearDown(() => L = lookupAppLocalizations(const Locale('ja')));
+    await _pump(
+      tester,
+      width: _scheduleRowSurfaceWidth,
+      textScaleFactor: 1.0,
+      child: MedicationIntervalTile(minimumDoseIntervalHours: ValueNotifier(8)),
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(tester.getSize(find.text(L.minimumDoseIntervalHoursFormat(8))).width, lessThanOrEqualTo(140));
+    expect(lineTexts(tester, text: L.minimumDoseIntervalHoursFormat(8)).length, greaterThan(1));
+    // 画面の幅から、行の左右の余白・値の上限・値と矢印の間隔・矢印を除いた幅がラベルの列に残る
+    expect(
+      tester.getTopLeft(find.text(L.minimumDoseIntervalHoursFormat(8))).dx - tester.getTopLeft(find.text(L.minimumDoseInterval)).dx,
+      greaterThan(140),
+    );
+  });
 }

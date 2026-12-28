@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:medicalarm/features/localization/l.dart';
-import 'package:medicalarm/style/color.dart';
+import 'package:medicalarm/features/medicine_form/components/required_message.dart';
 
 class MedicineFormNameTextField extends StatelessWidget {
   const MedicineFormNameTextField({
@@ -30,7 +30,7 @@ class MedicineFormNameTextField extends StatelessWidget {
           floatingLabelBehavior: FloatingLabelBehavior.always,
           hintText: L.medicineNameExample,
           // errorText は枠と入力位置の印も赤くするため使わず、赤を案内の文だけにする
-          helper: name.value.isEmpty ? Text(L.medicineNameRequired, style: const TextStyle(color: TextColor.danger, fontSize: 12)) : null,
+          helper: name.value.isEmpty ? MedicineFormRequiredMessage(message: L.medicineNameRequired) : null,
         ),
       ),
     );

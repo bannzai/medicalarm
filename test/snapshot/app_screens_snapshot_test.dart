@@ -34,6 +34,7 @@ import 'package:medicalarm/utils/local_notification/client.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import '../support/app_links.dart';
+import '../support/customer_info.dart';
 
 /// 画面が描く日付の基準。基準画像が実行日で変わらないように固定する。
 /// 週カレンダーが月をまたがず、月カレンダーの週の行が埋まる日付として 2026-01-15 (木) を使う
@@ -94,7 +95,7 @@ void main() {
       name: 'medicine_form_schedule_limit',
       locale: locale,
       height: _medicineFormHeight,
-      customerInfo: _freeCustomerInfo,
+      customerInfo: freeCustomerInfo,
       screen: () => MedicineFormPage(medicine: _medicines().first),
     );
   }
@@ -297,21 +298,6 @@ MedicationHistory _takenMedicationHistory() {
 /// カレンダーの日付タイルの日記の印を写すための日記。基準の日付の 2 日前は同じ週・同じ月に入る。
 Diary _diary() {
   return Diary(id: 'diary-1', userID: _userID, memo: '', diaryDate: DateTime(2026, 1, 13));
-}
-
-/// 無料会員の CustomerInfo。
-CustomerInfo _freeCustomerInfo() {
-  return CustomerInfo.fromJson({
-    'entitlements': {'all': <String, dynamic>{}, 'active': <String, dynamic>{}, 'verification': 'NOT_REQUESTED'},
-    'allPurchaseDates': <String, dynamic>{},
-    'activeSubscriptions': const <String>[],
-    'allPurchasedProductIdentifiers': const <String>[],
-    'nonSubscriptionTransactions': const <dynamic>[],
-    'firstSeen': '2026-01-01T00:00:00Z',
-    'originalAppUserId': _userID,
-    'allExpirationDates': <String, dynamic>{},
-    'requestDate': '2026-01-01T00:00:00Z',
-  });
 }
 
 /// プレミアム会員の CustomerInfo。無料会員の広告 (AdMob) はプラットフォームのビューで snapshot に写らないため、広告が出ない状態にする。

@@ -133,6 +133,7 @@ class MedicineFormPage extends HookConsumerWidget {
                                   }
                                 }
                               },
+                              // テーマの 16 では長い言語で見出しがほとんど残らないため、Material のボタンの文字の既定 (labelLarge) の 14 にする
                               child: Text(L.deleteMedicine, style: const TextStyle(fontSize: 14)),
                             ),
                           ),
