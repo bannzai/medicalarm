@@ -6,7 +6,7 @@ abstract class AppColors {
   // 白文字を載せる塗り面のためのブランド色 (#287)。primary(#EE817B) は白とのコントラスト比 2.60:1 で
   // WCAG AA の通常文字 4.5:1 に届かないため、白文字が載る面だけこの色に差し替える。
   // primary と同じ色相のまま彩度を落として暗くしたコーラルで、白とのコントラスト比 4.88:1。
-  // primary はアイコン・見出し・タブ等のアクセントとアプリアイコンとの整合のため据え置く
+  // primary は飾りのアイコン・枠線・進み具合の表示等のアクセントとアプリアイコンとの整合のため据え置く。文字と押せるアイコンには TextColor.main を使う (#695)
   // 用途: 白文字を載せるブランド面(AppBar・ElevatedButton・FAB・カレンダーの選択円・バナー等)
   static const Color primaryFilled = Color(0xFFBA4F49);
   // 画面がピンク一色になるのを避けるためのアクセントカラー (#265)。上記パレットにはピンク系以外の
@@ -20,13 +20,19 @@ abstract class AppColors {
   static const Color border = Color(0xFFE0E0E0);
   static const Color disabled = Color(0xFFE0E0E0);
 
-  static const Color sunday = Color(0xFFE17F7F);
-  static const Color saturday = Color(0xFF7FB9E1);
+  // 土日の文字の色。以前の #E17F7F・#7FB9E1 は白とのコントラスト比が 2.78:1・2.11:1 で読みにくかったため、
+  // 同じ色相のまま WCAG AA の通常文字 4.5:1 を満たすまで暗くした (#695)。白とのコントラスト比は 5.45:1・5.44:1
+  static const Color sunday = Color(0xFFB34545);
+  static const Color saturday = Color(0xFF2F6F9A);
   static const Color weekday = Color(0xFF7E7E7E);
 }
 
 abstract class TextColor {
-  static const Color main = AppColors.primary;
+  // 明るい背景に載せる文字と押せるアイコンのためのブランド色 (#695)。AppColors.primary(#EE817B) は白とのコントラスト比 2.60:1、
+  // AppColors.primaryFilled(#BA4F49) は AppColors.background の上で 4.26:1 と、どちらも WCAG AA の通常文字 4.5:1 に届かない。
+  // primary と同じ色相のまま、白 5.94:1・AppColors.formBackground 5.45:1・AppColors.background 5.18:1 に加え、
+  // AppColors.background に primary を 12% 重ねた面 (アプリの中で文字を載せる最も濃い面) でも 4.71:1 になる暗さにした
+  static const Color main = Color(0xFFA8433D);
   static const Color gray = Color(0xFF928484);
   static const Color black = Colors.black;
   static const Color white = Colors.white;

@@ -81,7 +81,6 @@ class MedicineImageImportReviewSheet extends HookWidget {
         if (candidate.selected && candidate.name.trim().isNotEmpty) candidate.copyWith(name: candidate.name.trim()),
     ];
     final selectedCount = submittableCandidates.length;
-    final primaryColor = Theme.of(context).colorScheme.primary;
 
     return DraggableScrollableSheet(
       initialChildSize: 0.8,
@@ -95,7 +94,7 @@ class MedicineImageImportReviewSheet extends HookWidget {
             child: Scaffold(
               appBar: HorizontalSafeAreaAppBar(
                 appBar: AppBar(
-                  title: Text(L.medicineImageImportReviewTitle, style: TextStyle(color: primaryColor)),
+                  title: Text(L.medicineImageImportReviewTitle, style: const TextStyle(color: TextColor.main)),
                 ),
               ),
               body: SafeArea(

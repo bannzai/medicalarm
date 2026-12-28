@@ -46,7 +46,7 @@ class OnboardingBeforeAfterStep extends StatelessWidget {
           const SizedBox(height: 12),
           _Section(
             label: L.onboardingAfterLabel,
-            labelColor: primaryColor,
+            labelColor: TextColor.main,
             icon: Icons.check_circle,
             iconColor: primaryColor,
             items: [L.onboardingAfterItemReminder, L.onboardingAfterItemRecord, L.onboardingAfterItemFamily],

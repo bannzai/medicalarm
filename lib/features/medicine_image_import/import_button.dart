@@ -242,7 +242,7 @@ class MedicineImageImportButton extends HookConsumerWidget {
         isLoading: isLoading.value,
         child: Text(L.medicineImageImport, style: const TextStyle(fontWeight: FontWeight.bold)),
       ),
-      style: capsuleTextButtonStyle(context),
+      style: capsuleTextButtonStyle,
     );
   }
 }

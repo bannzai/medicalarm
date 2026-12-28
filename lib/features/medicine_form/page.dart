@@ -22,6 +22,7 @@ import 'package:medicalarm/features/medicine_form/components/pause/tile.dart';
 import 'package:medicalarm/features/medicine_form/components/schedule/section.dart';
 import 'package:medicalarm/provider/app_user.dart';
 import 'package:medicalarm/provider/medicine.dart';
+import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/theme/form.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/date_time/date_time_ext.dart';
@@ -49,7 +50,6 @@ class MedicineFormPage extends HookConsumerWidget {
     final begin = useState(medicine?.beganDateTime ?? today());
     final minimumDoseIntervalHours = useState(medicine?.minimumDoseIntervalHours);
     final schedules = useState(medicine?.schedules ?? initialSchedules);
-    final primaryColor = Theme.of(context).colorScheme.primary;
     final memo = useState(medicine?.memo ?? '');
     final memoImageURL = useState(medicine?.memoImageURL ?? '');
     final doseReceiver = useState<DoseReceiver>(medicine?.doseReceiver ?? DoseReceiver.firstUser(userID: userID));
@@ -115,7 +115,7 @@ class MedicineFormPage extends HookConsumerWidget {
                       // 「薬を削除」の文字のボタンが幅を取り、見出しの長い言語では見出しが途中で切れるため、入る大きさまで縮める
                       title: FittedBox(
                         fit: BoxFit.scaleDown,
-                        child: Text(L.medicineRegistration, style: TextStyle(color: primaryColor)),
+                        child: Text(L.medicineRegistration, style: const TextStyle(color: TextColor.main)),
                       ),
                       actions: [
                         if (medicine case final medicine?)

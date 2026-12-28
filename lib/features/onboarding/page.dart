@@ -89,7 +89,7 @@ class OnboardingPage extends HookConsumerWidget {
             leading: step.canGoBack
                 ? IconButton(
                     icon: const Icon(Icons.arrow_back),
-                    color: primaryColor,
+                    color: TextColor.main,
                     tooltip: L.onboardingBack,
                     onPressed: isTransitioning.value ? null : goBack,
                   )
