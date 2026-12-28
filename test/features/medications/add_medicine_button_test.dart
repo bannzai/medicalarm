@@ -168,11 +168,11 @@ Finder _addMedicineButton({required Type ancestorType}) => find.descendant(
       matching: find.widgetWithText(ElevatedButton, L.addMedicine),
     );
 
-/// 画面の下の「画像から登録」のボタンが押せる状態で出ていることを確かめる。
-void _expectImageImportButtonEnabled(WidgetTester tester) {
+/// 画面の下の「画像から登録」のボタンが出ていて、押せるかどうかが [enabled] と一致することを確かめる。
+void _expectImageImportButton(WidgetTester tester, {required bool enabled}) {
   expect(
     tester.widget<TextButton>(find.descendant(of: find.byType(MedicineImageImportButton), matching: find.byType(TextButton))).onPressed,
-    isNotNull,
+    enabled ? isNotNull : isNull,
   );
 }
 
@@ -194,7 +194,7 @@ void main() {
 
     expect(_addMedicineButton(ancestorType: MedicationPlaceholderTile), findsNWidgets(3));
     expect(_addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild), findsNothing);
-    _expectImageImportButtonEnabled(tester);
+    _expectImageImportButton(tester, enabled: true);
   });
 
   testWidgets('カードのお薬を追加を押すと、決めてある時刻をすべて初めから入れた登録画面が開く', (tester) async {
@@ -215,7 +215,7 @@ void main() {
     await _pumpScreen(tester, screen: const MedicationsPage(), plan: null, medicines: []);
 
     expect(find.byType(MedicationPlaceholderTile), findsNothing);
-    _expectImageImportButtonEnabled(tester);
+    _expectImageImportButton(tester, enabled: true);
     await tester.tap(_addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild));
     await tester.pumpAndSettle();
 
@@ -232,7 +232,7 @@ void main() {
 
     expect(find.byType(MedicationPlaceholderTile), findsNothing);
     expect(tester.widget<ElevatedButton>(_addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild)).onPressed, isNotNull);
-    _expectImageImportButtonEnabled(tester);
+    _expectImageImportButton(tester, enabled: true);
   });
 
   testWidgets('時刻を決めた日より前の日ではカードが出ないため、画面の下にお薬を追加が出る', (tester) async {
@@ -263,7 +263,7 @@ void main() {
     expect(_addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild), findsOneWidget);
   });
 
-  testWidgets('登録数が上限の時は、上限の文言が出てお薬を追加は押せない', (tester) async {
+  testWidgets('登録数が上限の時は、上限の文言が出てお薬を追加と画像から登録は押せない', (tester) async {
     await _pumpScreen(
       tester,
       screen: const MedicationsPage(),
@@ -273,6 +273,7 @@ void main() {
 
     expect(find.text(L.medicineMaxCount(Medicine.maxCount(hasPremiumEntitlement: true))), findsOneWidget);
     expect(tester.widget<ElevatedButton>(_addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild)).onPressed, isNull);
+    _expectImageImportButton(tester, enabled: false);
   });
 
   testWidgets('お薬の一覧では、未登録の時刻が残っていてもお薬を追加が出る', (tester) async {
@@ -284,6 +285,6 @@ void main() {
     );
 
     expect(_addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild), findsOneWidget);
-    _expectImageImportButtonEnabled(tester);
+    _expectImageImportButton(tester, enabled: true);
   });
 }
