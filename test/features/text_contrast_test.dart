@@ -218,7 +218,7 @@ void main() {
     _expectReadableText(tester, find.text('08:00'));
   });
 
-  testWidgets('お薬一覧のカードの薬の名前', (tester) async {
+  testWidgets('薬一覧のカードの薬の名前', (tester) async {
     await _pump(
       tester,
       home: Scaffold(
@@ -259,13 +259,12 @@ void main() {
     _expectReadableText(tester, find.descendant(of: find.byType(AlertButton), matching: find.text(L.save)));
   });
 
-  testWidgets('日記の入力の画面の、入力中だけ出る「完了」', (tester) async {
+  testWidgets('日記の入力の画面の、入力中だけ出るキーボードを下げるアイコン', (tester) async {
     await _pump(tester, home: DiaryPostPage(diaryDate: DateTime(2026, 1, 15), diary: null));
-    // フォーカスだけでは画面が描き直されず「完了」が出ないため、文字を入れて描き直させる
-    await tester.enterText(find.byType(TextField), 'メモ');
+    await tester.tap(find.byType(TextField));
     await tester.pumpAndSettle();
 
-    _expectReadableText(tester, find.descendant(of: find.byType(AlertButton), matching: find.text(L.completed)));
+    _expectVisibleIcon(tester, find.byIcon(Icons.keyboard_hide));
   });
 
   testWidgets('薬の登録のフォームの上部のバーの見出しと「薬を削除」', (tester) async {

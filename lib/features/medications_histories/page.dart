@@ -169,7 +169,12 @@ class MedicationHistoryEmpty extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Text(L.noMedicationHistory));
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+        child: Text(L.noMedicationHistory, textAlign: TextAlign.center),
+      ),
+    );
   }
 }
 

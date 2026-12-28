@@ -25,7 +25,7 @@ appId: com.bannzai.medicalarm
     optional: true
 - tapOn:
     id: "onboarding_placeholder_delete_onboarding-19"
-- assertNotVisible: "お薬が未登録です"
+- assertNotVisible: "薬が未登録です"
 - stopApp
 - launchApp:
     clearState: false
@@ -34,7 +34,7 @@ appId: com.bannzai.medicalarm
 - extendedWaitUntil:
     visible: "(?s)設定.*"
     timeout: 240000
-- assertNotVisible: "お薬が未登録です"
+- assertNotVisible: "薬が未登録です"
 # 再起動後に読み込まれるネイティブ広告の「AdMob native ad validator」のポップアップが設定タブのタップを吸い、
 # 服薬タブのまま Local Notifications を探して失敗したことがある (#387)。ポップアップを閉じてから設定画面が出るまでやり直す
 - retry:

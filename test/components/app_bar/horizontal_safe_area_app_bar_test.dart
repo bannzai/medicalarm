@@ -66,7 +66,7 @@ void main() {
   }
 
   group('iPhone Duo の内側 (横向き。右端にステータス表示の列がある)', () {
-    testWidgets('お薬一覧の AppBar の帯が本文と同じ右端で止まり、ステータス表示の列に重ならない', (tester) async {
+    testWidgets('薬一覧の AppBar の帯が本文と同じ右端で止まり、ステータス表示の列に重ならない', (tester) async {
       await setUpView(tester, physicalSize: duoInnerPhysicalSize, devicePixelRatio: duoDevicePixelRatio, padding: duoInnerPadding);
       await tester.pumpWidget(
         providerScope(

@@ -48,7 +48,7 @@ appId: com.bannzai.medicalarm
 # しばらく空のままで (run 38090611530 の失敗時の hierarchy はステータスバーだけ)、上の repeat が全て skip で終わる。
 # アプリの要素が取れるようになるまで待ち、その時点で「はじめる」が見えていればオンボーディングを完走する (#373)
 - extendedWaitUntil:
-    visible: "(?s)(はじめる|設定.*|お薬が未登録です)"
+    visible: "(?s)(はじめる|設定.*|薬が未登録です)"
     timeout: 240000
 - runFlow:
     when:

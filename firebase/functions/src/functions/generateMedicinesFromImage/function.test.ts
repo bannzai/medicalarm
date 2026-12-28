@@ -343,7 +343,7 @@ describe("generateMedicinesFromImage", () => {
     expect(result.result).toBe("NG");
     expect(result.statusCode).toBe(500);
     expect(result.error?.message).toBe(
-      "AI が画像の読み取りを拒否しました。お薬の情報が写った画像でもう一度お試しください"
+      "AI が画像の読み取りを拒否しました。薬の情報が写った画像でもう一度お試しください"
     );
     expect(result.error?.message).not.toContain("患者の氏名");
   });
