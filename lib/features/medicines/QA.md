@@ -117,10 +117,8 @@ widget のテスト `test/features/medications/add_medicine_button_test.dart` �
 
 Snackbar はデフォルトの表示時間が短く、`tapOn` → `screenshot` を別々のツール呼び出し（mobile-mcp 等）で行うと往復のレイテンシで表示が消えてから撮影されることが多い。maestro flow 内で `tapOn` → `extendedWaitUntil`（Snackbar 文言の出現待ち。ポーリングのため出現した時点で即座に返る）→ `takeScreenshot` の順に置くと、Firestore 書き込み完了前の空振り撮影を避けつつ表示時間内に確実に捕捉できる。`maestro/flows/qa_verify_switch_snackbar.yaml` に手順を残した（テスト薬の登録〜薬一覧への遷移は flow 内で行うため単体実行可。`medicine_pause_switch` の Semantics identifier はカードごとに重複しており、テスト薬以外のカードがあると `tapOn: {id: ...}` が意図しないカードを操作する）。
 
-- [ ] **Switch を OFF**: カード右下の Switch を OFF にすると「「(薬の名前)」の服用を一時停止しました。再開するまで通知は届きません」の Snackbar が表示され、Switch の左の文字が「一時停止中」、時刻と量のメモが薄い色になり、服薬画面からその薬が消える (maestro/flows/toggle_switch.yaml でカバー)
-  - ⏭️ スキップ: #701 で表示を変えた後、まだ画面で確認していない
-- [ ] **Switch を ON**: 一時停止中の Switch を ON に戻すと「「(薬の名前)」の服用を再開しました」の Snackbar が表示され、Switch の左の文字が「服用中」、時刻と量のメモが元の色に戻り、服薬画面に薬が戻る (maestro/flows/resume_and_edit.yaml でカバー)
-  - ⏭️ スキップ: #701 で表示を変えた後、まだ画面で確認していない
+- [x] **Switch を OFF**: カード右下の Switch を OFF にすると「「(薬の名前)」の服用を一時停止しました。再開するまで通知は届きません」の Snackbar が表示され、Switch の左の文字が「一時停止中」、時刻と量のメモが薄い色になり、服薬画面からその薬が消える (maestro/flows/toggle_switch.yaml でカバー)
+- [x] **Switch を ON**: 一時停止中の Switch を ON に戻すと「「(薬の名前)」の服用を再開しました」の Snackbar が表示され、Switch の左の文字が「服用中」、時刻と量のメモが元の色に戻り、服薬画面に薬が戻る (maestro/flows/resume_and_edit.yaml でカバー)
 
 #### 動作確認
 <details>
@@ -129,6 +127,9 @@ Snackbar はデフォルトの表示時間が短く、`tapOn` → `screenshot` �
 ### **Switch を OFF**: カード右下の Switch を OFF にすると「「(薬の名前)」の服用を一時停止しました。再開するまで通知は届きません」の Snackbar が表示され、Switch の左の文字が「一時停止中」、時刻と量のメモが薄い色になり、服薬画面からその薬が消える (maestro/flows/toggle_switch.yaml でカバー)
 
 <details><summary>動作確認スクショ</summary>
+
+**確認日: 2026-12-28** (iPhone 17 Pro の iOS Simulator・日本語)
+「「テスト薬」の服用を一時停止しました。再開するまで通知は届きません」が出て、文字が「一時停止中」、時刻と「2錠」が薄い色になり、服薬画面から薬が消えた。
 
 **確認日: 2026-10-15**
 カード右下の Switch を OFF にすると「薬の服用を一時停止しました」の SnackBar が表示された。服薬画面から消えることは見ていない (このため項目は ⏭️ にした)。
@@ -139,6 +140,9 @@ Snackbar はデフォルトの表示時間が短く、`tapOn` → `screenshot` �
 ### **Switch を ON**: 一時停止中の Switch を ON に戻すと「「(薬の名前)」の服用を再開しました」の Snackbar が表示され、Switch の左の文字が「服用中」、時刻と量のメモが元の色に戻り、服薬画面に薬が戻る (maestro/flows/resume_and_edit.yaml でカバー)
 
 <details><summary>動作確認スクショ</summary>
+
+**確認日: 2026-12-28** (iPhone 17 Pro の iOS Simulator・日本語)
+「「テスト薬」の服用を再開しました」が出て「服用中」に戻り、服薬画面に薬が戻った。
 
 **確認日: 2026-10-15**
 一時停止中の Switch を ON に戻すと「薬の服用を再開しました」の SnackBar が表示された。服薬画面に戻ることは見ていない (このため項目は ⏭️ にした)。
