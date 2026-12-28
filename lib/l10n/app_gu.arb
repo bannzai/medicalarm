@@ -102,7 +102,7 @@
   "doseReceiverRegistrationLimit": "નોંધી શકાય તેવા દવા લેનાર વ્યક્તિઓની સંખ્યા ",
   "notificationScheduleLimit": "સૂચનાના શેડ્યૂલની સંખ્યા ",
   "addMedicine": "દવા ઉમેરો",
-  "medicineAddManually": "જાતે ઉમેરીને દાખલ કરો",
+  "medicineAddManually": "જાતે દાખલ કરીને ઉમેરો",
   "medicineMaxCount": "તમે {count} સુધી દવાઓ નોંધાવી શકો છો.",
   "increaseMedicineLimitWithPremium": "પ્રીમિયમ યોજના સાથે મર્યાદા વધારીને {count} કરો",
   "aboutApp": "એપ્લિકેશન વિશે",

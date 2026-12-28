@@ -101,7 +101,7 @@
   "medicineRegistrationLimit": " dərmanların qeydiyyat sayı",
   "doseReceiverRegistrationLimit": "İstifadəçilərin qeydiyyat sayı",
   "notificationScheduleLimit": "Bildiriş cədvəlinin sayı",
-  "addMedicine": "Tədris əlavə et",
+  "addMedicine": "Dərman əlavə et",
   "medicineAddManually": "Əl ilə əlavə et",
   "medicineMaxCount": "Dərmanları {count} ədədədək qeyd edə bilərsiniz.",
   "increaseMedicineLimitWithPremium": "Premium plan ilə məhdudiyyəti {count}-ə artırın",

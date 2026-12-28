@@ -101,7 +101,7 @@
   "medicineRegistrationLimit": "Inombolo yokubhaliswa kwemithi",
   "doseReceiverRegistrationLimit": "Inani yokubhaliswa kwabathathi bamakhemikhali",
   "notificationScheduleLimit": "Inani yesikhumbuzo sokuhlelwa",
-  "addMedicine": "Faka elixir",
+  "addMedicine": "Engeza umuthi",
   "medicineAddManually": "Engeza mathupha",
   "medicineMaxCount": "Ungaphezulu kwemithi {count} ungayibhalisa.",
   "increaseMedicineLimitWithPremium": "Phakanyiswa uhlelo lwe-Premium ukuze wandise umkhawulo ukuze u-{count}",

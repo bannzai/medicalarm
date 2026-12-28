@@ -4,7 +4,7 @@
   "onboardingMedicationRegistrationBody": "औषधि खाने समयहरू अस्थायी रूपमा तयार गरेका छौँ\nतपाईं आफ्ना औषधिअनुसार तिनलाई परिवर्तन गर्न सक्नुहुन्छ",
   "onboardingMedicationLater": "पछि",
   "onboardingMedicationPlaceholderTitle": "कुनै पनि औषधि दर्ता गरिएको छैन",
-  "onboardingMedicationPlaceholderBody": "औषधि थप्नुभएसम्म हरेक दिन यो समयमा औषधि थप्न सम्झाउने सूचना आउनेछ।",
+  "onboardingMedicationPlaceholderBody": "औषधि नथप्नुभएसम्म हरेक दिन यो समयमा औषधि थप्न सम्झाउने सूचना आउनेछ।",
   "onboardingMedicationPlaceholderDelete": "यो समय हटाउनुहोस्",
   "onboardingMedicationPlanNotificationBody": "आफ्नो औषध दर्ता गर्नुहोस् र औषध सेवनको रिमाइन्डर सेट गर्नुहोस्",
   "retry": "पुनः प्रयास करें",

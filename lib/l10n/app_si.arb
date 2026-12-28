@@ -101,7 +101,7 @@
   "medicineRegistrationLimit": "ඖෂධ අංකය",
   "doseReceiverRegistrationLimit": "උපයෝගිකයන්ගේ ලියාපදිංචි සංඛ්‍යාව",
   "notificationScheduleLimit": "සන්නිවේදන කාලසටහනේ ආසන්න සීමාව",
-  "addMedicine": "මඩු බීජයක් එක් කරන්න",
+  "addMedicine": "ඖෂධයක් එක් කරන්න",
   "medicineAddManually": "අතින් ඇතුළත් කර එක් කරන්න",
   "medicineMaxCount": "ඔබට {count} වර්ගයේ ඖෂධ ඇතුළත් කළ හැක.",
   "increaseMedicineLimitWithPremium": "ප්‍රීමියම් සැලැස්මකින් සීමාව {count} දක්වා වැඩිවීමේ සළකුණ",
