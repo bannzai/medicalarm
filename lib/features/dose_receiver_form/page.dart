@@ -14,6 +14,7 @@ import 'package:medicalarm/utils/billing/created_count.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
 import 'package:medicalarm/features/localization/l.dart';
 import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
+import 'package:medicalarm/style/color.dart';
 
 class DoseReceiverFormPage extends HookConsumerWidget {
   final ValueNotifier<DoseReceiver?> doseReceiver;
@@ -25,7 +26,6 @@ class DoseReceiverFormPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final primaryColor = Theme.of(context).colorScheme.primary;
     final doseReceivers = ref.watch(doseReceiversProvider);
     final selectedDoseReceiver = useState(doseReceiver.value);
     selectedDoseReceiver.addListener(() {
@@ -48,7 +48,7 @@ class DoseReceiverFormPage extends HookConsumerWidget {
                   child: Scaffold(
                     appBar: HorizontalSafeAreaAppBar(
                       appBar: AppBar(
-                        title: Text(L.doseReceiver, style: TextStyle(color: primaryColor)),
+                        title: Text(L.doseReceiver, style: const TextStyle(color: TextColor.main)),
                       ),
                     ),
                     body: SafeArea(
@@ -180,7 +180,7 @@ class DoseReceiverAddButton extends HookConsumerWidget {
               : null,
           icon: const Icon(Icons.add),
           label: Text(L.addDoseReceiver, style: const TextStyle(fontWeight: FontWeight.bold)),
-          style: capsuleTextButtonStyle(context),
+          style: capsuleTextButtonStyle,
         ),
       ],
     );

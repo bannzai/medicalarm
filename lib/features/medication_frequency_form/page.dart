@@ -21,7 +21,6 @@ class MedicationFrequencyFormPage extends HookConsumerWidget {
     final frequency = useState(this.frequency.value);
     final frequencyValue = frequency.value;
     final weekdays = useState<List<Weekday>>(frequencyValue is SpecificWeekdaysMedicationFrequency ? frequencyValue.weekdays : Weekday.values);
-    final primaryColor = Theme.of(context).colorScheme.primary;
 
     return DraggableScrollableSheet(
       initialChildSize: 1,
@@ -43,7 +42,7 @@ class MedicationFrequencyFormPage extends HookConsumerWidget {
                         padding: const EdgeInsets.only(top: 20.0, bottom: 60.0),
                         child: Column(
                           children: [
-                            Text(L.medicationFrequency, style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.bold, color: primaryColor)),
+                            Text(L.medicationFrequency, style: const TextStyle(fontSize: 20.0, fontWeight: FontWeight.bold, color: TextColor.main)),
                             MedicationFrequencyFormSectionLayout(
                               icon: Icons.schedule,
                               text: L.medicationFrequency,

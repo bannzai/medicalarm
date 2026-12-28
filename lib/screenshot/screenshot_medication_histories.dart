@@ -156,7 +156,6 @@ class MedicationHistoryTile extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final medicine = history.medicine;
     final schedule = history.action.medicationSchedule;
-    final primaryColor = Theme.of(context).colorScheme.primary;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -183,7 +182,7 @@ class MedicationHistoryTile extends HookConsumerWidget {
                 // iPhone Duo の外側ディスプレイ (右端のステータス列を除くと iPhone 16 Pro Max より狭い) で
                 // ro の薬名「medicament împotriva durerilor de cap」が 25px あふれたため、折り返せるようにする
                 // (Spacer を残すと flex の折半で薬名が行の半分の幅で折り返すため、Expanded だけで右端まで押す)
-                Expanded(child: Text(medicine.name, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: primaryColor))),
+                Expanded(child: Text(medicine.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: TextColor.main))),
                 Text(
                   schedule.quantityMemo,
                   style: const TextStyle(fontSize: 12),
@@ -201,9 +200,9 @@ class MedicationHistoryTile extends HookConsumerWidget {
                     const Spacer(),
                     Text(
                       '${DateFormat(DateFormat.MONTH_DAY).format(history.scheduledRecordedDate)} ${schedule.toTimeString()}',
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontWeight: FontWeight.bold,
-                        color: primaryColor,
+                        color: TextColor.main,
                       ),
                     ),
                   ],
@@ -214,9 +213,9 @@ class MedicationHistoryTile extends HookConsumerWidget {
                     const Spacer(),
                     Text(
                       '${DateFormat(DateFormat.MONTH_DAY).format(history.recordedDateTime)} ${DateFormat(DateFormat.HOUR24_MINUTE).format(history.recordedDateTime)}',
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontWeight: FontWeight.bold,
-                        color: primaryColor,
+                        color: TextColor.main,
                       ),
                     ),
                   ],

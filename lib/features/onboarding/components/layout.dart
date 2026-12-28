@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:medicalarm/style/color.dart';
 
 /// オンボーディング各画面の共通レイアウト。本文はスクロール可能にし、主ボタンは下部に固定する
 class OnboardingStepLayout extends StatelessWidget {
@@ -17,7 +18,6 @@ class OnboardingStepLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final primaryColor = Theme.of(context).colorScheme.primary;
     final bottom = this.bottom;
     final subtitle = this.subtitle;
 
@@ -33,7 +33,7 @@ class OnboardingStepLayout extends StatelessWidget {
                   Text(
                     title,
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: primaryColor, height: 1.4),
+                    style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: TextColor.main, height: 1.4),
                   ),
                   if (subtitle != null) ...[
                     const SizedBox(height: 8),

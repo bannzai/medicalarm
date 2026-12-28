@@ -110,7 +110,7 @@ class HomePageTabBar extends StatelessWidget {
       maxScaleFactor: 1.0,
       child: TabBar(
         controller: tabController,
-        labelColor: AppColors.primary,
+        labelColor: TextColor.main,
         labelStyle: const TextStyle(fontSize: 12),
         indicatorColor: Colors.transparent,
         unselectedLabelColor: TextColor.gray,
