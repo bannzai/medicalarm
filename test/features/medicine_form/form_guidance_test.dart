@@ -15,6 +15,7 @@ import 'package:medicalarm/features/medicine_form/components/schedule/notificati
 import 'package:medicalarm/features/medicine_form/components/schedule/section.dart';
 import 'package:medicalarm/features/medicine_form/page.dart';
 import 'package:medicalarm/features/resolver/database.dart';
+import 'package:medicalarm/l10n/app_localizations.dart';
 import 'package:medicalarm/main.dart';
 import 'package:medicalarm/provider/app_user.dart';
 import 'package:medicalarm/provider/medicine.dart';
@@ -152,8 +153,7 @@ Color? _materialColorAt(WidgetTester tester, {required double y}) {
   return tester
       .widgetList<Material>(find.byType(Material))
       .where(
-        (material) =>
-            material.type != MaterialType.transparency && tester.getRect(find.byWidget(material)).contains(Offset(_screenWidth / 2, y)),
+        (material) => material.type != MaterialType.transparency && tester.getRect(find.byWidget(material)).contains(Offset(_screenWidth / 2, y)),
       )
       .last
       .color;
@@ -281,6 +281,23 @@ void main() {
 
     expect(medicineDelete.deletedMedicineID, 'medicine-1');
     expect(find.byType(MedicineFormPage), findsNothing);
+  });
+
+  // 「薬を削除」の訳が長いフランス語で確かめる。1 行のままだと、見出しが読めない大きさまで縮む
+  testWidgets('「薬を削除」の訳が長い言語でも、ボタンは折り返して見出しの幅が残る', (tester) async {
+    L = lookupAppLocalizations(const Locale('fr'));
+    addTearDown(() => L = lookupAppLocalizations(const Locale('ja')));
+    await _openMedicineForm(
+      tester,
+      medicine: _medicine(name: 'テスト薬', schedules: _schedules(count: 1)),
+    );
+
+    expect(tester.takeException(), isNull);
+    // 文字の上限 120 と左右の余白 12 ずつ
+    expect(tester.getSize(find.widgetWithText(TextButton, L.deleteMedicine)).width, lessThanOrEqualTo(144));
+    expect(tester.getRect(find.text(L.deleteMedicine)).height, lessThanOrEqualTo(kToolbarHeight));
+    // 画面の幅 390 から、戻るボタン 56・削除のボタン 144・見出しの左右の余白 32 を引いた幅
+    expect(tester.getSize(find.descendant(of: find.byType(AppBar), matching: find.byType(FittedBox))).width, greaterThanOrEqualTo(150));
   });
 
   testWidgets('新しい登録では消す薬が無いため「薬を削除」を出さない', (tester) async {

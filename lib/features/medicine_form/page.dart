@@ -119,6 +119,8 @@ class MedicineFormPage extends HookConsumerWidget {
                           MediaQuery.withClampedTextScaling(
                             maxScaleFactor: 1.34,
                             child: TextButton(
+                              // 2 行に折り返した文字が AppBar の高さ 56 に収まるよう、上下の余白を無くす。左右は Material の TextButton の既定の 12
+                              style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 12)),
                               onPressed: () async {
                                 analytics.logEvent(name: 'medicine_form_delete_pressed');
                                 try {
@@ -134,7 +136,17 @@ class MedicineFormPage extends HookConsumerWidget {
                                 }
                               },
                               // テーマの 16 では長い言語で見出しがほとんど残らないため、Material のボタンの文字の既定 (labelLarge) の 14 にする
-                              child: Text(L.deleteMedicine, style: const TextStyle(fontSize: 14)),
+                              child: ConstrainedBox(
+                                // 訳の長い言語 (フランス語の「Supprimer le médicament」等) では 2 行に折り返し、戻るボタンを除いた幅の半分ほどを見出しに残す
+                                constraints: const BoxConstraints(maxWidth: 120),
+                                child: Text(
+                                  L.deleteMedicine,
+                                  maxLines: 2,
+                                  textAlign: TextAlign.center,
+                                  textWidthBasis: TextWidthBasis.longestLine,
+                                  style: const TextStyle(fontSize: 14),
+                                ),
+                              ),
                             ),
                           ),
                       ],
