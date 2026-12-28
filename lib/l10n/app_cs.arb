@@ -1,7 +1,12 @@
 {
   "@@locale": "cs",
   "onboardingMedicationRegistrationTitle": "Zaregistrujte svůj první lék",
-  "onboardingMedicationRegistrationBody": "Časy užívání léků jsme prozatím nastavili\nMůžete je změnit podle svých léků",
+  "onboardingMedicationExampleBody": "Příklady způsobů užívání léků, které můžete přidat",
+  "onboardingMedicationExampleChild": "Dítě",
+  "onboardingMedicationExampleChildDosage": "2krát denně, vždy 1 tableta",
+  "onboardingMedicationExampleSelfDosage": "Jednou denně, 3 tablety na dávku",
+  "onboardingMedicationExampleParent": "Rodič",
+  "onboardingMedicationExampleParentDosage": "3× denně, pokaždé 1 sáček práškového léku",
   "onboardingMedicationLater": "Později",
   "onboardingMedicationPlaceholderTitle": "Nejsou zaregistrovány žádné léky",
   "onboardingMedicationPlaceholderBody": "V tomto čase vás upozorníme, abyste zaznamenali užití léku",

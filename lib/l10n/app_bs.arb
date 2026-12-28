@@ -1,7 +1,12 @@
 {
   "@@locale": "bs",
   "onboardingMedicationRegistrationTitle": "Registrujte svoj prvi lijek",
-  "onboardingMedicationRegistrationBody": "Privremeno smo pripremili vremena za uzimanje lijekova\nMožete ih promijeniti prema svojim lijekovima",
+  "onboardingMedicationExampleBody": "Primjeri načina uzimanja lijeka koje možete dodati",
+  "onboardingMedicationExampleChild": "Dijete",
+  "onboardingMedicationExampleChildDosage": "2 puta dnevno, po 1 tabletu",
+  "onboardingMedicationExampleSelfDosage": "Jednom dnevno, 3 tablete po dozi",
+  "onboardingMedicationExampleParent": "Roditelj",
+  "onboardingMedicationExampleParentDosage": "3 puta dnevno, po 1 kesicu lijeka u prahu",
   "onboardingMedicationLater": "Kasnije",
   "onboardingMedicationPlaceholderTitle": "Nema registrovanih lijekova",
   "onboardingMedicationPlaceholderBody": "U ovo vrijeme ćemo vas obavijestiti da registrujete lijek",

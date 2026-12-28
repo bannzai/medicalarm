@@ -1,7 +1,12 @@
 {
   "@@locale": "nl",
   "onboardingMedicationRegistrationTitle": "Registreer je eerste medicijn",
-  "onboardingMedicationRegistrationBody": "We hebben de innametijden voorlopig ingesteld\nJe kunt ze aanpassen aan je medicijnen",
+  "onboardingMedicationExampleBody": "Voorbeelden van innameschema’s die je kunt toevoegen",
+  "onboardingMedicationExampleChild": "Kind",
+  "onboardingMedicationExampleChildDosage": "2 keer per dag, telkens 1 tablet",
+  "onboardingMedicationExampleSelfDosage": "Eenmaal daags, 3 tabletten per keer",
+  "onboardingMedicationExampleParent": "Ouder",
+  "onboardingMedicationExampleParentDosage": "3 keer per dag, telkens 1 zakje medicijnpoeder",
   "onboardingMedicationLater": "Later",
   "onboardingMedicationPlaceholderTitle": "Geen medicijnen geregistreerd",
   "onboardingMedicationPlaceholderBody": "Op dit tijdstip krijg je een melding om je medicijn te registreren",

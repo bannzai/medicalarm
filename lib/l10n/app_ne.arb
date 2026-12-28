@@ -1,7 +1,12 @@
 {
   "@@locale": "ne",
   "onboardingMedicationRegistrationTitle": "आफ्नो पहिलो औषधि दर्ता गर्नुहोस्",
-  "onboardingMedicationRegistrationBody": "औषधि खाने समयहरू अस्थायी रूपमा तयार गरेका छौँ\nतपाईं आफ्ना औषधिअनुसार तिनलाई परिवर्तन गर्न सक्नुहुन्छ",
+  "onboardingMedicationExampleBody": "तपाईंले थप्न सक्ने औषधि खाने तरिकाका उदाहरणहरू",
+  "onboardingMedicationExampleChild": "बच्चा",
+  "onboardingMedicationExampleChildDosage": "दिनमा २ पटक, प्रत्येक पटक १ चक्की",
+  "onboardingMedicationExampleSelfDosage": "दिनमा एक पटक, प्रत्येक पटक ३ चक्की",
+  "onboardingMedicationExampleParent": "आमा वा बुबा",
+  "onboardingMedicationExampleParentDosage": "दिनमा ३ पटक, प्रत्येक पटक धुलो औषधको १ प्याकेट",
   "onboardingMedicationLater": "पछि",
   "onboardingMedicationPlaceholderTitle": "कुनै पनि औषधि दर्ता गरिएको छैन",
   "onboardingMedicationPlaceholderBody": "यस समयमा तपाईंलाई औषधि दर्ता गर्न सूचित गरिनेछ",

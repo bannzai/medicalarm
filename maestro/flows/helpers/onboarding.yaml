@@ -65,8 +65,9 @@ appId: com.bannzai.medicalarm
       NEXT_TEXT: "最初のお薬を登録しましょう"
       NEXT_TIMEOUT: "15000"
 - assertNotVisible: "プレミアムプラン"
-- assertVisible: "08:00"
-- assertVisible: "19:00"
+# 案内の画面には飲み方の例のカードだけが出て、回答から作った時刻 (08:00・19:00) は出ない
+- assertVisible: "(?s).*1日2回、1回に1錠.*"
+- assertNotVisible: "(?s).*08:00.*"
 - takeScreenshot: tmp/onboarding-followup-registration
 # 案内の画面を閉じた後は、開発ビルドの AdMob のポップアップ (allow_notification.yaml が閉じる) が服薬画面に重なることがあり、
 # 次の画面に必ず見える要素が無い。そのため tap_until_visible.yaml を使わず、案内の画面が消えるまでタップからやり直す。

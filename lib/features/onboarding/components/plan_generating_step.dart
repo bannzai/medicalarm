@@ -33,6 +33,7 @@ class OnboardingPlanGeneratingStep extends HookWidget {
     final messageIndex = (controller.value * messages.length).floor().clamp(0, messages.length - 1);
 
     return OnboardingStepLayout(
+      isBottomAttachedToContent: false,
       title: L.onboardingPlanGeneratingTitle,
       subtitle: null,
       bottom: null,
