@@ -103,7 +103,10 @@ Future<_FakeMedicineDelete> _openMedicineForm(
   List<MedicationSchedule> initialSchedules = const [],
   // iPhone 13 / 14 の高さ。スクロールの要否に関係しないテストでも利用者の画面と同じ大きさで描く
   double height = 844,
+  double textScaleFactor = 1.0,
 }) async {
+  tester.platformDispatcher.textScaleFactorTestValue = textScaleFactor;
+  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   tester.view.physicalSize = Size(_screenWidth, height);
   tester.view.devicePixelRatio = 1.0;
   tester.view.padding = const FakeViewPadding(top: _statusBarHeight, bottom: 34);
@@ -257,6 +260,13 @@ void main() {
     );
     // 末尾のメモの欄も固定の領域の上端より上で終わる
     expect(tester.getBottomLeft(scrollView).dy, lessThanOrEqualTo(tester.getTopLeft(_saveButton()).dy - 12));
+  });
+
+  testWidgets('文字を最大まで拡大しても、名前の欄のラベルは見出しの帯に隠れない', (tester) async {
+    // iOS のアクセシビリティの最大の文字サイズの倍率
+    await _openMedicineForm(tester, medicine: null, textScaleFactor: 3.12);
+
+    expect(tester.getTopLeft(find.text(L.medicineName)).dy, greaterThanOrEqualTo(tester.getBottomLeft(find.byType(AppBar)).dy));
   });
 
   testWidgets('服用スケジュールの行の 2 つのアイコンのボタンに tooltip がある', (tester) async {

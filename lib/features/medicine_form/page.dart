@@ -151,7 +151,8 @@ class MedicineFormPage extends HookConsumerWidget {
                                   child: Column(
                                     children: [
                                       Padding(
-                                        padding: const EdgeInsets.symmetric(vertical: 16.0),
+                                        // 名前の欄のラベルは枠の上端から上に半分はみ出すため、文字を拡大しても AppBar に隠れないよう上の余白も広げる
+                                        padding: EdgeInsets.only(top: 8.0 + MediaQuery.textScalerOf(context).scale(8), bottom: 16.0),
                                         child: Column(
                                           children: [
                                             MedicineFormNameTextField(name: name, focusNode: nameFocusNode),
