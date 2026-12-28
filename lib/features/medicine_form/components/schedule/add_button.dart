@@ -29,7 +29,7 @@ class MedicineScheduleAddButton extends HookConsumerWidget {
       children: [
         if (schedules.value.length >= MedicationSchedule.maxCount(hasPremiumEntitlement: customerInfo?.hasPremiumEntitlement)) ...[
           Text(L.medicationScheduleLimit(MedicationSchedule.maxCount(hasPremiumEntitlement: customerInfo?.hasPremiumEntitlement)),
-              style: const TextStyle(color: TextColor.danger)),
+              style: const TextStyle(color: TextColor.gray)),
           const SizedBox(height: 4),
           if (customerInfo?.hasPremiumEntitlement == false) ...[
             TextButton(
@@ -37,14 +37,7 @@ class MedicineScheduleAddButton extends HookConsumerWidget {
                 analytics.logEvent(name: 'med_schedule_add_premium_pressed');
                 showPremiumIntroductionSheet(context);
               },
-              child: Text(
-                L.increaseMedicationScheduleLimit(MedicationSchedule.maxCount(hasPremiumEntitlement: true)),
-                style: const TextStyle(
-                  color: Colors.blue,
-                  fontWeight: FontWeight.bold,
-                  decoration: TextDecoration.underline,
-                ),
-              ),
+              child: Text(L.increaseMedicationScheduleLimit(MedicationSchedule.maxCount(hasPremiumEntitlement: true))),
             ),
           ],
         ],

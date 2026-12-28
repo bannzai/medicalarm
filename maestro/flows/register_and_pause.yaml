@@ -11,7 +11,7 @@ appId: com.bannzai.medicalarm
       notVisible: "(?s).*テスト薬.*"
     commands:
       - tapOn: "お薬を追加"
-      - tapOn: "薬の名前"
+      - tapOn: "(?s)(.*\\n)?薬の名前(\\n.*)?"
       - inputText: "テスト薬"
       - tapOn: "完了"
       - tapOn: "服用スケジュールを追加"
