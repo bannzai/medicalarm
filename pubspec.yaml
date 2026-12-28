@@ -44,8 +44,8 @@ dependencies:
   # UIScene で起動コールバックを取り逃がしても APNs を登録し直す 16.7.0 以上
   firebase_messaging: ^17.2.0
   firebase_remote_config: ^7.2.0 
-  # eMudhra の中間 CA の失効に対応した FirebaseFirestore 12.19.3 を使う 6.10.2 以上。他の FlutterFire も
-  # 同じ BoM 4.20.2 に揃える (https://firebase.google.com/support/guides/compromised-emudhra-intermediate-ca)
+  # eMudhra の中間 CA の失効に対応した FirebaseFirestore 13.3.0 を使う 7.3.0 以上。他の FlutterFire も
+  # firebase-ios-sdk 13.3.0 以上を使う版に揃える (https://firebase.google.com/support/guides/compromised-emudhra-intermediate-ca)
   cloud_firestore: ^7.3.0
   cloud_functions: ^7.2.0 
   firebase_crashlytics: ^6.2.0 
@@ -85,7 +85,7 @@ dependencies:
   app_links: ^7.2.2
 
   # アカウント引き継ぎ(匿名認証 → Apple / Google リンク)用。
-  # firebase_auth 6 系と併用し currentUser.linkWithCredential にクレデンシャルを渡す。
+  # firebase_auth と併用し currentUser.linkWithCredential にクレデンシャルを渡す。
   # Swift Package Manager 対応 (8.0.0 以上) で CocoaPods への依存を外す (#385)
   sign_in_with_apple: ^8.2.0
   google_sign_in: ^7.2.0
