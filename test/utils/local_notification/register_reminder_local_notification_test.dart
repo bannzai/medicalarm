@@ -136,11 +136,11 @@ void main() {
       loopCount: 1,
     );
 
-    final tomorrowCalls = zonedScheduleCalls
-        .where((call) => isSameDay(DateTime.parse(call.arguments['scheduledDateTime'] as String), tomorrow))
-        .toList();
     expect(
-      {for (final call in tomorrowCalls) call.arguments['title']: DateTime.parse(call.arguments['scheduledDateTime'] as String)},
+      {
+        for (final call in zonedScheduleCalls.where((call) => isSameDay(DateTime.parse(call.arguments['scheduledDateTime'] as String), tomorrow)))
+          call.arguments['title']: DateTime.parse(call.arguments['scheduledDateTime'] as String),
+      },
       {
         L.notificationTitle: DateTime(tomorrow.year, tomorrow.month, tomorrow.day, 10),
         L.notificationFollowupTitle: DateTime(tomorrow.year, tomorrow.month, tomorrow.day, 10, 30),
