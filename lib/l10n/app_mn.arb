@@ -2,6 +2,7 @@
   "@@locale": "mn",
   "onboardingMedicationRegistrationTitle": "Анхны эмээ бүртгүүлээрэй",
   "onboardingMedicationExampleBody": "Нэмж болох эм уух хуваарийн жишээнүүд",
+  "onboardingMedicationExampleChild": "Хүүхэд",
   "onboardingMedicationLater": "Дараа",
   "onboardingMedicationPlaceholderTitle": "Бүртгэгдсэн эм байхгүй байна",
   "onboardingMedicationPlaceholderBody": "Энэ цагт эмээ бүртгэхийг танд сануулна",

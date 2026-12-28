@@ -2,6 +2,7 @@
   "@@locale": "lo",
   "onboardingMedicationRegistrationTitle": "ລົງທະບຽນຢາຊະນິດທຳອິດຂອງທ່ານ",
   "onboardingMedicationExampleBody": "ຕົວຢ່າງວິທີກິນຢາທີ່ທ່ານສາມາດເພີ່ມໄດ້",
+  "onboardingMedicationExampleChild": "ລູກ",
   "onboardingMedicationLater": "ພາຍຫຼັງ",
   "onboardingMedicationPlaceholderTitle": "ບໍ່ມີຢາທີ່ລົງທະບຽນ",
   "onboardingMedicationPlaceholderBody": "ເຮົາຈະແຈ້ງເຕືອນໃຫ້ທ່ານລົງບັນທຶກຢາໃນເວລານີ້",

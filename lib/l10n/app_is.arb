@@ -2,6 +2,7 @@
   "@@locale": "is",
   "onboardingMedicationRegistrationTitle": "Skráðu fyrsta lyfið þitt",
   "onboardingMedicationExampleBody": "Dæmi um lyfjatöku sem þú getur bætt við",
+  "onboardingMedicationExampleChild": "Barn",
   "onboardingMedicationLater": "Síðar",
   "onboardingMedicationPlaceholderTitle": "Engin lyf skráð",
   "onboardingMedicationPlaceholderBody": "Við látum þig vita að skrá lyfið þitt á þessum tíma",

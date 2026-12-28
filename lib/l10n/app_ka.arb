@@ -2,6 +2,7 @@
   "@@locale": "ka",
   "onboardingMedicationRegistrationTitle": "დაარეგისტრირეთ თქვენი პირველი მედიკამენტი",
   "onboardingMedicationExampleBody": "წამლის მიღების წესების მაგალითები, რომელთა დამატებაც შეგიძლიათ",
+  "onboardingMedicationExampleChild": "შვილი",
   "onboardingMedicationLater": "მოგვიანებით",
   "onboardingMedicationPlaceholderTitle": "მედიკამენტები რეგისტრირებული არ არის",
   "onboardingMedicationPlaceholderBody": "ამ დროს შეგატყობინებთ, რომ დაარეგისტრიროთ თქვენი წამალი",

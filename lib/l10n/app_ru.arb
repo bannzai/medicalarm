@@ -2,6 +2,7 @@
   "@@locale": "ru",
   "onboardingMedicationRegistrationTitle": "Зарегистрируйте свой первый препарат",
   "onboardingMedicationExampleBody": "Примеры схем приёма лекарств, которые можно добавить",
+  "onboardingMedicationExampleChild": "Ребёнок",
   "onboardingMedicationLater": "Позже",
   "onboardingMedicationPlaceholderTitle": "Лекарства не зарегистрированы",
   "onboardingMedicationPlaceholderBody": "В это время мы напомним вам зарегистрировать лекарство",

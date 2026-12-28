@@ -2,6 +2,7 @@
   "@@locale": "ky",
   "onboardingMedicationRegistrationTitle": "Биринчи дарыңызды каттаңыз",
   "onboardingMedicationExampleBody": "Кошо ала турган дары ичүү тартибинин мисалдары",
+  "onboardingMedicationExampleChild": "Бала",
   "onboardingMedicationLater": "Кийинчерээк",
   "onboardingMedicationPlaceholderTitle": "Эч кандай дары катталган эмес",
   "onboardingMedicationPlaceholderBody": "Бул убакта дарыңызды каттоону эскертебиз",

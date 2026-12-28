@@ -2,6 +2,7 @@
   "@@locale": "pl",
   "onboardingMedicationRegistrationTitle": "Zarejestruj swój pierwszy lek",
   "onboardingMedicationExampleBody": "Przykłady schematów przyjmowania leków, które możesz dodać",
+  "onboardingMedicationExampleChild": "Dziecko",
   "onboardingMedicationLater": "Później",
   "onboardingMedicationPlaceholderTitle": "Nie zarejestrowano żadnych leków",
   "onboardingMedicationPlaceholderBody": "O tej porze przypomnimy Ci o zarejestrowaniu leku",

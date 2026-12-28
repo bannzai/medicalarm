@@ -2,6 +2,7 @@
   "@@locale": "lv",
   "onboardingMedicationRegistrationTitle": "Reģistrējiet savas pirmās zāles",
   "onboardingMedicationExampleBody": "Piemēri zāļu lietošanas veidiem, kurus varat pievienot",
+  "onboardingMedicationExampleChild": "Bērns",
   "onboardingMedicationLater": "Vēlāk",
   "onboardingMedicationPlaceholderTitle": "Nav reģistrētu medikamentu",
   "onboardingMedicationPlaceholderBody": "Šajā laikā atgādināsim reģistrēt zāles",

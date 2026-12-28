@@ -2,6 +2,7 @@
   "@@locale": "sw",
   "onboardingMedicationRegistrationTitle": "Sajili dawa yako ya kwanza",
   "onboardingMedicationExampleBody": "Mifano ya ratiba za kutumia dawa unazoweza kuongeza",
+  "onboardingMedicationExampleChild": "Mtoto",
   "onboardingMedicationLater": "Baadaye",
   "onboardingMedicationPlaceholderTitle": "Hakuna dawa zilizosajiliwa",
   "onboardingMedicationPlaceholderBody": "Tutakujulisha uweke kumbukumbu ya dawa yako wakati huu",

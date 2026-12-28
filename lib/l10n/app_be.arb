@@ -2,6 +2,7 @@
   "@@locale": "be",
   "onboardingMedicationRegistrationTitle": "Зарэгіструйце свой першы прэпарат",
   "onboardingMedicationExampleBody": "Прыклады спосабаў прыёму лекаў, якія можна дадаць",
+  "onboardingMedicationExampleChild": "Дзіця",
   "onboardingMedicationLater": "Пазней",
   "onboardingMedicationPlaceholderTitle": "Лекі не зарэгістраваныя",
   "onboardingMedicationPlaceholderBody": "У гэты час мы нагадаем вам зарэгістраваць прыём лекаў",

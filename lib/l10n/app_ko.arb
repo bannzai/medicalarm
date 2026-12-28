@@ -2,6 +2,7 @@
   "@@locale": "ko",
   "onboardingMedicationRegistrationTitle": "첫 번째 약을 등록해 보세요",
   "onboardingMedicationExampleBody": "등록할 수 있는 복용 방법의 예시입니다",
+  "onboardingMedicationExampleChild": "자녀",
   "onboardingMedicationLater": "나중에",
   "onboardingMedicationPlaceholderTitle": "등록된 약이 없습니다",
   "onboardingMedicationPlaceholderBody": "이 시간에 복약을 등록하라고 알려드려요",

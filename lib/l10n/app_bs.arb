@@ -2,6 +2,7 @@
   "@@locale": "bs",
   "onboardingMedicationRegistrationTitle": "Registrujte svoj prvi lijek",
   "onboardingMedicationExampleBody": "Primjeri načina uzimanja lijeka koje možete dodati",
+  "onboardingMedicationExampleChild": "Dijete",
   "onboardingMedicationLater": "Kasnije",
   "onboardingMedicationPlaceholderTitle": "Nema registrovanih lijekova",
   "onboardingMedicationPlaceholderBody": "U ovo vrijeme ćemo vas obavijestiti da registrujete lijek",

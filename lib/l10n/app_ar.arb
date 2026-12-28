@@ -2,6 +2,7 @@
   "@@locale": "ar",
   "onboardingMedicationRegistrationTitle": "سجّل دواءك الأول",
   "onboardingMedicationExampleBody": "أمثلة على طرق تناول الدواء التي يمكنك تسجيلها",
+  "onboardingMedicationExampleChild": "طفلي",
   "onboardingMedicationLater": "لاحقًا",
   "onboardingMedicationPlaceholderTitle": "لا توجد أدوية مسجّلة",
   "onboardingMedicationPlaceholderBody": "سنذكّرك بتسجيل دوائك في هذا الوقت",

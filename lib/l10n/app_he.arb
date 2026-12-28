@@ -2,6 +2,7 @@
   "@@locale": "he",
   "onboardingMedicationRegistrationTitle": "רשמו את התרופה הראשונה שלכם",
   "onboardingMedicationExampleBody": "דוגמאות לאופני נטילת תרופות שאפשר להוסיף",
+  "onboardingMedicationExampleChild": "הילד או הילדה שלי",
   "onboardingMedicationLater": "מאוחר יותר",
   "onboardingMedicationPlaceholderTitle": "לא נרשמו תרופות",
   "onboardingMedicationPlaceholderBody": "נזכיר לך לרשום את התרופה שלך בשעה זו",

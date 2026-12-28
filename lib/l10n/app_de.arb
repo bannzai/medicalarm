@@ -2,6 +2,7 @@
   "@@locale": "de",
   "onboardingMedicationRegistrationTitle": "Registrieren Sie Ihr erstes Medikament",
   "onboardingMedicationExampleBody": "Beispiele für Einnahmepläne, die du hinzufügen kannst",
+  "onboardingMedicationExampleChild": "Kind",
   "onboardingMedicationLater": "Später",
   "onboardingMedicationPlaceholderTitle": "Keine Medikamente registriert",
   "onboardingMedicationPlaceholderBody": "Zu dieser Zeit erinnern wir dich daran, dein Medikament zu registrieren",

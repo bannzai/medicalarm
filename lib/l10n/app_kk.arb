@@ -2,6 +2,7 @@
   "@@locale": "kk",
   "onboardingMedicationRegistrationTitle": "Алғашқы дәріңізді тіркеңіз",
   "onboardingMedicationExampleBody": "Қосуға болатын дәрі қабылдау тәртібінің мысалдары",
+  "onboardingMedicationExampleChild": "Бала",
   "onboardingMedicationLater": "Кейінірек",
   "onboardingMedicationPlaceholderTitle": "Ешбір дәрі тіркелмеген",
   "onboardingMedicationPlaceholderBody": "Осы уақытта дәрі қабылдағаныңызды тіркеу туралы еске саламыз",

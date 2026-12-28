@@ -2,6 +2,7 @@
   "@@locale": "ml",
   "onboardingMedicationRegistrationTitle": "നിങ്ങളുടെ ആദ്യ മരുന്ന് രജിസ്റ്റർ ചെയ്യൂ",
   "onboardingMedicationExampleBody": "നിങ്ങൾക്ക് ചേർക്കാവുന്ന മരുന്ന് കഴിക്കുന്ന രീതികളുടെ ഉദാഹരണങ്ങൾ",
+  "onboardingMedicationExampleChild": "കുട്ടി",
   "onboardingMedicationLater": "പിന്നീട്",
   "onboardingMedicationPlaceholderTitle": "മരുന്നുകളൊന്നും രജിസ്റ്റർ ചെയ്തിട്ടില്ല",
   "onboardingMedicationPlaceholderBody": "ഈ സമയത്ത് മരുന്ന് രേഖപ്പെടുത്താൻ നിങ്ങളെ അറിയിക്കും",

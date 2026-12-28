@@ -2,6 +2,7 @@
   "@@locale": "ro",
   "onboardingMedicationRegistrationTitle": "Înregistrați primul medicament",
   "onboardingMedicationExampleBody": "Exemple de scheme de administrare a medicamentelor pe care le poți adăuga",
+  "onboardingMedicationExampleChild": "Copil",
   "onboardingMedicationLater": "Mai târziu",
   "onboardingMedicationPlaceholderTitle": "Nu există medicamente înregistrate",
   "onboardingMedicationPlaceholderBody": "Vă vom anunța să înregistrați medicamentul la această oră",
