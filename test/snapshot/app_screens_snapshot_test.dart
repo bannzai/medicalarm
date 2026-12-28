@@ -100,6 +100,14 @@ void main() {
     );
   }
 
+  // フランス語は「薬を削除」の訳が長く、見出しとボタンが幅を取り合う (#694)
+  _snapshotTest(
+    name: 'medicine_form_edit',
+    locale: const Locale('fr'),
+    height: _medicineFormHeight,
+    screen: () => MedicineFormPage(medicine: _medicines().first),
+  );
+
   // 英語・文字サイズ最大は、単語の途中の折り返しやはみ出しが起きやすい条件 (#474)
   _snapshotTest(
     name: 'medicine_form_new_largest_text',
