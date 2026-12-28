@@ -206,6 +206,7 @@ class MedicationsPageBody extends HookConsumerWidget {
         ),
         floatingActionButton: MedicalAddFloatingActionButtonChild(
           medicines: medicines,
+          showsAddMedicineButton: watchMedicationPlaceholder(ref: ref, date: date.value) == null,
         ),
       ),
     );

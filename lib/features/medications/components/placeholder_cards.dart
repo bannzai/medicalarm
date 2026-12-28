@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:medicalarm/components/error/error_alert.dart';
+import 'package:medicalarm/entity/dose_receiver.dart';
 import 'package:medicalarm/entity/medicine.dart';
 import 'package:medicalarm/entity/onboarding_medication_plan.dart';
 import 'package:medicalarm/features/localization/l.dart';
@@ -16,7 +17,18 @@ import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/date_time/date_time_ext.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
 
-/// 薬がまだ登録されていないときだけ、作成日以降のカレンダーに保存済みプランを表示する。
+/// 薬がまだ登録されていないときだけ、作成日以降のカレンダーに表示する保存済みプランとその服用者を返す。
+/// 表示するものが無ければ null。参照する provider を [ref] で watch するため build の中でだけ呼ぶ。
+({OnboardingMedicationPlan plan, DoseReceiver doseReceiver})? watchMedicationPlaceholder({required WidgetRef ref, required DateTime date}) {
+  final groupID = ref.watch(currentGroupIDProvider);
+  if (groupID == null || ref.watch(hasRegisteredMedicinesProvider).asData?.value != false) return null;
+  final plan = ref.watch(onboardingMedicationPlanStoreProvider(userID: ref.watch(appUserIDProvider), groupID: groupID));
+  if (plan == null || date.date().isBefore(plan.createdDateTime.date())) return null;
+  final doseReceiver = ref.watch(doseReceiversProvider).value?.firstWhereOrNull((receiver) => receiver.id == plan.doseReceiverID);
+  return doseReceiver == null ? null : (plan: plan, doseReceiver: doseReceiver);
+}
+
+/// [watchMedicationPlaceholder] が返すプランの時刻ごとに、薬が未登録のカードを並べる。
 class MedicationPlaceholderCards extends ConsumerWidget {
   /// カレンダーで選択している日。
   final DateTime date;
@@ -25,17 +37,18 @@ class MedicationPlaceholderCards extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final groupID = ref.watch(currentGroupIDProvider);
-    if (groupID == null || ref.watch(hasRegisteredMedicinesProvider).asData?.value != false) return const SizedBox.shrink();
-    final plan = ref.watch(onboardingMedicationPlanStoreProvider(userID: ref.watch(appUserIDProvider), groupID: groupID));
-    if (plan == null || date.date().isBefore(plan.createdDateTime.date())) return const SizedBox.shrink();
-    final doseReceiver = ref.watch(doseReceiversProvider).value?.firstWhereOrNull((receiver) => receiver.id == plan.doseReceiverID);
-    if (doseReceiver == null) return const SizedBox.shrink();
+    final placeholder = watchMedicationPlaceholder(ref: ref, date: date);
+    if (placeholder == null) return const SizedBox.shrink();
 
     return Column(
       children: [
-        for (final schedule in plan.schedules) ...[
-          MedicationPlaceholderTile(key: ValueKey(schedule.id), plan: plan, schedule: schedule, doseReceiverName: doseReceiver.name),
+        for (final schedule in placeholder.plan.schedules) ...[
+          MedicationPlaceholderTile(
+            key: ValueKey(schedule.id),
+            plan: placeholder.plan,
+            schedule: schedule,
+            doseReceiverName: placeholder.doseReceiver.name,
+          ),
           const SizedBox(height: 10),
         ],
       ],
