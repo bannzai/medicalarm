@@ -1,0 +1,16 @@
+# 画面レビュー用の画像を tmp/ui-review/<SCREEN_ID>.png に撮る helper (#699)。
+# 開いた直後の遷移のアニメーションと、開発ビルドの AdMob のポップアップ (allow_notification.yaml が閉じる) が写らないようにしてから撮る。
+# 引数 (runFlow の env):
+#   SCREEN_ID: 画像のファイル名 (拡張子なし)
+# helpers/ 配下は `maestro test maestro/flows` の実行対象に含まれない (allow_notification.yaml の先頭コメントを参照)。
+appId: com.bannzai.medicalarm
+---
+- runFlow:
+    when:
+      visible: "Dismiss"
+    commands:
+      - tapOn: "Dismiss"
+# 待ちの 3000ms は上限。カーソルの点滅のように止まらない動きがある画面では、上限まで待ってから撮る
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: tmp/ui-review/${SCREEN_ID}

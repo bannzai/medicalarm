@@ -4,6 +4,10 @@
 # helpers/ 配下は `maestro test maestro/flows` の実行対象に含まれない (allow_notification.yaml の先頭コメントを参照)。
 appId: com.bannzai.medicalarm
 ---
+- runFlow:
+    file: take_ui_review_screenshot.yaml
+    env:
+      SCREEN_ID: "onboarding"
 # 各画面のタップは、次の画面の選択肢が出るまでタップからやり直す (理由は tap_until_visible.yaml の先頭コメント)。
 # 質問の画面の切り替えは 250ms (OnboardingPage.transitionDuration) で、待ちの 5000ms は #583 で「はじめる」に使い通っていた値をそのまま使う
 - runFlow:
@@ -37,6 +41,10 @@ appId: com.bannzai.medicalarm
       TAP_TEXT: "1〜2種類"
       NEXT_TEXT: "プランを始める"
       NEXT_TIMEOUT: "10000"
+- runFlow:
+    file: take_ui_review_screenshot.yaml
+    env:
+      SCREEN_ID: "onboarding_plan_result"
 # 既存のプレミアム紹介シート。待ちの 10000ms は変更前にシートを待っていた値
 - runFlow:
     file: tap_until_visible.yaml
@@ -44,6 +52,10 @@ appId: com.bannzai.medicalarm
       TAP_TEXT: "プランを始める"
       NEXT_TEXT: "プレミアムプラン"
       NEXT_TIMEOUT: "10000"
+- runFlow:
+    file: take_ui_review_screenshot.yaml
+    env:
+      SCREEN_ID: "premium_introduction_sheet"
 # 左上の閉じるボタン (CloseButton のツールチップ「閉じる」) で閉じると、薬登録の案内の画面が出る。
 # 待ちの 15000ms は変更前に案内の画面を待っていた値
 - runFlow:
