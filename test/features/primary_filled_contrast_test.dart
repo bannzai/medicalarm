@@ -1,32 +1,14 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:medicalarm/components/calendar/day/tile.dart';
 import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/utils/date_time/weekday.dart';
+import '../support/contrast.dart';
 
 // #287: 白文字 × AppColors.primary はコントラスト比 2.60:1 で WCAG AA (通常文字 4.5:1) に届かない。
 // 白文字を載せる塗り面だけを AppColors.primaryFilled に差し替える方針の回帰テスト。
 void main() {
-  /// WCAG 2.1 の相対輝度。https://www.w3.org/TR/WCAG21/#dfn-relative-luminance
-  double relativeLuminance({required Color color}) {
-    double channel({required double value}) {
-      // sRGB の 8bit 値を 0..1 に正規化した上で線形化する
-      return value <= 0.03928 ? value / 12.92 : math.pow((value + 0.055) / 1.055, 2.4).toDouble();
-    }
-
-    return 0.2126 * channel(value: color.r) + 0.7152 * channel(value: color.g) + 0.0722 * channel(value: color.b);
-  }
-
-  /// WCAG 2.1 のコントラスト比。https://www.w3.org/TR/WCAG21/#dfn-contrast-ratio
-  double contrastRatio({required Color foreground, required Color background}) {
-    final foregroundLuminance = relativeLuminance(color: foreground);
-    final backgroundLuminance = relativeLuminance(color: background);
-    return (math.max(foregroundLuminance, backgroundLuminance) + 0.05) / (math.min(foregroundLuminance, backgroundLuminance) + 0.05);
-  }
-
   /// アプリと同じ Material 2 テーマのうち、本テストが検証する塗り面に関わる設定だけを再現する。
   /// lib/main.dart の App は Firebase 初期化済みのプロバイダを前提とするため widget test から共有できず、
   /// 検証対象 (colorScheme / appBarTheme / elevatedButtonTheme / useMaterial3) だけを写している。
@@ -51,7 +33,7 @@ void main() {
   });
 
   test('AppColors.primary と白のコントラスト比は 4.5:1 未満のままである', () {
-    // primary はアイコン・見出し等のアクセントとして据え置く方針の確認。
+    // primary は飾りのアイコン・枠線等のアクセントとして据え置く方針の確認。
     // primary 自体を暗くする変更が入ったら primaryFilled との使い分けを見直す
     expect(contrastRatio(foreground: Colors.white, background: AppColors.primary), lessThan(4.5));
   });
