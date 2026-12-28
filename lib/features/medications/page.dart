@@ -31,9 +31,11 @@ import 'package:medicalarm/features/medicines/page.dart';
 import 'package:medicalarm/features/preium_introduction/premium_introduction_sheet.dart';
 import 'package:medicalarm/provider/app_user.dart';
 import 'package:medicalarm/provider/current_group_id.dart';
+import 'package:medicalarm/provider/dose_receiver.dart';
 import 'package:medicalarm/provider/group_member_notification_settings.dart';
 import 'package:medicalarm/provider/medication_history.dart';
 import 'package:medicalarm/provider/medicine.dart';
+import 'package:medicalarm/provider/onboarding_medication_plan.dart';
 import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/analytics/error.dart';
@@ -156,7 +158,11 @@ class MedicationsPageBody extends HookConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            if (!customerInfo.hasPremiumEntitlement && !showsPlaceholder) ...[
+                            // カードを出すかが決まる前に広告を出すと、未登録の利用者に広告が一瞬見えてから消えるため、読み込みの間は出さない
+                            if (!customerInfo.hasPremiumEntitlement &&
+                                !showsPlaceholder &&
+                                ref.watch(hasRegisteredMedicinesProvider) is! AsyncLoading &&
+                                ref.watch(doseReceiversProvider) is! AsyncLoading) ...[
                               const AdMob(),
                             ],
                             if (customerInfo.isInPromotion) ...[

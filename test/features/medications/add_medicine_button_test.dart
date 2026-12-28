@@ -458,6 +458,22 @@ void main() {
     expect(find.byType(AdMob), findsNothing);
   });
 
+  testWidgets('プレミアムに未加入でも、登録済みの薬があるかの読み込みが終わるまでは広告を出さない', (tester) async {
+    final hasRegisteredMedicines = StreamController<bool>();
+    addTearDown(hasRegisteredMedicines.close);
+    await _pumpScreen(
+      tester,
+      screen: const MedicationsPage(),
+      plan: _plan(hours: [8], createdDateTime: _fixedNow),
+      medicines: [],
+      hasPremiumEntitlement: false,
+      hasRegisteredMedicines: hasRegisteredMedicines.stream,
+    );
+
+    expect(find.byType(MedicationsPageBody), findsOneWidget);
+    expect(find.byType(AdMob), findsNothing);
+  });
+
   testWidgets('プレミアムに未加入で薬を登録した後は、広告を出す', (tester) async {
     await _pumpScreen(
       tester,
