@@ -32,6 +32,7 @@ class OnboardingPlanResultStep extends StatelessWidget {
     final recommendsPremium = onboardingRecommendsPremium(careTarget: careTarget, dailyDoseCount: dailyDoseCount, medicineCount: medicineCount);
 
     return OnboardingStepLayout(
+      isBottomAttachedToContent: false,
       title: L.onboardingPlanResultTitle,
       subtitle: goal == null ? null : L.onboardingPlanResultGoalFormat(goal.label),
       bottom: ElevatedButton(

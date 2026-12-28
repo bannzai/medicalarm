@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:medicalarm/entity/medicine.dart';
+import 'package:medicalarm/features/localization/l.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
 
 class MedicineScheduleDeleteButton extends StatelessWidget {
@@ -15,6 +16,7 @@ class MedicineScheduleDeleteButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
+      tooltip: L.deleteMedicationSchedule,
       onPressed: () {
         analytics.logEvent(name: 'med_schedule_delete_pressed');
         schedules.value = schedules.value.where((element) => element != schedule).toList();

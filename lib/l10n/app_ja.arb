@@ -1,18 +1,42 @@
 {
   "@@locale": "ja",
   "onboardingMedicationRegistrationTitle": "最初のお薬を登録しましょう",
-  "onboardingMedicationRegistrationBody": "服用時刻を仮に用意しました\nお薬に合わせて変更できます",
-  "@onboardingMedicationRegistrationBody": {
-    "description": "オンボーディングの回答から服用時刻を仮に作ってあることを伝え、お薬に合わせて変えられると案内する説明文。「仮に用意した」は、アプリが下書きとして先に作った状態を指す"
+  "onboardingMedicationExampleBody": "登録できる飲み方の例です",
+  "@onboardingMedicationExampleBody": {
+    "description": "最初の薬の登録を勧める画面の説明文。下に並ぶカードが、このアプリに登録できる薬の飲み方の見本だと伝える"
+  },
+  "onboardingMedicationExampleChild": "子供",
+  "@onboardingMedicationExampleChild": {
+    "description": "飲み方の例のカードの見出し。薬を飲む人が利用者の子供であることを表す。onboardingCareTargetSelf (自分) と同じ並びに出すため、同じ言い回しにそろえる"
+  },
+  "onboardingMedicationExampleChildDosage": "1日2回、1回に1錠",
+  "@onboardingMedicationExampleChildDosage": {
+    "description": "飲み方の例のカードで、1日に飲む回数と1回に飲む錠剤の数を表す"
+  },
+  "onboardingMedicationExampleSelfDosage": "1日1回、1回に3錠",
+  "@onboardingMedicationExampleSelfDosage": {
+    "description": "飲み方の例のカードで、1日に飲む回数と1回に飲む錠剤の数を表す"
+  },
+  "onboardingMedicationExampleParent": "親",
+  "@onboardingMedicationExampleParent": {
+    "description": "飲み方の例のカードの見出し。薬を飲む人が利用者の親 (高齢の父か母) であることを表す。onboardingCareTargetSelf (自分) と同じ並びに出すため、同じ言い回しにそろえる"
+  },
+  "onboardingMedicationExampleParentDosage": "1日3回、1回に粉薬1包",
+  "@onboardingMedicationExampleParentDosage": {
+    "description": "飲み方の例のカードで、1日に飲む回数と1回に飲む粉薬の袋の数を表す"
   },
   "onboardingMedicationLater": "あとで",
   "@onboardingMedicationLater": {
     "description": "オンボーディングのお薬登録画面で、登録せずに画面を閉じて後回しにするボタンのテキスト。時刻ではなく「今はやらない」の意味"
   },
   "onboardingMedicationPlaceholderTitle": "お薬が未登録です",
-  "onboardingMedicationPlaceholderBody": "この時刻にお薬の登録をお知らせします",
+  "onboardingMedicationPlaceholderBody": "薬を登録するまで、毎日この時刻に登録のお知らせが届きます",
   "@onboardingMedicationPlaceholderBody": {
-    "description": "仮の服用時刻だけがある状態のカードに出す説明文。「この時刻」は同じカードに表示している時刻を指し、その時刻になったらお薬の登録を通知で知らせると伝える"
+    "description": "仮の服用時刻だけがある状態のカードに出す説明文。「この時刻」は同じカードに表示している時刻を指し、薬を 1 つ登録するまでの間、薬の登録を促す通知が毎日その時刻に届くと伝える。薬を飲む時刻の通知ではない。「登録」は同じカードのボタン addMedicine と同じ動詞で、「薬」も addMedicine と同じ語で訳す"
+  },
+  "onboardingMedicationPlaceholderDelete": "この時刻を削除",
+  "@onboardingMedicationPlaceholderDelete": {
+    "description": "仮の服用時刻だけがある状態のカードから、そのカードの時刻を消すボタンのテキスト。「この時刻」は同じカードに表示している時刻を指す"
   },
   "onboardingMedicationPlanNotificationBody": "お薬を登録して服薬リマインダーを設定しましょう",
   "retry": "再試行",
@@ -31,13 +55,13 @@
   "@completed": {
     "description": "フォームの入力や設定の変更などの操作が完了した際に使用するボタンテキスト"
   },
-  "medicineRegistration": "お薬登録画面",
+  "medicineRegistration": "薬の登録",
   "@medicineRegistration": {
-    "description": "お薬の新規登録・編集画面のタイトル"
+    "description": "薬の新規登録・編集のフォームの見出し。「画面」に当たる語は付けず、短い名詞句で訳す"
   },
   "medicineName": "薬の名前",
   "@medicineName": {
-    "description": "お薬登録フォームでの薬の名前を入力するフィールドのプレースホルダー"
+    "description": "お薬登録フォームでの薬の名前を入力するフィールドのラベル"
   },
   "medicineList": "お薬一覧",
   "@medicineList": {
@@ -175,13 +199,33 @@
   "@specificWeekdaysDescription": {
     "description": "特定の曜日の服用頻度の説明文"
   },
-  "medicineFormValidationError": "名前と服用スケジュールを入力してください",
-  "@medicineFormValidationError": {
-    "description": "お薬登録フォームでの入力バリデーションエラーメッセージ"
+  "medicineNameExample": "例: 痛み止め、ビタミンC",
+  "@medicineNameExample": {
+    "description": "薬の名前の入力欄が空の時に欄の中に薄く出す入力の例"
   },
-  "quantity": "容量",
+  "medicineNameRequired": "薬の名前を入力してください",
+  "@medicineNameRequired": {
+    "description": "薬の名前が未入力の間、名前の欄のすぐ下に赤で出す案内。名前は人ではなく薬の名前"
+  },
+  "medicationScheduleRequired": "服用スケジュールを1つ以上追加してください",
+  "@medicationScheduleRequired": {
+    "description": "服用スケジュールが 1 つも無い間、服用スケジュールの見出しのすぐ下に赤で出す案内"
+  },
+  "medicationScheduleExample": "例: 8:00に1錠、20:00に1錠",
+  "@medicationScheduleExample": {
+    "description": "服用スケジュールが 1 つも無い間、追加を促す案内の下に出す例。時刻と 1 回に飲む量の組"
+  },
+  "deleteMedicine": "薬を削除",
+  "@deleteMedicine": {
+    "description": "薬の編集フォームの見出しの右に置く、薬そのものを削除するボタンの文字。幅が狭いため短く訳す"
+  },
+  "deleteMedicationSchedule": "服用スケジュールを削除",
+  "@deleteMedicationSchedule": {
+    "description": "服用スケジュールの行のゴミ箱のアイコンのボタンの tooltip。押すとその行だけを削除する"
+  },
+  "quantity": "1回の量",
   "@quantity": {
-    "description": "服用量を入力するフィールドのラベル"
+    "description": "1回に飲む量 (例: 1錠、100mg) を入力する幅の狭いフィールドのラベル。容器の容積・収容力の意味ではない。短く訳す"
   },
   "quantityExample": "例: 1錠、100mg",
   "@quantityExample": {
@@ -443,9 +487,13 @@
   "@notificationScheduleLimit": {
     "description": "通知スケジュールの上限を説明するテキストの一部"
   },
-  "addMedicine": "お薬を追加",
+  "addMedicine": "お薬を登録",
   "@addMedicine": {
-    "description": "お薬を追加するボタンのテキスト"
+    "description": "お薬を登録するボタンのテキスト"
+  },
+  "medicineAddManually": "手入力で登録",
+  "@medicineAddManually": {
+    "description": "薬を登録するボタンを押した後に出す選択肢のうち、登録のフォームに手で入力する方。もう 1 つの選択肢 medicineImageImport (画像から登録) と並べて出す。日本語以外の addMedicine と medicineImageImport は「追加する」(add) に当たる動詞で訳してあるため、この文も同じ動詞で訳す (英語なら Add manually)"
   },
   "medicineMaxCount": "お薬は{count}つまで登録できます。",
   "@medicineMaxCount": {
@@ -1165,7 +1213,7 @@
       }
     }
   },
-  "medicineImageImportAddCount": "{count}件を追加",
+  "medicineImageImportAddCount": "{count}件を登録",
   "@medicineImageImportAddCount": {
     "description": "レビューシートで選択中の候補を登録する確定ボタンのラベル",
     "placeholders": {

@@ -4,6 +4,10 @@
 # helpers/ 配下は `maestro test maestro/flows` の実行対象に含まれない (allow_notification.yaml の先頭コメントを参照)。
 appId: com.bannzai.medicalarm
 ---
+- runFlow:
+    file: take_ui_review_screenshot.yaml
+    env:
+      SCREEN_ID: "onboarding"
 # 各画面のタップは、次の画面の選択肢が出るまでタップからやり直す (理由は tap_until_visible.yaml の先頭コメント)。
 # 質問の画面の切り替えは 250ms (OnboardingPage.transitionDuration) で、待ちの 5000ms は #583 で「はじめる」に使い通っていた値をそのまま使う
 - runFlow:
@@ -37,6 +41,10 @@ appId: com.bannzai.medicalarm
       TAP_TEXT: "1〜2種類"
       NEXT_TEXT: "プランを始める"
       NEXT_TIMEOUT: "10000"
+- runFlow:
+    file: take_ui_review_screenshot.yaml
+    env:
+      SCREEN_ID: "onboarding_plan_result"
 # 既存のプレミアム紹介シート。E2E の debug ビルドは RevenueCat に接続しない (#597) ため、料金プランの代わりに
 # 読み込みの失敗の画面 (閉じる・再試行) が出る。待ちの 10000ms は変更前にシートを待っていた値
 - runFlow:
@@ -45,7 +53,10 @@ appId: com.bannzai.medicalarm
       TAP_TEXT: "プランを始める"
       NEXT_TEXT: ".*料金プランを表示できません.*"
       NEXT_TIMEOUT: "10000"
-- takeScreenshot: tmp/onboarding-premium-sheet-debug
+- runFlow:
+    file: take_ui_review_screenshot.yaml
+    env:
+      SCREEN_ID: "premium_introduction_sheet"
 # 左上の閉じるボタン (CloseButton のツールチップ「閉じる」) で閉じると、薬登録の案内の画面が出る。
 # 待ちの 15000ms は変更前に案内の画面を待っていた値
 - runFlow:
@@ -55,8 +66,9 @@ appId: com.bannzai.medicalarm
       NEXT_TEXT: "最初のお薬を登録しましょう"
       NEXT_TIMEOUT: "15000"
 - assertNotVisible: ".*料金プランを表示できません.*"
-- assertVisible: "08:00"
-- assertVisible: "19:00"
+# 案内の画面には飲み方の例のカードだけが出て、回答から作った時刻 (08:00・19:00) は出ない
+- assertVisible: "(?s).*1日2回、1回に1錠.*"
+- assertNotVisible: "(?s).*08:00.*"
 - takeScreenshot: tmp/onboarding-followup-registration
 # 案内の画面を閉じた後は、開発ビルドの AdMob のポップアップ (allow_notification.yaml が閉じる) が服薬画面に重なることがあり、
 # 次の画面に必ず見える要素が無い。そのため tap_until_visible.yaml を使わず、案内の画面が消えるまでタップからやり直す。
