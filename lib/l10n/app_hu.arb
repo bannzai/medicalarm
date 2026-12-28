@@ -1,6 +1,7 @@
 {
   "@@locale": "hu",
   "onboardingMedicationRegistrationTitle": "Regisztrálja az első gyógyszerét",
+  "onboardingMedicationExampleBody": "Példák a hozzáadható gyógyszerszedési rendekre",
   "onboardingMedicationLater": "Később",
   "onboardingMedicationPlaceholderTitle": "Nincs regisztrált gyógyszer",
   "onboardingMedicationPlaceholderBody": "Ekkor emlékeztetünk a gyógyszer bevitelének rögzítésére",

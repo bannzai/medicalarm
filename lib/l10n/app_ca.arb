@@ -1,6 +1,7 @@
 {
   "@@locale": "ca",
   "onboardingMedicationRegistrationTitle": "Registra el teu primer medicament",
+  "onboardingMedicationExampleBody": "Exemples de pautes de medicació que pots afegir",
   "onboardingMedicationLater": "Més tard",
   "onboardingMedicationPlaceholderTitle": "No hi ha cap medicament registrat",
   "onboardingMedicationPlaceholderBody": "En aquesta hora t’avisarem perquè registris la medicació",

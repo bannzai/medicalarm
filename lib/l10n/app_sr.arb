@@ -1,6 +1,7 @@
 {
   "@@locale": "sr",
   "onboardingMedicationRegistrationTitle": "Региструјте свој први лек",
+  "onboardingMedicationExampleBody": "Примери начина узимања лекова које можете да додате",
   "onboardingMedicationLater": "Касније",
   "onboardingMedicationPlaceholderTitle": "Нема регистрованих лекова",
   "onboardingMedicationPlaceholderBody": "У ово време ћемо вас обавестити да региструјете лек",

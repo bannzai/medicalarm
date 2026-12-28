@@ -1,6 +1,7 @@
 {
   "@@locale": "pa",
   "onboardingMedicationRegistrationTitle": "ਆਪਣੀ ਪਹਿਲੀ ਦਵਾਈ ਰਜਿਸਟਰ ਕਰੋ",
+  "onboardingMedicationExampleBody": "ਦਵਾਈ ਲੈਣ ਦੇ ਉਹਨਾਂ ਤਰੀਕਿਆਂ ਦੀਆਂ ਉਦਾਹਰਨਾਂ ਜੋ ਤੁਸੀਂ ਸ਼ਾਮਲ ਕਰ ਸਕਦੇ ਹੋ",
   "onboardingMedicationLater": "ਬਾਅਦ ਵਿੱਚ",
   "onboardingMedicationPlaceholderTitle": "ਕੋਈ ਦਵਾਈ ਰਜਿਸਟਰ ਨਹੀਂ ਕੀਤੀ ਗਈ",
   "onboardingMedicationPlaceholderBody": "ਇਸ ਸਮੇਂ ਤੁਹਾਨੂੰ ਆਪਣੀ ਦਵਾਈ ਦਰਜ ਕਰਨ ਲਈ ਸੂਚਿਤ ਕੀਤਾ ਜਾਵੇਗਾ",

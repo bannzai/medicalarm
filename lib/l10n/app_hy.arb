@@ -1,6 +1,7 @@
 {
   "@@locale": "hy",
   "onboardingMedicationRegistrationTitle": "Գրանցեք ձեր առաջին դեղը",
+  "onboardingMedicationExampleBody": "Դեղերի ընդունման եղանակների օրինակներ, որոնք կարող եք ավելացնել",
   "onboardingMedicationLater": "Ավելի ուշ",
   "onboardingMedicationPlaceholderTitle": "Դեղեր գրանցված չեն",
   "onboardingMedicationPlaceholderBody": "Այս ժամին ձեզ կհիշեցնենք գրանցել ձեր դեղը",

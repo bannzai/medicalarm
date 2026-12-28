@@ -1,6 +1,7 @@
 {
   "@@locale": "te",
   "onboardingMedicationRegistrationTitle": "మీ మొదటి మందును నమోదు చేయండి",
+  "onboardingMedicationExampleBody": "మీరు జోడించగల మందులు తీసుకునే విధానాల ఉదాహరణలు",
   "onboardingMedicationLater": "తర్వాత",
   "onboardingMedicationPlaceholderTitle": "ఎలాంటి మందులు నమోదు కాలేదు",
   "onboardingMedicationPlaceholderBody": "ఈ సమయంలో మీ మందును నమోదు చేయమని మీకు తెలియజేస్తాము",

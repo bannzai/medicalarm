@@ -1,6 +1,7 @@
 {
   "@@locale": "gl",
   "onboardingMedicationRegistrationTitle": "Rexistra o teu primeiro medicamento",
+  "onboardingMedicationExampleBody": "Exemplos de pautas de medicación que podes engadir",
   "onboardingMedicationLater": "Máis tarde",
   "onboardingMedicationPlaceholderTitle": "Non hai medicamentos rexistrados",
   "onboardingMedicationPlaceholderBody": "Avisarémosche para rexistrar o teu medicamento a esta hora",

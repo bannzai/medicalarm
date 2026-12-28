@@ -1,6 +1,7 @@
 {
   "@@locale": "tr",
   "onboardingMedicationRegistrationTitle": "İlk ilacınızı kaydedin",
+  "onboardingMedicationExampleBody": "Ekleyebileceğiniz ilaç kullanım düzenlerine örnekler",
   "onboardingMedicationLater": "Daha sonra",
   "onboardingMedicationPlaceholderTitle": "Kayıtlı ilaç yok",
   "onboardingMedicationPlaceholderBody": "Bu saatte ilacınızı kaydetmeniz için sizi bilgilendireceğiz",

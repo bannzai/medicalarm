@@ -1,6 +1,7 @@
 {
   "@@locale": "en",
   "onboardingMedicationRegistrationTitle": "Register your first medication",
+  "onboardingMedicationExampleBody": "Examples of medication schedules you can add",
   "onboardingMedicationLater": "Later",
   "onboardingMedicationPlaceholderTitle": "No medications registered",
   "onboardingMedicationPlaceholderBody": "We’ll remind you to log your medication at this time",

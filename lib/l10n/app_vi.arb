@@ -1,6 +1,7 @@
 {
   "@@locale": "vi",
   "onboardingMedicationRegistrationTitle": "Đăng ký loại thuốc đầu tiên của bạn",
+  "onboardingMedicationExampleBody": "Ví dụ về cách dùng thuốc mà bạn có thể thêm",
   "onboardingMedicationLater": "Để sau",
   "onboardingMedicationPlaceholderTitle": "Chưa đăng ký thuốc nào",
   "onboardingMedicationPlaceholderBody": "Chúng tôi sẽ nhắc bạn ghi nhận thuốc vào thời điểm này",

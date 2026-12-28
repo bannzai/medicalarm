@@ -1,6 +1,7 @@
 {
   "@@locale": "ms",
   "onboardingMedicationRegistrationTitle": "Daftarkan ubat pertama anda",
+  "onboardingMedicationExampleBody": "Contoh jadual pengambilan ubat yang boleh anda tambah",
   "onboardingMedicationLater": "Nanti",
   "onboardingMedicationPlaceholderTitle": "Tiada ubat didaftarkan",
   "onboardingMedicationPlaceholderBody": "Kami akan mengingatkan anda untuk merekodkan ubat pada waktu ini",

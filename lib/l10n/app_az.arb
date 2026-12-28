@@ -1,6 +1,7 @@
 {
   "@@locale": "az",
   "onboardingMedicationRegistrationTitle": "İlk dərmanınızı qeydiyyatdan keçirin",
+  "onboardingMedicationExampleBody": "Qeyd edə biləcəyiniz dərman qəbulu qaydalarına nümunələr",
   "onboardingMedicationLater": "Sonra",
   "onboardingMedicationPlaceholderTitle": "Heç bir dərman qeydiyyatdan keçirilməyib",
   "onboardingMedicationPlaceholderBody": "Bu vaxt dərmanınızı qeyd etməyinizi xatırladacağıq",

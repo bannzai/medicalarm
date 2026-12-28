@@ -1,6 +1,7 @@
 {
   "@@locale": "fr",
   "onboardingMedicationRegistrationTitle": "Enregistrez votre premier médicament",
+  "onboardingMedicationExampleBody": "Exemples de prises de médicaments que vous pouvez ajouter",
   "onboardingMedicationLater": "Plus tard",
   "onboardingMedicationPlaceholderTitle": "Aucun médicament enregistré",
   "onboardingMedicationPlaceholderBody": "Nous vous rappellerons d’enregistrer votre médicament à cette heure",

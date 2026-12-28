@@ -1,6 +1,7 @@
 {
   "@@locale": "uz",
   "onboardingMedicationRegistrationTitle": "Birinchi dorini ro‘yxatdan o‘tkazing",
+  "onboardingMedicationExampleBody": "Qo‘shishingiz mumkin bo‘lgan dori qabul qilish tartiblariga misollar",
   "onboardingMedicationLater": "Keyinroq",
   "onboardingMedicationPlaceholderTitle": "Hech qanday dori ro‘yxatdan o‘tkazilmagan",
   "onboardingMedicationPlaceholderBody": "Bu vaqtda dorini qayd etishingizni eslatamiz",

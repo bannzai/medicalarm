@@ -1,6 +1,7 @@
 {
   "@@locale": "th",
   "onboardingMedicationRegistrationTitle": "ลงทะเบียนยาตัวแรกของคุณ",
+  "onboardingMedicationExampleBody": "ตัวอย่างวิธีรับประทานยาที่คุณสามารถเพิ่มได้",
   "onboardingMedicationLater": "ภายหลัง",
   "onboardingMedicationPlaceholderTitle": "ยังไม่มีการลงทะเบียนยา",
   "onboardingMedicationPlaceholderBody": "เราจะแจ้งเตือนให้คุณบันทึกยาของคุณในเวลานี้",

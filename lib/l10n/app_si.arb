@@ -1,6 +1,7 @@
 {
   "@@locale": "si",
   "onboardingMedicationRegistrationTitle": "ඔබේ පළමු ඖෂධය ලියාපදිංචි කරන්න",
+  "onboardingMedicationExampleBody": "ඔබට එක් කළ හැකි ඖෂධ ගැනීමේ ක්‍රම සඳහා උදාහරණ",
   "onboardingMedicationLater": "පසුව",
   "onboardingMedicationPlaceholderTitle": "ඖෂධ කිසිවක් ලියාපදිංචි කර නැත",
   "onboardingMedicationPlaceholderBody": "මෙම වේලාවේදී ඔබේ ඖෂධය සටහන් කරන ලෙස දැනුම් දෙන්නෙමු",

@@ -1,6 +1,7 @@
 {
   "@@locale": "ne",
   "onboardingMedicationRegistrationTitle": "आफ्नो पहिलो औषधि दर्ता गर्नुहोस्",
+  "onboardingMedicationExampleBody": "तपाईंले थप्न सक्ने औषधि खाने तरिकाका उदाहरणहरू",
   "onboardingMedicationLater": "पछि",
   "onboardingMedicationPlaceholderTitle": "कुनै पनि औषधि दर्ता गरिएको छैन",
   "onboardingMedicationPlaceholderBody": "यस समयमा तपाईंलाई औषधि दर्ता गर्न सूचित गरिनेछ",

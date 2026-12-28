@@ -1,6 +1,7 @@
 {
   "@@locale": "el",
   "onboardingMedicationRegistrationTitle": "Καταχωρίστε το πρώτο σας φάρμακο",
+  "onboardingMedicationExampleBody": "Παραδείγματα τρόπων λήψης φαρμάκων που μπορείτε να προσθέσετε",
   "onboardingMedicationLater": "Αργότερα",
   "onboardingMedicationPlaceholderTitle": "Δεν έχουν καταχωριστεί φάρμακα",
   "onboardingMedicationPlaceholderBody": "Θα σας ειδοποιήσουμε να καταχωρίσετε το φάρμακό σας αυτή την ώρα",

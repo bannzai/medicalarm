@@ -1,6 +1,7 @@
 {
   "@@locale": "fi",
   "onboardingMedicationRegistrationTitle": "Rekisteröi ensimmäinen lääkkeesi",
+  "onboardingMedicationExampleBody": "Esimerkkejä lääkkeenotto-ohjelmista, joita voit lisätä",
   "onboardingMedicationLater": "Myöhemmin",
   "onboardingMedicationPlaceholderTitle": "Lääkkeitä ei ole rekisteröity",
   "onboardingMedicationPlaceholderBody": "Muistutamme sinua kirjaamaan lääkkeesi tähän aikaan",

@@ -1,6 +1,7 @@
 {
   "@@locale": "nl",
   "onboardingMedicationRegistrationTitle": "Registreer je eerste medicijn",
+  "onboardingMedicationExampleBody": "Voorbeelden van innameschema’s die je kunt toevoegen",
   "onboardingMedicationLater": "Later",
   "onboardingMedicationPlaceholderTitle": "Geen medicijnen geregistreerd",
   "onboardingMedicationPlaceholderBody": "Op dit tijdstip krijg je een melding om je medicijn te registreren",

@@ -1,6 +1,7 @@
 {
   "@@locale": "uk",
   "onboardingMedicationRegistrationTitle": "Зареєструйте свій перший препарат",
+  "onboardingMedicationExampleBody": "Приклади схем приймання ліків, які можна додати",
   "onboardingMedicationLater": "Пізніше",
   "onboardingMedicationPlaceholderTitle": "Ліки не зареєстровані",
   "onboardingMedicationPlaceholderBody": "У цей час ми нагадаємо вам зареєструвати ліки",

@@ -1,6 +1,7 @@
 {
   "@@locale": "cy",
   "onboardingMedicationRegistrationTitle": "Cofrestrwch eich meddyginiaeth gyntaf",
+  "onboardingMedicationExampleBody": "Enghreifftiau o ffyrdd o gymryd meddyginiaeth y gallwch eu hychwanegu",
   "onboardingMedicationLater": "Yn ddiweddarach",
   "onboardingMedicationPlaceholderTitle": "Nid oes unrhyw feddyginiaeth wedi'i chofrestru",
   "onboardingMedicationPlaceholderBody": "Byddwn yn eich hysbysu i gofrestru eich meddyginiaeth ar yr adeg hon",

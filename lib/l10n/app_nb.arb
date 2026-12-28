@@ -1,6 +1,7 @@
 {
   "@@locale": "nb",
   "onboardingMedicationRegistrationTitle": "Registrer din første medisin",
+  "onboardingMedicationExampleBody": "Eksempler på måter å ta medisiner på som du kan legge til",
   "onboardingMedicationLater": "Senere",
   "onboardingMedicationPlaceholderTitle": "Ingen medisiner er registrert",
   "onboardingMedicationPlaceholderBody": "Vi varsler deg om å registrere medisinen din på dette tidspunktet",

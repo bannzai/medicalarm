@@ -1,6 +1,7 @@
 {
   "@@locale": "cs",
   "onboardingMedicationRegistrationTitle": "Zaregistrujte svůj první lék",
+  "onboardingMedicationExampleBody": "Příklady způsobů užívání léků, které můžete přidat",
   "onboardingMedicationLater": "Později",
   "onboardingMedicationPlaceholderTitle": "Nejsou zaregistrovány žádné léky",
   "onboardingMedicationPlaceholderBody": "V tomto čase vás upozorníme, abyste zaznamenali užití léku",

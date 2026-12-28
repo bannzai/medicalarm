@@ -1,6 +1,7 @@
 {
   "@@locale": "lt",
   "onboardingMedicationRegistrationTitle": "Užregistruokite pirmąjį vaistą",
+  "onboardingMedicationExampleBody": "Vaistų vartojimo būdų, kuriuos galite pridėti, pavyzdžiai",
   "onboardingMedicationLater": "Vėliau",
   "onboardingMedicationPlaceholderTitle": "Vaistų neužregistruota",
   "onboardingMedicationPlaceholderBody": "Šiuo metu priminsime užregistruoti vaistus",

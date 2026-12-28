@@ -1,6 +1,7 @@
 {
   "@@locale": "bn",
   "onboardingMedicationRegistrationTitle": "আপনার প্রথম ওষুধটি নিবন্ধন করুন",
+  "onboardingMedicationExampleBody": "যেভাবে ওষুধ খাওয়ার নিয়ম যোগ করতে পারেন, তার উদাহরণ",
   "onboardingMedicationLater": "পরে",
   "onboardingMedicationPlaceholderTitle": "কোনো ওষুধ নিবন্ধিত নেই",
   "onboardingMedicationPlaceholderBody": "এই সময়ে ওষুধ নিবন্ধনের জন্য আপনাকে জানানো হবে",

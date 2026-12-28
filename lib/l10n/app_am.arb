@@ -1,6 +1,7 @@
 {
   "@@locale": "am",
   "onboardingMedicationRegistrationTitle": "የመጀመሪያውን መድኃኒትዎን ይመዝግቡ",
+  "onboardingMedicationExampleBody": "መመዝገብ የሚችሉት የመድኃኒት አወሳሰድ ምሳሌዎች ናቸው",
   "onboardingMedicationLater": "በኋላ",
   "onboardingMedicationPlaceholderTitle": "ምንም መድኃኒት አልተመዘገበም",
   "onboardingMedicationPlaceholderBody": "በዚህ ሰዓት መድኃኒትዎን እንዲመዘግቡ እናሳውቅዎታለን",
