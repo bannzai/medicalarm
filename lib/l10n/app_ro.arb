@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "Înregistrați primul medicament",
   "onboardingMedicationExampleBody": "Exemple de scheme de administrare a medicamentelor pe care le poți adăuga",
   "onboardingMedicationExampleChild": "Copil",
+  "onboardingMedicationExampleChildDosage": "De 2 ori pe zi, câte 1 comprimat",
   "onboardingMedicationLater": "Mai târziu",
   "onboardingMedicationPlaceholderTitle": "Nu există medicamente înregistrate",
   "onboardingMedicationPlaceholderBody": "Vă vom anunța să înregistrați medicamentul la această oră",

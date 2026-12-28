@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "Skráðu fyrsta lyfið þitt",
   "onboardingMedicationExampleBody": "Dæmi um lyfjatöku sem þú getur bætt við",
   "onboardingMedicationExampleChild": "Barn",
+  "onboardingMedicationExampleChildDosage": "2 sinnum á dag, 1 tafla í hvert sinn",
   "onboardingMedicationLater": "Síðar",
   "onboardingMedicationPlaceholderTitle": "Engin lyf skráð",
   "onboardingMedicationPlaceholderBody": "Við látum þig vita að skrá lyfið þitt á þessum tíma",

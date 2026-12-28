@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "Zarejestruj swój pierwszy lek",
   "onboardingMedicationExampleBody": "Przykłady schematów przyjmowania leków, które możesz dodać",
   "onboardingMedicationExampleChild": "Dziecko",
+  "onboardingMedicationExampleChildDosage": "2 razy dziennie, po 1 tabletce",
   "onboardingMedicationLater": "Później",
   "onboardingMedicationPlaceholderTitle": "Nie zarejestrowano żadnych leków",
   "onboardingMedicationPlaceholderBody": "O tej porze przypomnimy Ci o zarejestrowaniu leku",

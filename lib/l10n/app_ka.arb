@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "დაარეგისტრირეთ თქვენი პირველი მედიკამენტი",
   "onboardingMedicationExampleBody": "წამლის მიღების წესების მაგალითები, რომელთა დამატებაც შეგიძლიათ",
   "onboardingMedicationExampleChild": "შვილი",
+  "onboardingMedicationExampleChildDosage": "დღეში 2-ჯერ, თითო ჯერზე 1 ტაბლეტი",
   "onboardingMedicationLater": "მოგვიანებით",
   "onboardingMedicationPlaceholderTitle": "მედიკამენტები რეგისტრირებული არ არის",
   "onboardingMedicationPlaceholderBody": "ამ დროს შეგატყობინებთ, რომ დაარეგისტრიროთ თქვენი წამალი",

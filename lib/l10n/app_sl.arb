@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "Registrirajte svoje prvo zdravilo",
   "onboardingMedicationExampleBody": "Primeri načinov jemanja zdravil, ki jih lahko dodate",
   "onboardingMedicationExampleChild": "Otrok",
+  "onboardingMedicationExampleChildDosage": "2-krat na dan, vsakič 1 tableta",
   "onboardingMedicationLater": "Pozneje",
   "onboardingMedicationPlaceholderTitle": "Ni registriranih zdravil",
   "onboardingMedicationPlaceholderBody": "Ob tem času vas bomo obvestili, da zabeležite svoje zdravilo",

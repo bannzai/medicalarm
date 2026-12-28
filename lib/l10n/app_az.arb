@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "İlk dərmanınızı qeydiyyatdan keçirin",
   "onboardingMedicationExampleBody": "Qeyd edə biləcəyiniz dərman qəbulu qaydalarına nümunələr",
   "onboardingMedicationExampleChild": "Uşaq",
+  "onboardingMedicationExampleChildDosage": "Gündə 2 dəfə, hər dəfə 1 tablet",
   "onboardingMedicationLater": "Sonra",
   "onboardingMedicationPlaceholderTitle": "Heç bir dərman qeydiyyatdan keçirilməyib",
   "onboardingMedicationPlaceholderBody": "Bu vaxt dərmanınızı qeyd etməyinizi xatırladacağıq",

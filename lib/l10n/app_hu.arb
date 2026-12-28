@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "Regisztrálja az első gyógyszerét",
   "onboardingMedicationExampleBody": "Példák a hozzáadható gyógyszerszedési rendekre",
   "onboardingMedicationExampleChild": "Gyermek",
+  "onboardingMedicationExampleChildDosage": "Naponta 2-szer, alkalmanként 1 tabletta",
   "onboardingMedicationLater": "Később",
   "onboardingMedicationPlaceholderTitle": "Nincs regisztrált gyógyszer",
   "onboardingMedicationPlaceholderBody": "Ekkor emlékeztetünk a gyógyszer bevitelének rögzítésére",

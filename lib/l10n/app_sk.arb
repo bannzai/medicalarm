@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "Zaregistrujte svoj prvý liek",
   "onboardingMedicationExampleBody": "Príklady spôsobov užívania liekov, ktoré môžete pridať",
   "onboardingMedicationExampleChild": "Dieťa",
+  "onboardingMedicationExampleChildDosage": "2-krát denne, vždy 1 tableta",
   "onboardingMedicationLater": "Neskôr",
   "onboardingMedicationPlaceholderTitle": "Nie sú zaregistrované žiadne lieky",
   "onboardingMedicationPlaceholderBody": "V tomto čase vás upozorníme, aby ste zaznamenali užitie lieku",

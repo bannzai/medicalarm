@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "የመጀመሪያውን መድኃኒትዎን ይመዝግቡ",
   "onboardingMedicationExampleBody": "መመዝገብ የሚችሉት የመድኃኒት አወሳሰድ ምሳሌዎች ናቸው",
   "onboardingMedicationExampleChild": "ልጅ",
+  "onboardingMedicationExampleChildDosage": "በቀን 2 ጊዜ፣ በእያንዳንዱ ጊዜ 1 እንክብል",
   "onboardingMedicationLater": "በኋላ",
   "onboardingMedicationPlaceholderTitle": "ምንም መድኃኒት አልተመዘገበም",
   "onboardingMedicationPlaceholderBody": "በዚህ ሰዓት መድኃኒትዎን እንዲመዘግቡ እናሳውቅዎታለን",

@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "Анхны эмээ бүртгүүлээрэй",
   "onboardingMedicationExampleBody": "Нэмж болох эм уух хуваарийн жишээнүүд",
   "onboardingMedicationExampleChild": "Хүүхэд",
+  "onboardingMedicationExampleChildDosage": "Өдөрт 2 удаа, нэг удаад 1 шахмал",
   "onboardingMedicationLater": "Дараа",
   "onboardingMedicationPlaceholderTitle": "Бүртгэгдсэн эм байхгүй байна",
   "onboardingMedicationPlaceholderBody": "Энэ цагт эмээ бүртгэхийг танд сануулна",

@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "Reģistrējiet savas pirmās zāles",
   "onboardingMedicationExampleBody": "Piemēri zāļu lietošanas veidiem, kurus varat pievienot",
   "onboardingMedicationExampleChild": "Bērns",
+  "onboardingMedicationExampleChildDosage": "2 reizes dienā, pa 1 tabletei",
   "onboardingMedicationLater": "Vēlāk",
   "onboardingMedicationPlaceholderTitle": "Nav reģistrētu medikamentu",
   "onboardingMedicationPlaceholderBody": "Šajā laikā atgādināsim reģistrēt zāles",

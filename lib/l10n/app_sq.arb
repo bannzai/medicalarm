@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "Regjistroni ilaçin tuaj të parë",
   "onboardingMedicationExampleBody": "Shembuj të mënyrave të marrjes së barnave që mund të shtoni",
   "onboardingMedicationExampleChild": "Fëmija",
+  "onboardingMedicationExampleChildDosage": "2 herë në ditë, nga 1 tabletë çdo herë",
   "onboardingMedicationLater": "Më vonë",
   "onboardingMedicationPlaceholderTitle": "Nuk ka ilaçe të regjistruara",
   "onboardingMedicationPlaceholderBody": "Në këtë orë do t’ju njoftojmë të regjistroni ilaçin",

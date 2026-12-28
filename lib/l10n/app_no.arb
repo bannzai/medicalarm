@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "Registrer din første medisin",
   "onboardingMedicationExampleBody": "Eksempler på måter å ta medisiner på som du kan legge til",
   "onboardingMedicationExampleChild": "Barn",
+  "onboardingMedicationExampleChildDosage": "2 ganger daglig, 1 tablett hver gang",
   "onboardingMedicationLater": "Senere",
   "onboardingMedicationPlaceholderTitle": "Ingen medisiner er registrert",
   "onboardingMedicationPlaceholderBody": "Vi varsler deg om å registrere medisinen din på dette tidspunktet",

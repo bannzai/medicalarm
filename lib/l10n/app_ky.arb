@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "Биринчи дарыңызды каттаңыз",
   "onboardingMedicationExampleBody": "Кошо ала турган дары ичүү тартибинин мисалдары",
   "onboardingMedicationExampleChild": "Бала",
+  "onboardingMedicationExampleChildDosage": "Күнүнө 2 жолу, ар бир жолу 1 таблетка",
   "onboardingMedicationLater": "Кийинчерээк",
   "onboardingMedicationPlaceholderTitle": "Эч кандай дары катталган эмес",
   "onboardingMedicationPlaceholderBody": "Бул убакта дарыңызды каттоону эскертебиз",

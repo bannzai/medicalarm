@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "Registre o seu primeiro medicamento",
   "onboardingMedicationExampleBody": "Exemplos de horários de toma de medicamentos que pode adicionar",
   "onboardingMedicationExampleChild": "Filho ou filha",
+  "onboardingMedicationExampleChildDosage": "2 vezes por dia, 1 comprimido de cada vez",
   "onboardingMedicationLater": "Mais tarde",
   "onboardingMedicationPlaceholderTitle": "Nenhum medicamento registrado",
   "onboardingMedicationPlaceholderBody": "Avisaremos você para registrar seu medicamento neste horário",

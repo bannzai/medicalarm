@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "רשמו את התרופה הראשונה שלכם",
   "onboardingMedicationExampleBody": "דוגמאות לאופני נטילת תרופות שאפשר להוסיף",
   "onboardingMedicationExampleChild": "הילד או הילדה שלי",
+  "onboardingMedicationExampleChildDosage": "פעמיים ביום, טבליה אחת בכל פעם",
   "onboardingMedicationLater": "מאוחר יותר",
   "onboardingMedicationPlaceholderTitle": "לא נרשמו תרופות",
   "onboardingMedicationPlaceholderBody": "נזכיר לך לרשום את התרופה שלך בשעה זו",

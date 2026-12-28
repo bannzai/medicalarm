@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "अपनी पहली दवा रजिस्टर करें",
   "onboardingMedicationExampleBody": "दवा लेने के उन तरीकों के उदाहरण जिन्हें आप जोड़ सकते हैं",
   "onboardingMedicationExampleChild": "बच्चा",
+  "onboardingMedicationExampleChildDosage": "दिन में 2 बार, हर बार 1 गोली",
   "onboardingMedicationLater": "बाद में",
   "onboardingMedicationPlaceholderTitle": "कोई दवा पंजीकृत नहीं है",
   "onboardingMedicationPlaceholderBody": "इस समय आपको अपनी दवा दर्ज करने की सूचना मिलेगी",

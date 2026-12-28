@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "Գրանցեք ձեր առաջին դեղը",
   "onboardingMedicationExampleBody": "Դեղերի ընդունման եղանակների օրինակներ, որոնք կարող եք ավելացնել",
   "onboardingMedicationExampleChild": "Երեխա",
+  "onboardingMedicationExampleChildDosage": "Օրական 2 անգամ, յուրաքանչյուր անգամ՝ 1 հաբ",
   "onboardingMedicationLater": "Ավելի ուշ",
   "onboardingMedicationPlaceholderTitle": "Դեղեր գրանցված չեն",
   "onboardingMedicationPlaceholderBody": "Այս ժամին ձեզ կհիշեցնենք գրանցել ձեր դեղը",

@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "Регистрирайте първото си лекарство",
   "onboardingMedicationExampleBody": "Примери за начини на прием на лекарства, които можете да добавите",
   "onboardingMedicationExampleChild": "Дете",
+  "onboardingMedicationExampleChildDosage": "2 пъти дневно, по 1 таблетка",
   "onboardingMedicationLater": "По-късно",
   "onboardingMedicationPlaceholderTitle": "Няма регистрирани лекарства",
   "onboardingMedicationPlaceholderBody": "Ще ви напомним да регистрирате лекарството си по това време",

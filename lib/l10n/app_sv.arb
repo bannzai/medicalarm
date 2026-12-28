@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "Registrera ditt första läkemedel",
   "onboardingMedicationExampleBody": "Exempel på läkemedelsscheman som du kan lägga till",
   "onboardingMedicationExampleChild": "Barn",
+  "onboardingMedicationExampleChildDosage": "2 gånger om dagen, 1 tablett per gång",
   "onboardingMedicationLater": "Senare",
   "onboardingMedicationPlaceholderTitle": "Inga läkemedel registrerade",
   "onboardingMedicationPlaceholderBody": "Vi påminner dig om att registrera din medicin vid den här tiden",

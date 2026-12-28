@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "आफ्नो पहिलो औषधि दर्ता गर्नुहोस्",
   "onboardingMedicationExampleBody": "तपाईंले थप्न सक्ने औषधि खाने तरिकाका उदाहरणहरू",
   "onboardingMedicationExampleChild": "बच्चा",
+  "onboardingMedicationExampleChildDosage": "दिनमा २ पटक, प्रत्येक पटक १ चक्की",
   "onboardingMedicationLater": "पछि",
   "onboardingMedicationPlaceholderTitle": "कुनै पनि औषधि दर्ता गरिएको छैन",
   "onboardingMedicationPlaceholderBody": "यस समयमा तपाईंलाई औषधि दर्ता गर्न सूचित गरिनेछ",

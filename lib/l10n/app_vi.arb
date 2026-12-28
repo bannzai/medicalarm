@@ -3,6 +3,7 @@
   "onboardingMedicationRegistrationTitle": "Đăng ký loại thuốc đầu tiên của bạn",
   "onboardingMedicationExampleBody": "Ví dụ về cách dùng thuốc mà bạn có thể thêm",
   "onboardingMedicationExampleChild": "Con",
+  "onboardingMedicationExampleChildDosage": "Ngày 2 lần, mỗi lần 1 viên",
   "onboardingMedicationLater": "Để sau",
   "onboardingMedicationPlaceholderTitle": "Chưa đăng ký thuốc nào",
   "onboardingMedicationPlaceholderBody": "Chúng tôi sẽ nhắc bạn ghi nhận thuốc vào thời điểm này",
