@@ -163,10 +163,8 @@ void main() {
       await _pumpCalendarPage(tester, locale: 'ja', textScaleFactor: 1, diaries: const []);
       await _openDayDetailSheet(tester);
 
-      final borderRadius = tester
-          .widget<ClipRRect>(find.ancestor(of: _sheetFinder, matching: find.byType(ClipRRect)).first)
-          .borderRadius
-          .resolve(TextDirection.ltr);
+      final borderRadius =
+          tester.widget<ClipRRect>(find.ancestor(of: _sheetFinder, matching: find.byType(ClipRRect)).first).borderRadius.resolve(TextDirection.ltr);
       expect(borderRadius.topLeft.x, greaterThan(0));
       expect(borderRadius.topRight.x, greaterThan(0));
 
