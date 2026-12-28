@@ -10,6 +10,7 @@ appId: com.bannzai.medicalarm
 - retry:
     maxRetries: 3
     commands:
+      - runFlow: dismiss_ad_validator.yaml
       - runFlow:
           when:
             visible: ${PAGE_TEXT}

@@ -68,11 +68,15 @@ appId: com.bannzai.medicalarm
     env:
       PAGE_TEXT: "服用スケジュール通知設定"
       CLOSE_TEXT: "戻る"
-- scrollUntilVisible:
-    element:
-      text: "(?s)服用者.*"
-    direction: DOWN
-    centerElement: true
+- retry:
+    maxRetries: 3
+    commands:
+      - runFlow: helpers/dismiss_ad_validator.yaml
+      - scrollUntilVisible:
+          element:
+            text: "(?s)服用者.*"
+          direction: DOWN
+          centerElement: true
 - runFlow:
     file: helpers/tap_until_visible.yaml
     env:
@@ -216,13 +220,17 @@ appId: com.bannzai.medicalarm
     env:
       PAGE_TEXT: "招待コードで参加"
       CLOSE_TEXT: "戻る"
-- scrollUntilVisible:
-    element:
-      text: "機能要望"
-    direction: DOWN
-    centerElement: true
-    # 画面の静止待ちが長い回でも swipe を数回行える長さ (open_local_notifications_page.yaml と同じ)
-    timeout: 60000
+- retry:
+    maxRetries: 3
+    commands:
+      - runFlow: helpers/dismiss_ad_validator.yaml
+      - scrollUntilVisible:
+          element:
+            text: "機能要望"
+          direction: DOWN
+          centerElement: true
+          # 画面の静止待ちが長い回でも swipe を数回行える長さ (open_local_notifications_page.yaml と同じ)
+          timeout: 60000
 - runFlow:
     file: helpers/tap_until_visible.yaml
     env:
