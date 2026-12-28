@@ -137,14 +137,21 @@ class MedicineFormPage extends HookConsumerWidget {
                               },
                               // テーマの 16 では長い言語で見出しがほとんど残らないため、Material のボタンの文字の既定 (labelLarge) の 14 にする
                               child: ConstrainedBox(
-                                // 訳の長い言語 (フランス語の「Supprimer le médicament」等) では 2 行に折り返し、戻るボタンを除いた幅の半分ほどを見出しに残す
+                                // 訳の長い言語 (フランス語の「Supprimer le médicament」等) では折り返し、戻るボタンを除いた幅の半分ほどを見出しに残す
                                 constraints: const BoxConstraints(maxWidth: 120),
-                                child: Text(
-                                  L.deleteMedicine,
-                                  maxLines: 2,
-                                  textAlign: TextAlign.center,
-                                  textWidthBasis: TextWidthBasis.longestLine,
-                                  style: const TextStyle(fontSize: 14),
+                                // 1 つの単語が長い言語 (ウェールズ語の「meddyginiaeth」等) で文字を拡大しても、途中で切らずに入る大きさまで縮める
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: ConstrainedBox(
+                                    // 折り返す幅を文字と同じ倍率で広げ、拡大しても折り返す位置を変えない
+                                    constraints: BoxConstraints(maxWidth: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.34).scale(120)),
+                                    child: Text(
+                                      L.deleteMedicine,
+                                      textAlign: TextAlign.center,
+                                      textWidthBasis: TextWidthBasis.longestLine,
+                                      style: const TextStyle(fontSize: 14),
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),

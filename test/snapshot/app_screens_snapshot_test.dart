@@ -123,6 +123,15 @@ void main() {
     textScaleFactor: _largestTextScaleFactor,
     screen: () => MedicineFormPage(medicine: _medicines().first),
   );
+
+  // ウェールズ語は「薬を削除」の訳の 1 つの単語が最も長い (#694)
+  _snapshotTest(
+    name: 'medicine_form_edit_largest_text',
+    locale: const Locale('cy'),
+    height: _medicineFormLargestTextHeight,
+    textScaleFactor: _largestTextScaleFactor,
+    screen: () => MedicineFormPage(medicine: _medicines().first),
+  );
 }
 
 /// [screen] が返す画面を [locale] で描いて `goldens/<name>_<言語>.png` と比べるテストを登録する。

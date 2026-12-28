@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:medicalarm/entity/dose_receiver.dart';
@@ -296,7 +297,24 @@ void main() {
     expect(tester.getSize(find.widgetWithText(TextButton, L.deleteMedicine)).width, lessThanOrEqualTo(144));
     expect(tester.getRect(find.text(L.deleteMedicine)).height, lessThanOrEqualTo(kToolbarHeight));
     // 画面の幅 390 から、戻るボタン 56・削除のボタン 144・見出しの左右の余白 32 を引いた幅
-    expect(tester.getSize(find.descendant(of: find.byType(AppBar), matching: find.byType(FittedBox))).width, greaterThanOrEqualTo(150));
+    expect(tester.getSize(find.ancestor(of: find.text(L.medicineRegistration), matching: find.byType(FittedBox))).width, greaterThanOrEqualTo(150));
+  });
+
+  // 1 つの単語が最も長いウェールズ語で確かめる。行数を限ると、入らない文字が何の印も無く消える
+  testWidgets('1 つの単語が長い言語で文字を最大まで拡大しても、「薬を削除」の文字は消えずに枠に収まる', (tester) async {
+    L = lookupAppLocalizations(const Locale('cy'));
+    addTearDown(() => L = lookupAppLocalizations(const Locale('ja')));
+    await _openMedicineForm(
+      tester,
+      medicine: _medicine(name: 'テスト薬', schedules: _schedules(count: 1)),
+      textScaleFactor: 3.12,
+    );
+
+    expect(tester.takeException(), isNull);
+    final label = find.text(L.deleteMedicine);
+    expect(tester.renderObject<RenderParagraph>(find.descendant(of: label, matching: find.byType(RichText))).didExceedMaxLines, isFalse);
+    expect(tester.getRect(label).width, lessThanOrEqualTo(120.5));
+    expect(tester.getRect(label).height, lessThanOrEqualTo(kToolbarHeight + 0.5));
   });
 
   testWidgets('新しい登録では消す薬が無いため「薬を削除」を出さない', (tester) async {
