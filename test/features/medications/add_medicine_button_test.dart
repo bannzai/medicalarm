@@ -1,10 +1,16 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_core_platform_interface/test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:medicalarm/components/admob/admob.dart';
+import 'package:medicalarm/components/alert/image_picker.dart';
 import 'package:medicalarm/components/button/user_delete.dart';
+import 'package:medicalarm/components/loading/indicator.dart';
 import 'package:medicalarm/entity/dose_receiver.dart';
 import 'package:medicalarm/entity/medication_frequency.dart';
 import 'package:medicalarm/entity/medicine.dart';
@@ -14,7 +20,6 @@ import 'package:medicalarm/features/medications/components/add_button.dart';
 import 'package:medicalarm/features/medications/components/placeholder_cards.dart';
 import 'package:medicalarm/features/medications/page.dart';
 import 'package:medicalarm/features/medicine_form/page.dart';
-import 'package:medicalarm/features/medicine_image_import/import_button.dart';
 import 'package:medicalarm/features/medicines/page.dart';
 import 'package:medicalarm/features/resolver/database.dart';
 import 'package:medicalarm/provider/app_user.dart';
@@ -93,30 +98,29 @@ List<Medicine> _medicines({required int count}) => [
         ),
     ];
 
-/// プレミアム会員の CustomerInfo。無料会員の広告 (AdMob) はプラットフォームのビューでテストでは描けないため、広告が出ない状態にする。
-CustomerInfo _premiumCustomerInfo() {
-  const premiumEntitlement = {
-    'identifier': premiumEntitlementIdentifier,
-    'isActive': true,
-    'willRenew': true,
-    'latestPurchaseDate': '2026-01-01T00:00:00Z',
-    'originalPurchaseDate': '2026-01-01T00:00:00Z',
-    'productIdentifier': 'premium_monthly',
-    'isSandbox': false,
-    'ownershipType': 'PURCHASED',
-    'store': 'APP_STORE',
-    'periodType': 'NORMAL',
-    'verification': 'NOT_REQUESTED',
+/// プレミアムに加入しているかが [hasPremiumEntitlement] の CustomerInfo。
+CustomerInfo _customerInfo({required bool hasPremiumEntitlement}) {
+  final entitlements = {
+    if (hasPremiumEntitlement)
+      premiumEntitlementIdentifier: {
+        'identifier': premiumEntitlementIdentifier,
+        'isActive': true,
+        'willRenew': true,
+        'latestPurchaseDate': '2026-01-01T00:00:00Z',
+        'originalPurchaseDate': '2026-01-01T00:00:00Z',
+        'productIdentifier': 'premium_monthly',
+        'isSandbox': false,
+        'ownershipType': 'PURCHASED',
+        'store': 'APP_STORE',
+        'periodType': 'NORMAL',
+        'verification': 'NOT_REQUESTED',
+      },
   };
   return CustomerInfo.fromJson({
-    'entitlements': {
-      'all': {premiumEntitlementIdentifier: premiumEntitlement},
-      'active': {premiumEntitlementIdentifier: premiumEntitlement},
-      'verification': 'NOT_REQUESTED',
-    },
+    'entitlements': {'all': entitlements, 'active': entitlements, 'verification': 'NOT_REQUESTED'},
     'allPurchaseDates': <String, dynamic>{},
-    'activeSubscriptions': const ['premium_monthly'],
-    'allPurchasedProductIdentifiers': const ['premium_monthly'],
+    'activeSubscriptions': [if (hasPremiumEntitlement) 'premium_monthly'],
+    'allPurchasedProductIdentifiers': [if (hasPremiumEntitlement) 'premium_monthly'],
     'nonSubscriptionTransactions': const <dynamic>[],
     'firstSeen': '2026-01-01T00:00:00Z',
     'originalAppUserId': _userID,
@@ -126,12 +130,16 @@ CustomerInfo _premiumCustomerInfo() {
 }
 
 /// [plan] を端末に保存し、薬を [medicines] だけ登録した状態で [screen] を表示する。
+/// 広告 (AdMob) は iOS 以外では組み立ての途中で UnimplementedError になるため、既定ではプレミアム会員にして広告を出さない。
+/// 表示した後に薬が登録される場面は、[activeMedicines]・[hasRegisteredMedicines] で差し替えて作る。
 /// カードを出すかの判定に使う値の読み込み中・失敗は、[hasRegisteredMedicines]・[doseReceivers] で差し替えて作る。
 Future<void> _pumpScreen(
   WidgetTester tester, {
   required Widget screen,
   required OnboardingMedicationPlan? plan,
   required List<Medicine> medicines,
+  bool hasPremiumEntitlement = true,
+  Stream<List<Medicine>>? activeMedicines,
   Stream<bool>? hasRegisteredMedicines,
   Stream<List<DoseReceiver>>? doseReceivers,
 }) async {
@@ -153,8 +161,8 @@ Future<void> _pumpScreen(
       userGroupsProvider.overrideWith((ref) => Stream.value([])),
       isAppleLinkedProvider.overrideWith((ref) => false),
       isGoogleLinkedProvider.overrideWith((ref) => false),
-      customerInfoProvider.overrideWith((ref) => Stream.value(_premiumCustomerInfo())),
-      activeMedicinesProvider.overrideWith((ref) => Stream.value(medicines)),
+      customerInfoProvider.overrideWith((ref) => Stream.value(_customerInfo(hasPremiumEntitlement: hasPremiumEntitlement))),
+      activeMedicinesProvider.overrideWith((ref) => activeMedicines ?? Stream.value(medicines)),
       hasRegisteredMedicinesProvider.overrideWith((ref) => hasRegisteredMedicines ?? Stream.value(medicines.isNotEmpty)),
       doseReceiversProvider.overrideWith((ref) => doseReceivers ?? Stream.value([DoseReceiver.firstUser(userID: _userID)])),
       medicationHistoriesByDateProvider.overrideWith((ref, date) => Stream.value([])),
@@ -165,29 +173,53 @@ Future<void> _pumpScreen(
   await tester.pumpAndSettle();
 }
 
-/// [ancestorType] の中にある「お薬を追加」のボタン。
+/// [ancestorType] の中にある「お薬を登録」のボタン。
 Finder _addMedicineButton({required Type ancestorType}) => find.descendant(
       of: find.byType(ancestorType),
       matching: find.widgetWithText(ElevatedButton, L.addMedicine),
     );
 
-/// 画面の下の「画像から登録」のボタンが出ていて、押せるかどうかが [enabled] と一致することを確かめる。
-void _expectImageImportButton(WidgetTester tester, {required bool enabled}) {
-  expect(
-    tester.widget<TextButton>(find.descendant(of: find.byType(MedicineImageImportButton), matching: find.byType(TextButton))).onPressed,
-    enabled ? isNotNull : isNull,
-  );
+/// 登録のボタンを押して、手入力と画像の 2 つの選択肢を出す。
+Future<void> _openAddMethodDialog(WidgetTester tester, {required Finder button}) async {
+  await tester.tap(button);
+  await tester.pumpAndSettle();
+  expect(find.widgetWithText(ListTile, L.medicineAddManually), findsOneWidget);
+  expect(find.widgetWithText(ListTile, L.medicineImageImport), findsOneWidget);
 }
 
-/// 未登録の時刻のカードと画面の下とで、「お薬を追加」のボタンが重ねて出ないことを検証する。
+/// 選択肢から画像を選び、画像の選択を終えて、AI への送信の確認が出ている状態 (読み取りの処理中) にする。
+/// 端末の写真の選択画面はテストでは開けないため、写真を選んだ結果を直接返す。
+Future<void> _startImageImport(WidgetTester tester, {required Finder button}) async {
+  await _openAddMethodDialog(tester, button: button);
+  await tester.tap(find.text(L.medicineImageImport));
+  await tester.pumpAndSettle();
+  Navigator.of(tester.element(find.byType(ImagePickerDialog))).pop(XFile('test.jpg'));
+  // 処理中の表示は動き続け、pumpAndSettle では終わらないため、ダイアログの開閉 (150ms) が終わる時間だけ進める
+  for (var i = 0; i < 10; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+  expect(find.text(L.medicineImageImportConsentTitle), findsOneWidget);
+}
+
+/// 登録のボタンがすべて、処理中の表示を出して押せなくなっていることを確かめる。
+void _expectImporting(WidgetTester tester, {required Finder buttons, required int count}) {
+  expect(buttons, findsNWidgets(count));
+  expect(tester.widgetList<ElevatedButton>(buttons).map((button) => button.onPressed), everyElement(isNull));
+  expect(find.descendant(of: buttons, matching: find.byType(Indicator)), findsNWidgets(count));
+}
+
+/// 薬を登録する入口が 1 つのボタンにまとまり、押した後に手入力か画像かを選べることを検証する。
 void main() {
+  setupFirebaseCoreMocks();
+  // 画像の読み取りが参照する Cloud Functions のインスタンスを作れるようにする
+  setUpAll(Firebase.initializeApp);
   setUp(() {
     fixedNowForTesting = _fixedNow;
     mockAppLinksEventChannel();
   });
   tearDown(() => fixedNowForTesting = null);
 
-  testWidgets('未登録の時刻のカードが出ている間は、お薬を追加はカードの中だけに出て画像から登録は残る', (tester) async {
+  testWidgets('未登録の時刻のカードが出ている間は、登録のボタンはカードの中だけに出て、画面の下には何も出ない', (tester) async {
     await _pumpScreen(
       tester,
       screen: const MedicationsPage(),
@@ -197,10 +229,10 @@ void main() {
 
     expect(_addMedicineButton(ancestorType: MedicationPlaceholderTile), findsNWidgets(3));
     expect(_addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild), findsNothing);
-    _expectImageImportButton(tester, enabled: true);
+    expect(find.text(L.medicineImageImport), findsNothing);
   });
 
-  testWidgets('カードのお薬を追加を押すと、決めてある時刻をすべて初めから入れた登録画面が開く', (tester) async {
+  testWidgets('カードのお薬を登録から手入力を選ぶと、決めてある時刻をすべて初めから入れた登録画面が開く', (tester) async {
     await _pumpScreen(
       tester,
       screen: const MedicationsPage(),
@@ -208,24 +240,26 @@ void main() {
       medicines: [],
     );
 
-    await tester.tap(_addMedicineButton(ancestorType: MedicationPlaceholderTile).at(1));
+    await _openAddMethodDialog(tester, button: _addMedicineButton(ancestorType: MedicationPlaceholderTile).at(1));
+    await tester.tap(find.text(L.medicineAddManually));
     await tester.pumpAndSettle();
 
     expect(tester.widget<MedicineFormPage>(find.byType(MedicineFormPage)).initialSchedules.map((schedule) => schedule.hour), [8, 12, 19]);
   });
 
-  testWidgets('時刻を決めていない時は、画面の下にお薬を追加と画像から登録が出て、時刻の入っていない登録画面が開く', (tester) async {
+  testWidgets('時刻を決めていない時は、画面の下にお薬を登録だけが出て、手入力を選ぶと時刻の入っていない登録画面が開く', (tester) async {
     await _pumpScreen(tester, screen: const MedicationsPage(), plan: null, medicines: []);
 
     expect(find.byType(MedicationPlaceholderTile), findsNothing);
-    _expectImageImportButton(tester, enabled: true);
-    await tester.tap(_addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild));
+    expect(find.text(L.medicineImageImport), findsNothing);
+    await _openAddMethodDialog(tester, button: _addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild));
+    await tester.tap(find.text(L.medicineAddManually));
     await tester.pumpAndSettle();
 
     expect(tester.widget<MedicineFormPage>(find.byType(MedicineFormPage)).initialSchedules, isEmpty);
   });
 
-  testWidgets('薬を登録した後は、保存済みの時刻が残っていても画面の下にお薬を追加と画像から登録が出る', (tester) async {
+  testWidgets('薬を登録した後は、保存済みの時刻が残っていても画面の下にお薬を登録だけが出る', (tester) async {
     await _pumpScreen(
       tester,
       screen: const MedicationsPage(),
@@ -235,10 +269,10 @@ void main() {
 
     expect(find.byType(MedicationPlaceholderTile), findsNothing);
     expect(tester.widget<ElevatedButton>(_addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild)).onPressed, isNotNull);
-    _expectImageImportButton(tester, enabled: true);
+    expect(find.text(L.medicineImageImport), findsNothing);
   });
 
-  testWidgets('時刻を決めた日より前の日ではカードが出ないため、画面の下にお薬を追加が出る', (tester) async {
+  testWidgets('時刻を決めた日より前の日ではカードが出ないため、画面の下にお薬を登録が出る', (tester) async {
     await _pumpScreen(
       tester,
       screen: const MedicationsPage(),
@@ -250,7 +284,7 @@ void main() {
     expect(_addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild), findsOneWidget);
   });
 
-  testWidgets('最後のカードを削除すると、画面の下のお薬を追加が戻る', (tester) async {
+  testWidgets('最後のカードを削除すると、画面の下のお薬を登録が戻る', (tester) async {
     await _pumpScreen(
       tester,
       screen: const MedicationsPage(),
@@ -259,7 +293,7 @@ void main() {
     );
     expect(_addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild), findsNothing);
 
-    await tester.tap(find.widgetWithText(TextButton, L.delete));
+    await tester.tap(find.widgetWithText(TextButton, L.onboardingMedicationPlaceholderDelete));
     await tester.pumpAndSettle();
 
     expect(find.byType(MedicationPlaceholderTile), findsNothing);
@@ -273,7 +307,7 @@ void main() {
     ('服用者の読み込みに失敗した時', null, Stream.error(Exception('読み込みの失敗'))),
     ('保存済みの時刻の服用者が見つからない時', null, Stream.value([])),
   ]) {
-    testWidgets('$descriptionはカードが出ないため、画面の下にお薬を追加が出る', (tester) async {
+    testWidgets('$descriptionはカードが出ないため、画面の下にお薬を登録が出る', (tester) async {
       await _pumpScreen(
         tester,
         screen: const MedicationsPage(),
@@ -288,7 +322,7 @@ void main() {
     });
   }
 
-  testWidgets('登録数が上限の時は、上限の文言が出てお薬を追加と画像から登録は押せない', (tester) async {
+  testWidgets('登録数が上限の時は、上限の文言が出てお薬を登録は押せず、選択肢も出ない', (tester) async {
     await _pumpScreen(
       tester,
       screen: const MedicationsPage(),
@@ -298,10 +332,13 @@ void main() {
 
     expect(find.text(L.medicineMaxCount(Medicine.maxCount(hasPremiumEntitlement: true))), findsOneWidget);
     expect(tester.widget<ElevatedButton>(_addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild)).onPressed, isNull);
-    _expectImageImportButton(tester, enabled: false);
+    await tester.tap(_addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild));
+    await tester.pumpAndSettle();
+    expect(find.text(L.medicineAddManually), findsNothing);
+    expect(find.text(L.medicineImageImport), findsNothing);
   });
 
-  testWidgets('お薬の一覧では、未登録の時刻が残っていてもお薬を追加が出る', (tester) async {
+  testWidgets('お薬の一覧では、未登録の時刻が残っていてもお薬を登録が出る', (tester) async {
     await _pumpScreen(
       tester,
       screen: const MedicinesPage(),
@@ -310,6 +347,127 @@ void main() {
     );
 
     expect(_addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild), findsOneWidget);
-    _expectImageImportButton(tester, enabled: true);
+    expect(find.text(L.medicineImageImport), findsNothing);
+  });
+
+  testWidgets('画像を選ぶと、画像を選ぶ手順が始まり、登録画面は開かない', (tester) async {
+    await _pumpScreen(tester, screen: const MedicinesPage(), plan: null, medicines: []);
+
+    await _openAddMethodDialog(tester, button: _addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild));
+    await tester.tap(find.text(L.medicineImageImport));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ImagePickerDialog), findsOneWidget);
+    expect(find.byType(MedicineFormPage), findsNothing);
+  });
+
+  testWidgets('選択肢を閉じると、何も始まらずにもう 1 回押せる', (tester) async {
+    await _pumpScreen(
+      tester,
+      screen: const MedicationsPage(),
+      plan: _plan(hours: [8], createdDateTime: _fixedNow),
+      medicines: [],
+    );
+
+    await _openAddMethodDialog(tester, button: _addMedicineButton(ancestorType: MedicationPlaceholderTile));
+    await tester.tap(find.text(L.close));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(MedicineFormPage), findsNothing);
+    expect(find.byType(ImagePickerDialog), findsNothing);
+    await _openAddMethodDialog(tester, button: _addMedicineButton(ancestorType: MedicationPlaceholderTile));
+  });
+
+  for (final (description, screen) in <(String, Widget)>[('服薬のタブ', const MedicationsPage()), ('お薬の一覧', const MedicinesPage())]) {
+    testWidgets('$descriptionの画面の下のボタンは、画像の読み取り中は処理中の表示になって押せず、終わると押せる', (tester) async {
+      await _pumpScreen(tester, screen: screen, plan: null, medicines: []);
+      final button = _addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild);
+
+      await _startImageImport(tester, button: button);
+      _expectImporting(tester, buttons: button, count: 1);
+
+      await tester.tap(find.text(L.cancel));
+      await tester.pumpAndSettle();
+      expect(tester.widget<ElevatedButton>(button).onPressed, isNotNull);
+      expect(find.byType(Indicator), findsNothing);
+    });
+  }
+
+  testWidgets('カードから画像の読み取りを始めると、すべてのカードのボタンが処理中の表示になって押せず、終わると押せる', (tester) async {
+    await _pumpScreen(
+      tester,
+      screen: const MedicationsPage(),
+      plan: _plan(hours: [8, 12], createdDateTime: _fixedNow),
+      medicines: [],
+    );
+    final buttons = _addMedicineButton(ancestorType: MedicationPlaceholderTile);
+
+    await _startImageImport(tester, button: buttons.first);
+    _expectImporting(tester, buttons: buttons, count: 2);
+
+    await tester.tap(find.text(L.cancel));
+    await tester.pumpAndSettle();
+    expect(tester.widgetList<ElevatedButton>(buttons).map((button) => button.onPressed), everyElement(isNotNull));
+    expect(find.byType(Indicator), findsNothing);
+  });
+
+  testWidgets('カードから始めた画像の読み取り中に薬が登録されてカードが消えても、終わると画面の下のボタンを押せる', (tester) async {
+    final activeMedicines = StreamController<List<Medicine>>();
+    addTearDown(activeMedicines.close);
+    final hasRegisteredMedicines = StreamController<bool>();
+    addTearDown(hasRegisteredMedicines.close);
+    activeMedicines.add([]);
+    hasRegisteredMedicines.add(false);
+    // 未加入の利用者では、カードが消えると一覧の先頭に広告が入り、カードの一覧の位置がずれる
+    await _pumpScreen(
+      tester,
+      screen: const MedicationsPage(),
+      plan: _plan(hours: [8], createdDateTime: _fixedNow),
+      medicines: [],
+      hasPremiumEntitlement: false,
+      activeMedicines: activeMedicines.stream,
+      hasRegisteredMedicines: hasRegisteredMedicines.stream,
+    );
+    await _startImageImport(tester, button: _addMedicineButton(ancestorType: MedicationPlaceholderTile));
+
+    activeMedicines.add(_medicines(count: 1));
+    hasRegisteredMedicines.add(true);
+    await tester.pump();
+    await tester.pump();
+    // 広告の中身は iOS 以外では UnimplementedError になる
+    expect(tester.takeException(), isA<UnimplementedError>());
+    final button = _addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild);
+    _expectImporting(tester, buttons: button, count: 1);
+
+    await tester.tap(find.text(L.cancel));
+    await tester.pumpAndSettle();
+    expect(tester.widget<ElevatedButton>(button).onPressed, isNotNull);
+  });
+
+  testWidgets('プレミアムに未加入でも、未登録の時刻のカードが出ている間は広告を出さない', (tester) async {
+    await _pumpScreen(
+      tester,
+      screen: const MedicationsPage(),
+      plan: _plan(hours: [8], createdDateTime: _fixedNow),
+      medicines: [],
+      hasPremiumEntitlement: false,
+    );
+
+    expect(find.byType(MedicationPlaceholderTile), findsOneWidget);
+    expect(find.byType(AdMob), findsNothing);
+  });
+
+  testWidgets('プレミアムに未加入で薬を登録した後は、広告を出す', (tester) async {
+    await _pumpScreen(
+      tester,
+      screen: const MedicationsPage(),
+      plan: _plan(hours: [8], createdDateTime: _fixedNow),
+      medicines: _medicines(count: 1),
+      hasPremiumEntitlement: false,
+    );
+
+    // 広告の中身は iOS 以外では UnimplementedError になる。ここで確かめるのは広告の部品が置かれていること
+    expect(tester.takeException(), isA<UnimplementedError>());
+    expect(find.byType(AdMob), findsOneWidget);
   });
 }

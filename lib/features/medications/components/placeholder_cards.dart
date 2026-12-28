@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:medicalarm/components/error/error_alert.dart';
+import 'package:medicalarm/components/loading/loading.dart';
 import 'package:medicalarm/entity/dose_receiver.dart';
 import 'package:medicalarm/entity/medicine.dart';
 import 'package:medicalarm/entity/onboarding_medication_plan.dart';
 import 'package:medicalarm/features/localization/l.dart';
 import 'package:medicalarm/features/medications/components/card_layout.dart';
-import 'package:medicalarm/features/medicine_form/page.dart';
 import 'package:medicalarm/provider/app_user.dart';
 import 'package:medicalarm/provider/current_group_id.dart';
 import 'package:medicalarm/provider/dose_receiver.dart';
@@ -33,7 +33,15 @@ class MedicationPlaceholderCards extends ConsumerWidget {
   /// カレンダーで選択している日。
   final DateTime date;
 
-  const MedicationPlaceholderCards({super.key, required this.date});
+  /// 画像からの登録の処理中か。同じ画面のほかの登録のボタンと共有する。
+  final ValueNotifier<bool> isImporting;
+
+  /// カードの登録のボタンを押した時に、[initialSchedules] を初めから入れる時刻として登録を始める。
+  /// コールバックにするのは、画像からの登録の途中で日付の切り替えや薬の登録によりカードや一覧の並びが変わり、
+  /// この widget が作り直されても、[isImporting] を持つ画面の context で処理を最後まで続けるため。
+  final Future<void> Function({required List<MedicationSchedule> initialSchedules}) onAddMedicine;
+
+  const MedicationPlaceholderCards({super.key, required this.date, required this.isImporting, required this.onAddMedicine});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -48,6 +56,8 @@ class MedicationPlaceholderCards extends ConsumerWidget {
             plan: placeholder.plan,
             schedule: schedule,
             doseReceiverName: placeholder.doseReceiver.name,
+            isImporting: isImporting,
+            onAddMedicine: onAddMedicine,
           ),
           const SizedBox(height: 10),
         ],
@@ -67,7 +77,21 @@ class MedicationPlaceholderTile extends HookConsumerWidget {
   /// プランに紐づくデフォルト服用者の現在の名前。
   final String doseReceiverName;
 
-  const MedicationPlaceholderTile({super.key, required this.plan, required this.schedule, required this.doseReceiverName});
+  /// 画像からの登録の処理中か。処理中は登録のボタンを押せなくし、処理中の表示を出す。
+  final ValueNotifier<bool> isImporting;
+
+  /// 登録のボタンを押した時に、[initialSchedules] を初めから入れる時刻として登録を始める。
+  /// コールバックにする理由は [MedicationPlaceholderCards.onAddMedicine] を参照。
+  final Future<void> Function({required List<MedicationSchedule> initialSchedules}) onAddMedicine;
+
+  const MedicationPlaceholderTile({
+    super.key,
+    required this.plan,
+    required this.schedule,
+    required this.doseReceiverName,
+    required this.isImporting,
+    required this.onAddMedicine,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -92,16 +116,14 @@ class MedicationPlaceholderTile extends HookConsumerWidget {
                   identifier: 'onboarding_placeholder_add_${schedule.id}',
                   child: ElevatedButton.icon(
                     icon: const Icon(Icons.add),
-                    label: Text(L.addMedicine),
-                    onPressed: isOperating.value
+                    label: Loading(isLoading: isImporting.value, child: Text(L.addMedicine)),
+                    onPressed: isOperating.value || isImporting.value
                         ? null
                         : () async {
                             if (isOperating.value) return;
                             isOperating.value = true;
                             analytics.logEvent(name: 'onboarding_placeholder_add_pressed');
-                            await showMedicineForm(
-                              context,
-                              null,
+                            await onAddMedicine(
                               initialSchedules: plan.schedules
                                   .take(MedicationSchedule.maxCount(hasPremiumEntitlement: customerInfo.value?.hasPremiumEntitlement))
                                   .toList(),
@@ -128,7 +150,7 @@ class MedicationPlaceholderTile extends HookConsumerWidget {
                               if (context.mounted) isOperating.value = false;
                             }
                           },
-                    child: Text(L.delete),
+                    child: Text(L.onboardingMedicationPlaceholderDelete),
                   )),
             ],
           ),

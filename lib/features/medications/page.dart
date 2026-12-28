@@ -100,6 +100,8 @@ class MedicationsPageBody extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final page = useState(todayCalendarPageIndex);
+    final isImporting = useState(false);
+    final showsPlaceholder = watchMedicationPlaceholder(ref: ref, date: date.value) != null;
     final pageController = usePageController(initialPage: page.value);
     pageController.addListener(() {
       final pageControllerPage = pageController.page;
@@ -154,7 +156,7 @@ class MedicationsPageBody extends HookConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            if (!customerInfo.hasPremiumEntitlement) ...[
+                            if (!customerInfo.hasPremiumEntitlement && !showsPlaceholder) ...[
                               const AdMob(),
                             ],
                             if (customerInfo.isInPromotion) ...[
@@ -182,7 +184,17 @@ class MedicationsPageBody extends HookConsumerWidget {
                               ),
                               const SizedBox(height: 20),
                             ],
-                            MedicationPlaceholderCards(date: date.value),
+                            MedicationPlaceholderCards(
+                              date: date.value,
+                              isImporting: isImporting,
+                              onAddMedicine: ({required initialSchedules}) => selectMethodAndAddMedicine(
+                                context: context,
+                                ref: ref,
+                                medicines: medicines,
+                                initialSchedules: initialSchedules,
+                                isImporting: isImporting,
+                              ),
+                            ),
                             for (final tileValue in medicationGroups(
                               medicines: medicines,
                               medicationHistories: medicationHistories,
@@ -206,7 +218,8 @@ class MedicationsPageBody extends HookConsumerWidget {
         ),
         floatingActionButton: MedicalAddFloatingActionButtonChild(
           medicines: medicines,
-          showsAddMedicineButton: watchMedicationPlaceholder(ref: ref, date: date.value) == null,
+          showsAddMedicineButton: !showsPlaceholder,
+          isImporting: isImporting,
         ),
       ),
     );
