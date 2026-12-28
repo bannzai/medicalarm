@@ -13,6 +13,7 @@ import 'package:medicalarm/entity/medication_history.dart';
 import 'package:medicalarm/entity/medicine.dart';
 import 'package:medicalarm/features/calendar/components/day_detail_sheet.dart';
 import 'package:medicalarm/features/diary_post/page.dart';
+import 'package:medicalarm/features/group/group_icon.dart';
 import 'package:medicalarm/features/group_list/page.dart';
 import 'package:medicalarm/features/home/page.dart';
 import 'package:medicalarm/features/localization/l.dart';
@@ -176,21 +177,24 @@ void main() {
   });
 
   testWidgets('履歴のカードの薬の名前・予定の時刻・記録の時刻', (tester) async {
-    final history = MedicationHistory(
-      id: 'history-1',
-      userID: _userID,
-      recordedByUserID: _userID,
-      medicine: _medicine,
-      actionKind: MedicationHistoryActionKind.take,
-      action: MedicationHistoryAction.take(medicationSchedule: _schedule, scheduledRecordedDate: DateTime(2026, 1, 15)),
-      memo: '',
-      recordedDateTime: DateTime(2026, 1, 15, 8, 5),
-      scheduledRecordedDate: DateTime(2026, 1, 15),
-      ttlExpiresDateTime: DateTime(2027, 1, 15),
-    );
     await _pump(
       tester,
-      home: Scaffold(body: MedicationHistoryTile(history: history)),
+      home: Scaffold(
+        body: MedicationHistoryTile(
+          history: MedicationHistory(
+            id: 'history-1',
+            userID: _userID,
+            recordedByUserID: _userID,
+            medicine: _medicine,
+            actionKind: MedicationHistoryActionKind.take,
+            action: MedicationHistoryAction.take(medicationSchedule: _schedule, scheduledRecordedDate: DateTime(2026, 1, 15)),
+            memo: '',
+            recordedDateTime: DateTime(2026, 1, 15, 8, 5),
+            scheduledRecordedDate: DateTime(2026, 1, 15),
+            ttlExpiresDateTime: DateTime(2027, 1, 15),
+          ),
+        ),
+      ),
     );
 
     _expectReadableText(tester, find.text(_medicine.name));
@@ -262,7 +266,7 @@ void main() {
     _expectReadableText(tester, find.text(L.onboardingPremiumRecommendedTitle));
   });
 
-  testWidgets('グループの一覧の、薄いピンクの面に載る札', (tester) async {
+  testWidgets('グループの一覧の、薄いピンクの面に載る札と行の先頭のアイコン', (tester) async {
     await _pump(
       tester,
       home: const Scaffold(
@@ -274,6 +278,7 @@ void main() {
     );
 
     _expectReadableText(tester, find.text(L.defaultGroupBadge));
+    _expectVisibleIcon(tester, find.byIcon(groupIconData('home')));
   });
 
   for (final weekday in [Weekday.Saturday, Weekday.Sunday]) {

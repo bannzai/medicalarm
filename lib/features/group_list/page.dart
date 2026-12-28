@@ -66,10 +66,7 @@ class GroupListPageBody extends HookConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.symmetric(vertical: 8.0),
           children: [
-            for (final group in groups) ...[
-              GroupListTile(group: group, isDefault: group.id == defaultGroupID),
-              const Divider(height: 1),
-            ],
+            for (final group in groups) ...[GroupListTile(group: group, isDefault: group.id == defaultGroupID), const Divider(height: 1)],
             ListTile(
               leading: const Icon(Icons.login),
               title: Text(L.joinWithInvitationCode),
@@ -79,10 +76,7 @@ class GroupListPageBody extends HookConsumerWidget {
                 showGroupInvitationForm(context);
               },
             ),
-            if (!canCreateGroup) ...[
-              const SizedBox(height: 16),
-              const _CreationLimitBanner(),
-            ],
+            if (!canCreateGroup) ...[const SizedBox(height: 16), const _CreationLimitBanner()],
           ],
         ),
       ),
@@ -97,9 +91,8 @@ class GroupListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final primaryColor = Theme.of(context).colorScheme.primary;
     return ListTile(
-      leading: Icon(groupIconData(group.iconName), color: primaryColor),
+      leading: Icon(groupIconData(group.iconName), color: TextColor.main),
       title: Text(group.name ?? L.soloGroupName),
       subtitle: Text(L.groupMemberCount(group.memberUserIDs.length)),
       trailing: Row(
@@ -108,10 +101,7 @@ class GroupListTile extends StatelessWidget {
           if (isDefault) ...[
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-              decoration: BoxDecoration(
-                color: primaryColor.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(4),
-              ),
+              decoration: BoxDecoration(color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(4)),
               child: Text(L.defaultGroupBadge, style: const TextStyle(fontSize: 12, color: TextColor.main)),
             ),
             const SizedBox(width: 8),
@@ -121,10 +111,7 @@ class GroupListTile extends StatelessWidget {
       ),
       onTap: () {
         analytics.logEvent(name: 'group_list_group_tapped');
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => GroupSettingPage(groupID: group.id)),
-        );
+        Navigator.push(context, MaterialPageRoute(builder: (context) => GroupSettingPage(groupID: group.id)));
       },
     );
   }
@@ -149,11 +136,7 @@ class _CreationLimitBanner extends ConsumerWidget {
               },
               child: Text(
                 L.increaseGroupLimitWithPremium,
-                style: const TextStyle(
-                  color: Colors.blue,
-                  fontWeight: FontWeight.bold,
-                  decoration: TextDecoration.underline,
-                ),
+                style: const TextStyle(color: Colors.blue, fontWeight: FontWeight.bold, decoration: TextDecoration.underline),
               ),
             ),
           ],
