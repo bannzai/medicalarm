@@ -47,7 +47,7 @@
   "everyXDaysDescription": "every 2 days, every 3 days",
   "specificWeekdaysDescription": "e.g.) Mondays only, Wednesdays and Fridays",
   "medicineNameExample": "E.g. pain reliever, vitamin C",
-  "medicineNameRequired": "Enter the medicine name",
+  "medicineNameRequired": "Enter the medication name",
   "medicationScheduleRequired": "Add at least one medication schedule.",
   "medicationScheduleExample": "E.g. 1 tablet at 8:00 and 1 tablet at 20:00",
   "deleteMedicine": "Delete medication",
