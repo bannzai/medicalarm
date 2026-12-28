@@ -9,7 +9,6 @@ import 'package:medicalarm/features/medicine_form/components/begin/tile.dart';
 import 'package:medicalarm/features/medicine_form/components/interval/tile.dart';
 import 'package:medicalarm/features/medicine_form/components/medication_frequency/tile.dart';
 import 'package:medicalarm/features/medicine_form/components/name_text_field.dart';
-import 'package:medicalarm/features/medicine_form/components/schedule/add_button.dart';
 import 'package:medicalarm/features/medicine_form/components/schedule/delete_button.dart';
 import 'package:medicalarm/features/medicine_form/components/schedule/notification_setting_button.dart';
 import 'package:medicalarm/features/medicine_form/components/schedule/section.dart';
@@ -242,7 +241,7 @@ void main() {
 
     // 保存のボタンの上の余白 12 も固定の領域に含まれる
     expect(
-      tester.getBottomLeft(find.descendant(of: find.byType(MedicineScheduleAddButton), matching: find.text(L.addMedicationSchedule))).dy,
+      tester.getBottomLeft(find.ancestor(of: find.text(L.addMedicationSchedule), matching: find.bySubtype<TextButton>())).dy,
       lessThan(tester.getTopLeft(_saveButton()).dy - 12),
     );
     // 末尾のメモの欄も固定の領域の上端より上で終わる
