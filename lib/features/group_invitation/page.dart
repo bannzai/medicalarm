@@ -17,7 +17,8 @@ import 'package:medicalarm/style/color.dart';
 /// 招待コードを入力してグループに参加する画面。
 ///
 /// 8 文字のコードを入力し、[acceptGroupInvitationProvider] で参加した上で、
-/// 参加先を表示中グループ([currentGroupIDProvider])に切り替えて閉じる。
+/// 参加先を、所属グループの一覧に届くのを待つ対象 ([pendingJoinedGroupIDProvider]) にし、
+/// 表示中グループ ([currentGroupIDProvider]) に切り替えて閉じる。
 class GroupInvitationPage extends HookConsumerWidget {
   const GroupInvitationPage({super.key});
 

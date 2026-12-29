@@ -101,6 +101,15 @@ class CurrentGroupResolver extends HookConsumerWidget {
     // その間に参加先が届いてから外されることがあるため、一時停止しない ref.listen で見る。一覧は参加の完了より先に届くこともあるので、両方の変化で確かめる。
     ref.listen(userGroupsProvider, (previous, next) => stopWaitingIfJoinedGroupArrived());
     ref.listen(pendingJoinedGroupIDProvider, (previous, next) => stopWaitingIfJoinedGroupArrived());
+    // 参加先が一覧に一度も届かないまま外された時も待つのをやめる。既定のグループは、参加した時に参加先になり、外された時に removeGroupMember が別のグループへ書き換える。
+    ref.listen(appUserProvider, (previous, next) {
+      final previousDefaultGroupID = previous?.value?.defaultGroupID;
+      if (previousDefaultGroupID != null &&
+          previousDefaultGroupID == ref.read(pendingJoinedGroupIDProvider) &&
+          previousDefaultGroupID != next.value?.defaultGroupID) {
+        ref.read(pendingJoinedGroupIDProvider.notifier).reset();
+      }
+    });
 
     // メンバー削除等で currentGroupID が所属グループから消えた場合、そのグループの provider は
     // permission-denied のまま復帰しない。userGroups がロード済みで currentGroupID が
