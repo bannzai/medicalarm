@@ -20,15 +20,24 @@ import 'package:medicalarm/utils/purchase/purchase.dart';
 
 import '../../support/customer_info.dart';
 
+/// アプリを操作する利用者の ID。
+const _userID = 'test-user';
+
+/// 参加に失敗した時の例外の文言。
+const _acceptErrorMessage = 'acceptGroupInvitation failed';
+
+/// ホームからグループ一覧を開くボタンの文言。
+const _openGroupListLabel = 'グループ一覧を開く';
+
 /// 利用者が自分で持つ「マイグループ」。
-const _soloGroup = Group(id: 'solo', memberUserIDs: ['test-user'], name: 'マイグループ', ownerUserID: 'test-user');
+const _soloGroup = Group(id: 'solo', memberUserIDs: [_userID], name: 'マイグループ', ownerUserID: _userID);
 
 /// 招待コードで参加する「わがや」。
-const _joinedGroup = Group(id: 'joined', memberUserIDs: ['other-user', 'test-user'], name: 'わがや', ownerUserID: 'other-user');
+const _joinedGroup = Group(id: 'joined', memberUserIDs: ['other-user', _userID], name: 'わがや', ownerUserID: 'other-user');
 
 /// [defaultGroupID] を既定にしている移行済みの利用者。
 AppUser _appUser({required String defaultGroupID}) =>
-    AppUser(id: 'test-user', defaultGroupID: defaultGroupID, groupMigratedDateTime: DateTime(2026, 10, 30));
+    AppUser(id: _userID, defaultGroupID: defaultGroupID, groupMigratedDateTime: DateTime(2026, 10, 30));
 
 /// Cloud Functions と Firestore を呼ばずに、参加先の ID を返すか失敗する AcceptGroupInvitation。
 class _FakeAcceptGroupInvitation extends AcceptGroupInvitation {
@@ -38,13 +47,13 @@ class _FakeAcceptGroupInvitation extends AcceptGroupInvitation {
   /// 参加の完了を待たせる時に渡す。null ならすぐ完了する。
   final Completer<void>? acceptCompleter;
 
-  _FakeAcceptGroupInvitation({required this.fails, required this.acceptCompleter}) : super(userDatabase: UserDatabase(userID: 'test-user'));
+  _FakeAcceptGroupInvitation({required this.fails, required this.acceptCompleter}) : super(userDatabase: UserDatabase(userID: _userID));
 
   @override
   Future<String> call({required String invitationCode}) async {
     await acceptCompleter?.future;
     if (fails) {
-      throw Exception('acceptGroupInvitation failed');
+      throw Exception(_acceptErrorMessage);
     }
     return _joinedGroup.id;
   }
@@ -52,7 +61,7 @@ class _FakeAcceptGroupInvitation extends AcceptGroupInvitation {
 
 /// Firestore に書かない DefaultGroupUpdate。チップでの切り替えが既定のグループの書き込みで失敗しないようにする。
 class _NoopDefaultGroupUpdate extends DefaultGroupUpdate {
-  _NoopDefaultGroupUpdate() : super(userDatabase: UserDatabase(userID: 'test-user'));
+  _NoopDefaultGroupUpdate() : super(userDatabase: UserDatabase(userID: _userID));
 
   @override
   Future<void> call({required String groupID}) async {}
@@ -70,7 +79,7 @@ class _Home extends StatelessWidget {
           const GroupChipsBar(),
           TextButton(
             onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const GroupListPage())),
-            child: const Text('グループ一覧を開く'),
+            child: const Text(_openGroupListLabel),
           ),
         ],
       ),
@@ -98,7 +107,7 @@ Future<_HomeStreams> _pumpHome(WidgetTester tester, {bool acceptFails = false, C
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        appUserIDProvider.overrideWithValue('test-user'),
+        appUserIDProvider.overrideWithValue(_userID),
         customerInfoProvider.overrideWith((ref) => Stream.value(freeCustomerInfo())),
         acceptGroupInvitationProvider.overrideWithValue(_FakeAcceptGroupInvitation(fails: acceptFails, acceptCompleter: acceptCompleter)),
         userGroupsProvider.overrideWith((ref) => Stream.value([_soloGroup])),
@@ -107,7 +116,7 @@ Future<_HomeStreams> _pumpHome(WidgetTester tester, {bool acceptFails = false, C
       child: MaterialApp(
         home: ProviderScope(
           overrides: [
-            userDatabaseProvider.overrideWith((ref) => UserDatabase(userID: 'test-user')),
+            userDatabaseProvider.overrideWith((ref) => UserDatabase(userID: _userID)),
             defaultGroupUpdateProvider.overrideWithValue(_NoopDefaultGroupUpdate()),
             userGroupsProvider.overrideWith((ref) => streams.userGroups.stream),
             appUserProvider.overrideWith((ref) => streams.appUser.stream),
@@ -128,7 +137,7 @@ String? _currentGroupID(WidgetTester tester) =>
 
 /// ホームからグループ一覧を開き、招待コードを入力する。参加のボタンは押さない。
 Future<void> _enterInvitationCode(WidgetTester tester) async {
-  await tester.tap(find.text('グループ一覧を開く'));
+  await tester.tap(find.text(_openGroupListLabel));
   await tester.pumpAndSettle();
   await tester.tap(find.text(L.joinWithInvitationCode));
   await tester.pumpAndSettle();
@@ -160,8 +169,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(_currentGroupID(tester), _joinedGroup.id);
-      expect(_isChipSelected(tester, name: 'わがや'), isTrue);
-      expect(_isChipSelected(tester, name: 'マイグループ'), isFalse);
+      expect(_isChipSelected(tester, name: _joinedGroup.name!), isTrue);
+      expect(_isChipSelected(tester, name: _soloGroup.name!), isFalse);
     });
 
     testWidgets('ホームに戻った後に、参加先を含まない一覧が先に届いても、参加先を表示したまま待つ', (tester) async {
@@ -179,7 +188,7 @@ void main() {
 
       streams.userGroups.add([_soloGroup, _joinedGroup]);
       await tester.pumpAndSettle();
-      expect(_isChipSelected(tester, name: 'わがや'), isTrue);
+      expect(_isChipSelected(tester, name: _joinedGroup.name!), isTrue);
     });
 
     testWidgets('参加の完了を待つ間に招待コードの画面を閉じても、参加先を表示する', (tester) async {
@@ -198,14 +207,14 @@ void main() {
       await tester.pageBack();
       await tester.pumpAndSettle();
 
-      expect(_isChipSelected(tester, name: 'わがや'), isTrue);
+      expect(_isChipSelected(tester, name: _joinedGroup.name!), isTrue);
     });
 
     testWidgets('参加に失敗したら、表示中のグループを変えない', (tester) async {
       await _pumpHome(tester, acceptFails: true);
       await _submitInvitationCode(tester);
 
-      expect(find.textContaining('acceptGroupInvitation failed'), findsOneWidget);
+      expect(find.textContaining(_acceptErrorMessage), findsOneWidget);
       expect(_currentGroupID(tester), _soloGroup.id);
     });
   });
@@ -252,11 +261,27 @@ void main() {
       expect(_currentGroupID(tester), _soloGroup.id);
     });
 
+    testWidgets('参加先が一覧に一度も届かないまま外されたら、既定のグループの変化で自分のグループへ戻る', (tester) async {
+      final streams = await _pumpHome(tester);
+      await _submitInvitationCode(tester);
+      streams.appUser.add(_appUser(defaultGroupID: _joinedGroup.id));
+      await tester.pumpAndSettle();
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(_currentGroupID(tester), _joinedGroup.id);
+
+      // removeGroupMember は、外したグループが既定だった利用者の既定を、残りのグループに書き換える
+      streams.appUser.add(_appUser(defaultGroupID: _soloGroup.id));
+      await tester.pumpAndSettle();
+
+      expect(_currentGroupID(tester), _soloGroup.id);
+    });
+
     testWidgets('この起動で参加したのではないグループから外されたら、自分のグループへ戻る', (tester) async {
       final streams = await _pumpHome(tester);
       streams.userGroups.add([_soloGroup, _joinedGroup]);
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(ChoiceChip, 'わがや'));
+      await tester.tap(find.widgetWithText(ChoiceChip, _joinedGroup.name!));
       await tester.pumpAndSettle();
       expect(_currentGroupID(tester), _joinedGroup.id);
 
