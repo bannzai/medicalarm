@@ -18,3 +18,19 @@ class CurrentGroupID extends _$CurrentGroupID {
   /// 表示中グループの選択を解除する。所属グループが 1 つも無い等、有効な選択先が無い場合に使う。
   void reset() => state = null;
 }
+
+/// 招待コードで参加したグループのうち、所属グループの一覧 (userGroupsProvider) にまだ届いていないものの ID。無ければ null。
+///
+/// 参加の完了と一覧の更新は、どちらが先に届くか決まっていない。
+/// 一覧に届く前の参加先を、メンバーから外されて一覧から消えたグループと CurrentGroupResolver が見分けるために使う (#731)。
+@riverpod
+class PendingJoinedGroupID extends _$PendingJoinedGroupID {
+  @override
+  String? build() => null;
+
+  /// 参加したグループを、一覧に届くのを待つ対象にする。
+  void update(String groupID) => state = groupID;
+
+  /// 待つ対象を無くす。参加先が一覧に届いた時と、届かないままメンバーから外された時に使う。
+  void reset() => state = null;
+}

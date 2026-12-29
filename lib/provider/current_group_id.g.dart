@@ -70,3 +70,62 @@ abstract class _$CurrentGroupID extends $Notifier<String?> {
     return element.handleCreate(ref, build);
   }
 }
+
+/// 招待コードで参加したグループのうち、所属グループの一覧 (userGroupsProvider) にまだ届いていないものの ID。無ければ null。
+///
+/// 参加の完了と一覧の更新は、どちらが先に届くか決まっていない。
+/// 一覧に届く前の参加先を、メンバーから外されて一覧から消えたグループと CurrentGroupResolver が見分けるために使う (#731)。
+
+@ProviderFor(PendingJoinedGroupID)
+final pendingJoinedGroupIDProvider = PendingJoinedGroupIDProvider._();
+
+/// 招待コードで参加したグループのうち、所属グループの一覧 (userGroupsProvider) にまだ届いていないものの ID。無ければ null。
+///
+/// 参加の完了と一覧の更新は、どちらが先に届くか決まっていない。
+/// 一覧に届く前の参加先を、メンバーから外されて一覧から消えたグループと CurrentGroupResolver が見分けるために使う (#731)。
+final class PendingJoinedGroupIDProvider extends $NotifierProvider<PendingJoinedGroupID, String?> {
+  /// 招待コードで参加したグループのうち、所属グループの一覧 (userGroupsProvider) にまだ届いていないものの ID。無ければ null。
+  ///
+  /// 参加の完了と一覧の更新は、どちらが先に届くか決まっていない。
+  /// 一覧に届く前の参加先を、メンバーから外されて一覧から消えたグループと CurrentGroupResolver が見分けるために使う (#731)。
+  PendingJoinedGroupIDProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'pendingJoinedGroupIDProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$pendingJoinedGroupIDHash();
+
+  @$internal
+  @override
+  PendingJoinedGroupID create() => PendingJoinedGroupID();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(String? value) {
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<String?>(value));
+  }
+}
+
+String _$pendingJoinedGroupIDHash() => r'25be9bd2d27f56c6d54e07433613f5a383992b76';
+
+/// 招待コードで参加したグループのうち、所属グループの一覧 (userGroupsProvider) にまだ届いていないものの ID。無ければ null。
+///
+/// 参加の完了と一覧の更新は、どちらが先に届くか決まっていない。
+/// 一覧に届く前の参加先を、メンバーから外されて一覧から消えたグループと CurrentGroupResolver が見分けるために使う (#731)。
+
+abstract class _$PendingJoinedGroupID extends $Notifier<String?> {
+  String? build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<String?, String?>;
+    final element = ref.element as $ClassProviderElement<AnyNotifier<String?, String?>, String?, Object?, Object?>;
+    return element.handleCreate(ref, build);
+  }
+}
