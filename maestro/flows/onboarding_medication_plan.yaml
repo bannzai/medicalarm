@@ -17,9 +17,10 @@ appId: com.bannzai.medicalarm
 - launchApp:
     clearState: false
 # 再起動直後の白画面では notVisible が空振りで真になるため、タブバーが出るまで待ってから判定する (onboarding_medication_plan_delete.yaml と同じ)
-- extendedWaitUntil:
-    visible: "(?s)設定.*"
-    timeout: 240000
+- runFlow:
+    file: helpers/wait_for_launch_screen.yaml
+    env:
+      LAUNCH_TEXT: "設定.*"
 - assertNotVisible: "はじめる"
 - scrollUntilVisible:
     element:
@@ -53,15 +54,7 @@ appId: com.bannzai.medicalarm
     timeout: 15000
 - assertVisible: "(?s).*Onboarding QA.*"
 - takeScreenshot: tmp/onboarding-followup-registered
-# 広告の検証ポップアップが設定タブのタップを吸うことがあるため、設定画面が出るまでやり直す (onboarding_medication_plan_delete.yaml と同じ)
-- retry:
-    maxRetries: 3
-    commands:
-      - tapOn:
-          text: "Dismiss"
-          optional: true
-      - tapOn: "(?s)設定.*"
-      - assertVisible: "グループの管理"
+- runFlow: helpers/open_settings_page.yaml
 - runFlow: helpers/open_local_notifications_page.yaml
 - assertNotVisible: "(?s).*900000001.*"
 - assertNotVisible: "(?s).*900000002.*"
