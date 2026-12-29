@@ -13,4 +13,4 @@ Firestore Emulator (v1.22.0。firebase-tools 15.27.0 が起動する版) では�
 - 手順・ログ・再現スクリプト: https://github.com/bannzai/medicalarm/issues/734
 - 未確認: 本番の Firestore では測っていない
 
-Emulator での動作確認でこの表示に当たったら、外された側の `users/{uid}` に別の書き込みを 1 件入れる。表示が直ればこの挙動で、直らなければ別の原因として調べる。
+Emulator での動作確認でこの表示に当たったら、外された側の `users/{uid}` に別の書き込みを 1 件入れる。直らなければ別の原因として調べる。直った時も、遅れていた更新が届いただけの場合があるため、端末のログに 2 本の購読の権限エラー (permission-denied) が外した時刻に出ていることも確かめてから、この挙動と判断する。確定が要る時は、SDK の debug ログで `read_time` の通知が抜けていることを見る。
