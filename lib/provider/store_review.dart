@@ -40,7 +40,7 @@ class StoreReviewRequest {
 
   /// 服薬の記録の書き込みが成功した直後に呼ぶ。条件を満たさない時は何もしない。失敗は記録するだけで、呼び出し元へ投げない。
   /// [checkedDateTime] は利用者が服薬をチェックした時刻。
-  /// [isCheckedRowShown] は、チェックした行が、取り消されずチェック済みのまま、別の画面やダイアログに覆われずに表示されているかを返す。
+  /// [isCheckedRowShown] は、アプリが前面にあり、チェックした行が、取り消されずチェック済みのまま、別の画面やダイアログに覆われずに表示されているかを返す。
   /// 判定の待ち時間の間に変わるため、値ではなく関数で受け取って求める直前に確かめる
   Future<void> call({required DateTime checkedDateTime, required bool Function() isCheckedRowShown}) async {
     if (!isReleaseMode || defaultTargetPlatform != TargetPlatform.iOS) {

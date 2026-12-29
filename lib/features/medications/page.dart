@@ -474,7 +474,12 @@ class MedicineTileScheduleRow extends HookConsumerWidget {
           unawaited(
             storeReviewRequest.call(
               checkedDateTime: checkedDateTime,
-              isCheckedRowShown: () => context.mounted && isChecked.value && (ModalRoute.of(context)?.isCurrent ?? false),
+              isCheckedRowShown: () =>
+                  context.mounted &&
+                  isChecked.value &&
+                  // 画面の情報を取れない時は表示中と確かめられないため、頼まない側にする
+                  (ModalRoute.of(context)?.isCurrent ?? false) &&
+                  WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed,
             ),
           );
         }

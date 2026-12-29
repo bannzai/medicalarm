@@ -220,6 +220,10 @@ void main() {
     GroupMemberNotificationSettingsUpdate? groupMemberNotificationSettingsUpdate,
     RecordingInAppReview? inAppReview,
   }) async {
+    if (inAppReview != null) {
+      // テストの既定では前面・背面の状態が未設定のため、アプリが前面にある状態にする
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    }
     await tester.pumpWidget(
       ProviderScope(
         // アプリ (lib/main.dart) と同じく失敗した provider を自動で再試行しない。再試行が続くと読み出しの失敗が take に届かない
@@ -1764,6 +1768,34 @@ void main() {
 
       expect(tester.widget<Checkbox>(find.byType(Checkbox)).value, false);
       expect(inAppReview.requestReviewCallCount, 0);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+    testWidgets('判定を待つ間にアプリが背面に移ったら求めず、前面に戻った後の判定では求める', (tester) async {
+      final pendingMedicationHistories = Completer<List<MedicationHistory>>();
+      final medicationHistories = await recentMedicationHistoriesFetch.call(recordedSinceDateTime: now());
+      when(recentMedicationHistoriesFetch.call(recordedSinceDateTime: anyNamed('recordedSinceDateTime')))
+          .thenAnswer((_) => pendingMedicationHistories.future);
+      await pumpScheduleRow(tester, scheduleRow: buildUncheckedScheduleRow(), inAppReview: inAppReview);
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+      for (final appLifecycleState in [AppLifecycleState.inactive, AppLifecycleState.hidden, AppLifecycleState.paused]) {
+        tester.binding.handleAppLifecycleStateChanged(appLifecycleState);
+      }
+      pendingMedicationHistories.complete(medicationHistories);
+      await tester.pump();
+      expect(inAppReview.requestReviewCallCount, 0);
+
+      for (final appLifecycleState in [AppLifecycleState.hidden, AppLifecycleState.inactive, AppLifecycleState.resumed]) {
+        tester.binding.handleAppLifecycleStateChanged(appLifecycleState);
+      }
+      await tester.pumpAndSettle();
+      expect(inAppReview.requestReviewCallCount, 0);
+
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+      expect(inAppReview.requestReviewCallCount, 1);
     }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
     testWidgets('判定を待つ間に行が閉じられたら求めない', (tester) async {
