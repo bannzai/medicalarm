@@ -33,10 +33,13 @@ class GroupInvitationPage extends HookConsumerWidget {
         return;
       }
       isLoading.value = true;
+      // 参加の完了を待つ間にこの画面を閉じると ref は使えなくなる。参加は成立しているので、閉じた後も表示を切り替えられるよう先に取り出す。
+      final pendingJoinedGroupIDNotifier = ref.read(pendingJoinedGroupIDProvider.notifier);
+      final currentGroupIDNotifier = ref.read(currentGroupIDProvider.notifier);
       try {
         final groupID = await acceptGroupInvitation.call(invitationCode: invitationCode.value);
-        ref.read(pendingJoinedGroupIDProvider.notifier).update(groupID);
-        ref.read(currentGroupIDProvider.notifier).update(groupID);
+        pendingJoinedGroupIDNotifier.update(groupID);
+        currentGroupIDNotifier.update(groupID);
         if (context.mounted) {
           Navigator.pop(context);
         }
@@ -45,7 +48,9 @@ class GroupInvitationPage extends HookConsumerWidget {
           showErrorAlert(context, e.toString());
         }
       } finally {
-        isLoading.value = false;
+        if (context.mounted) {
+          isLoading.value = false;
+        }
       }
     }
 
