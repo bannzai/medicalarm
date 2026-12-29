@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:medicalarm/entity/app_user.dart';
 import 'package:medicalarm/entity/group.dart';
+import 'package:medicalarm/features/group_invitation/page.dart';
 import 'package:medicalarm/features/group_list/page.dart';
 import 'package:medicalarm/features/localization/l.dart';
 import 'package:medicalarm/features/medications/components/group_chips_bar.dart';
@@ -34,10 +35,14 @@ class _FakeAcceptGroupInvitation extends AcceptGroupInvitation {
   /// 参加を失敗させるか。
   final bool fails;
 
-  _FakeAcceptGroupInvitation({required this.fails}) : super(userDatabase: UserDatabase(userID: 'test-user'));
+  /// 参加の完了を待たせる時に渡す。null ならすぐ完了する。
+  final Completer<void>? acceptCompleter;
+
+  _FakeAcceptGroupInvitation({required this.fails, required this.acceptCompleter}) : super(userDatabase: UserDatabase(userID: 'test-user'));
 
   @override
   Future<String> call({required String invitationCode}) async {
+    await acceptCompleter?.future;
     if (fails) {
       throw Exception('acceptGroupInvitation failed');
     }
@@ -81,7 +86,7 @@ typedef _HomeStreams = ({StreamController<List<Group>> userGroups, StreamControl
 /// アプリと同じく、ホームは内側の ProviderScope、後から開くグループ一覧は外側の ProviderScope の provider を購読する。
 /// ホームの購読は、グループ一覧がホームを覆っている間 riverpod が一時停止し、その間に届いた値は戻った後に届く。
 /// 参加に成功する場合を確かめるテストが大半のため、[acceptFails] の既定は成功 (false) にする。
-Future<_HomeStreams> _pumpHome(WidgetTester tester, {bool acceptFails = false}) async {
+Future<_HomeStreams> _pumpHome(WidgetTester tester, {bool acceptFails = false, Completer<void>? acceptCompleter}) async {
   final streams = (userGroups: StreamController<List<Group>>(), appUser: StreamController<AppUser>());
   addTearDown(() {
     // 購読が一時停止したまま終わると close の Future が完了しないため待たない
@@ -95,7 +100,7 @@ Future<_HomeStreams> _pumpHome(WidgetTester tester, {bool acceptFails = false}) 
       overrides: [
         appUserIDProvider.overrideWithValue('test-user'),
         customerInfoProvider.overrideWith((ref) => Stream.value(freeCustomerInfo())),
-        acceptGroupInvitationProvider.overrideWithValue(_FakeAcceptGroupInvitation(fails: acceptFails)),
+        acceptGroupInvitationProvider.overrideWithValue(_FakeAcceptGroupInvitation(fails: acceptFails, acceptCompleter: acceptCompleter)),
         userGroupsProvider.overrideWith((ref) => Stream.value([_soloGroup])),
         appUserProvider.overrideWith((ref) => Stream.value(_appUser(defaultGroupID: _soloGroup.id))),
       ],
@@ -121,14 +126,19 @@ Future<_HomeStreams> _pumpHome(WidgetTester tester, {bool acceptFails = false}) 
 String? _currentGroupID(WidgetTester tester) =>
     ProviderScope.containerOf(tester.element(find.byType(MaterialApp)), listen: false).read(currentGroupIDProvider);
 
-/// ホームからグループ一覧を開き、招待コードを入力して参加のボタンを押す。
-Future<void> _submitInvitationCode(WidgetTester tester) async {
+/// ホームからグループ一覧を開き、招待コードを入力する。参加のボタンは押さない。
+Future<void> _enterInvitationCode(WidgetTester tester) async {
   await tester.tap(find.text('グループ一覧を開く'));
   await tester.pumpAndSettle();
   await tester.tap(find.text(L.joinWithInvitationCode));
   await tester.pumpAndSettle();
   await tester.enterText(find.byType(TextFormField), 'ABCDEFGH');
   await tester.pumpAndSettle();
+}
+
+/// ホームからグループ一覧を開き、招待コードを入力して参加のボタンを押す。
+Future<void> _submitInvitationCode(WidgetTester tester) async {
+  await _enterInvitationCode(tester);
   await tester.tap(find.widgetWithText(ElevatedButton, L.join));
   await tester.pumpAndSettle();
 }
@@ -169,6 +179,25 @@ void main() {
 
       streams.userGroups.add([_soloGroup, _joinedGroup]);
       await tester.pumpAndSettle();
+      expect(_isChipSelected(tester, name: 'わがや'), isTrue);
+    });
+
+    testWidgets('参加の完了を待つ間に招待コードの画面を閉じても、参加先を表示する', (tester) async {
+      final acceptCompleter = Completer<void>();
+      final streams = await _pumpHome(tester, acceptCompleter: acceptCompleter);
+      await _enterInvitationCode(tester);
+      await tester.tap(find.widgetWithText(ElevatedButton, L.join));
+      await tester.pump();
+      Navigator.pop(tester.element(find.byType(GroupInvitationPage)));
+      await tester.pumpAndSettle();
+      expect(find.byType(GroupInvitationPage), findsNothing);
+
+      acceptCompleter.complete();
+      streams.userGroups.add([_soloGroup, _joinedGroup]);
+      await tester.pumpAndSettle();
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
       expect(_isChipSelected(tester, name: 'わがや'), isTrue);
     });
 
