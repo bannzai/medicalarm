@@ -165,6 +165,14 @@ void main() {
       expect(inAppReview.requestReviewCallCount, 0);
     });
 
+    test('一昨日と昨日の記録があっても、今日の記録が無いと頼まない', () async {
+      recentMedicationHistoriesFetch.medicationHistories = [_buildTakeDaysAgo(2), _buildTakeDaysAgo(1)];
+
+      await request();
+
+      expect(inAppReview.requestReviewCallCount, 0);
+    });
+
     test('一昨日の 0 時ちょうどの記録は数え、その 1 秒前の記録は数えない', () async {
       final dayBeforeYesterday = DateTime(2026, 12, 27);
       recentMedicationHistoriesFetch.medicationHistories = [
