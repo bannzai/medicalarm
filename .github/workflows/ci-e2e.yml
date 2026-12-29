@@ -63,9 +63,11 @@ jobs:
       # artifact に残し、GitHub Actions の結果だけで原因を特定できるようにする
       - name: E2E フローを実行する
         env:
-          # 既定の 2 分ではドライバの起動が間に合わず、フロー実行前に終了する回があった (#519)。成功した回の起動は約 35 秒。
-          # 60 分の job の timeout に収まる長さにする。Maestro は数値に変換できない値を無視して既定に戻すため、ミリ秒の整数で書く
-          MAESTRO_DRIVER_STARTUP_TIMEOUT: "300000"
+          # 既定の 2 分でも (#519)、5 分でも (#718)、ドライバの起動が間に合わずフロー実行前に終了する回があった。
+          # 5 分で打ち切られた回の記録では、起動は最長 324 秒で済んでいたため、その約 1.5 倍の 8 分にする。
+          # 起動を待つ間だけの上限で、起動が済めばすぐにフローへ進む。60 分の job の timeout に収まる長さにする。
+          # Maestro は数値に変換できない値を無視して既定に戻すため、ミリ秒の整数で書く
+          MAESTRO_DRIVER_STARTUP_TIMEOUT: "480000"
         run: maestro test --test-output-dir "$RUNNER_TEMP/maestro-output" "maestro/flows"
       - name: Maestro の出力を artifact に残す
         if: always()
