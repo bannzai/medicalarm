@@ -101,6 +101,14 @@ class CurrentGroupResolver extends HookConsumerWidget {
       return null;
     }, [pendingJoinedGroupID, userGroups]);
 
+    // グループ一覧などの画面がホームを覆っている間、ref.watch の購読は riverpod が一時停止し、途中で届いた一覧は build に渡らない。
+    // その間に参加先が届いてすぐ外されると上の useEffect では届いたことが分からないため、一時停止しない ref.listen でも待つのをやめる。
+    ref.listen(userGroupsProvider, (previous, next) {
+      if (next.value?.any((group) => group.id == ref.read(pendingJoinedGroupIDProvider)) ?? false) {
+        pendingJoinedGroupIDNotifier.reset();
+      }
+    });
+
     // メンバー削除等で currentGroupID が所属グループから消えた場合、そのグループの provider は
     // permission-denied のまま復帰しない。userGroups がロード済みで currentGroupID が
     // 所属グループに存在しなければ、有効なグループ(defaultGroupID→先頭→null)へ付け替える。
