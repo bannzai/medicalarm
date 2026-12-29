@@ -7,7 +7,9 @@
 #   各フローは前提状態 (登録済み・服用中) を自分で作るので、この並びは必須ではなく、一時停止と再開が交互になる自然な順にしている
 # - onboarding_medication_plan は Keychain を消して新規ユーザーで開始し、薬「Onboarding QA」を登録して終わる。
 #   登録後は仮カードが消えるため、仮カードを前提にする delete より後に置く
-# - 末尾の ui_review_screens は、onboarding_medication_plan が登録した「Onboarding QA」を使って画面レビュー用の画像を撮る (#699)
+# - ui_review_screens は、onboarding_medication_plan が登録した「Onboarding QA」を使って画面レビュー用の画像を撮るため、その直後に置く (#699)
+# - 最後の sign_in_retry は Keychain を消して起動し直し、匿名サインインの再試行の後に新規ユーザーで始まって終わる (#658)。
+#   以後のフローの前提 (登録済みの薬・匿名ユーザー) を変えるため末尾に置く
 executionOrder:
   continueOnFailure: true
   flowsOrder:
@@ -21,3 +23,4 @@ executionOrder:
     - qa_verify_calendar
     - onboarding_medication_plan
     - ui_review_screens
+    - sign_in_retry
