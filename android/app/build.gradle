@@ -30,6 +30,12 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // Firebase Emulator の Auth は http で待ち受ける。Android は既定で http を止めるため、Emulator に接続するビルドだけで許す。
+        // Flutter は --dart-define を base64 にし、カンマ区切りで dart-defines プロパティに渡す
+        manifestPlaceholders["usesCleartextTraffic"] = (project.findProperty("dart-defines") ?: "")
+            .split(",")
+            .any { new String(it.decodeBase64(), "UTF-8") == "USE_FIREBASE_EMULATOR=true" }
+            .toString()
     }
 
     buildTypes {
