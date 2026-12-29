@@ -112,7 +112,7 @@ void main() {
   /// 表示中のグループ ID を key にしたボタンを pump する。グループが変わるとボタンは破棄され、別のボタンに作り直される。
   Future<void> pumpPage(WidgetTester tester) async {
     // customerInfoProvider の Stream の値を、最初の ref.read より前に届けておく
-    container.listen(customerInfoProvider, (_, __) {});
+    container.listen(customerInfoProvider, (_, _) {});
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
