@@ -36,6 +36,19 @@ const followupNotificationIdentifierOffset = 2000000000;
 /// 既存の服薬通知（10 億以上）と重ならない仮設定専用の ID。
 const onboardingMedicationPlanNotificationIDs = [900000001, 900000002, 900000003];
 
+/// 服薬のリマインダーとフォローアップの Android での出し方。
+/// importance は iOS の presentBanner と同じく画面の上に出す high にする (チャンネルの importance は、作成後にアプリから上げられない:
+/// https://developer.android.com/develop/ui/views/notifications/channels#importance )。
+/// [body] は薬ごとに 1 行あり、Android の既定の形では 1 行に切り詰められるため BigText にする
+/// (https://developer.android.com/develop/ui/views/notifications/expanded#large-style )。
+AndroidNotificationDetails reminderAndroidNotificationDetails({required String body}) => AndroidNotificationDetails(
+      'medication_reminder',
+      L.notificationTitle,
+      importance: Importance.high,
+      priority: Priority.high,
+      styleInformation: BigTextStyleInformation(body),
+    );
+
 // NOTE: It can not be use Future.wait(processes) when register notification.
 class LocalNotificationService {
   final plugin = FlutterLocalNotificationsPlugin();
@@ -91,6 +104,7 @@ class LocalNotificationService {
     // NOTE: iOSではやっていることが、UNUserNotificationCenter.current().requestAuthorization(options: options)である。なので何度読んでも良い
     await plugin.initialize(
       const InitializationSettings(
+        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
         iOS: DarwinInitializationSettings(
           // Alertはdeprecatedなので、banner,listをtrueにしておけばよい。
           // https://developer.apple.com/documentation/usernotifications/unnotificationpresentationoptions/unnotificationpresentationoptionalert
@@ -139,13 +153,13 @@ class LocalNotificationService {
       'test title',
       'test body',
       tz.TZDateTime.from(now().add(const Duration(minutes: 1)), tz.local),
-      const NotificationDetails(
-        iOS: DarwinNotificationDetails(
+      NotificationDetails(
+        iOS: const DarwinNotificationDetails(
           presentBadge: true,
           presentSound: true,
           interruptionLevel: InterruptionLevel.timeSensitive,
         ),
-        android: AndroidNotificationDetails('', ''),
+        android: reminderAndroidNotificationDetails(body: 'test body'),
       ),
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
     );
@@ -390,7 +404,7 @@ class RegisterReminderLocalNotification {
                       criticalSoundVolume: useCriticalAlert ? largestCriticalAlertVolume : null,
                       badgeNumber: badgeNumber,
                     ),
-                    android: const AndroidNotificationDetails('', ''),
+                    android: reminderAndroidNotificationDetails(body: message),
                   ),
                   androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
                 );
@@ -482,7 +496,7 @@ class RegisterReminderLocalNotification {
                       criticalSoundVolume: useCriticalAlert ? largestCriticalAlertVolume : null,
                       badgeNumber: badgeNumber,
                     ),
-                    android: AndroidNotificationDetails('', ''),
+                    android: reminderAndroidNotificationDetails(body: message),
                   ),
                   androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
                 );

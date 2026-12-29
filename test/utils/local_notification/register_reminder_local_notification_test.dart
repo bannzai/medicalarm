@@ -123,4 +123,28 @@ void main() {
       expect(call.arguments['body'], allOf(isNot(contains('Mom Loxonin')), contains('User Aspirin')));
     }
   });
+
+  test('Android では、リマインダーとフォローアップを画面の上に出るチャンネルで、薬の全行が読める形で予約する', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    AndroidFlutterLocalNotificationsPlugin.registerWith();
+    await localNotificationService.initialize();
+
+    await RegisterReminderLocalNotification.run(
+      medicines: [momMedicine, userMedicine],
+      medicationHistories: [],
+      recentMedicationHistories: [],
+      memberNotificationSettings: null,
+      currentUserID: 'user-a',
+      loopCount: 1,
+    );
+
+    expect(zonedScheduleCalls.length, greaterThanOrEqualTo(8));
+    for (final call in zonedScheduleCalls) {
+      final androidDetails = call.arguments['platformSpecifics'] as Map;
+      expect(androidDetails['channelId'], 'medication_reminder');
+      expect(androidDetails['channelName'], isNotEmpty);
+      expect(androidDetails['importance'], Importance.high.value);
+      expect((androidDetails['styleInformation'] as Map)['bigText'], call.arguments['body']);
+    }
+  });
 }
