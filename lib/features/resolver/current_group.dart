@@ -41,6 +41,8 @@ class CurrentGroupResolver extends HookConsumerWidget {
     final defaultGroupID = appUser?.defaultGroupID;
     final migrated = appUser?.groupMigratedDateTime != null;
     final currentGroupIDNotifier = ref.watch(currentGroupIDProvider.notifier);
+    final pendingJoinedGroupID = ref.watch(pendingJoinedGroupIDProvider);
+    final pendingJoinedGroupIDNotifier = ref.watch(pendingJoinedGroupIDProvider.notifier);
     final soloGroupPrepare = ref.watch(soloGroupPrepareProvider);
     final serverAppUserFetch = ref.watch(serverAppUserFetchProvider);
     final isCreatingFallbackGroup = useState(false);
@@ -89,6 +91,16 @@ class CurrentGroupResolver extends HookConsumerWidget {
       return null;
     }, [currentGroupID, defaultGroupID]);
 
+    // 参加先が所属グループの一覧に届いたら待つのをやめる。以後に一覧から消えた時は、メンバーから外されたものとして下の付け替えの対象になる。
+    useEffect(() {
+      if (pendingJoinedGroupID != null && (userGroups.value?.any((group) => group.id == pendingJoinedGroupID) ?? false)) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          pendingJoinedGroupIDNotifier.reset();
+        });
+      }
+      return null;
+    }, [pendingJoinedGroupID, userGroups]);
+
     // メンバー削除等で currentGroupID が所属グループから消えた場合、そのグループの provider は
     // permission-denied のまま復帰しない。userGroups がロード済みで currentGroupID が
     // 所属グループに存在しなければ、有効なグループ(defaultGroupID→先頭→null)へ付け替える。
@@ -96,6 +108,10 @@ class CurrentGroupResolver extends HookConsumerWidget {
       final groups = userGroups.value;
       // ロード前(AsyncLoading)は判定材料が無いため何もしない(誤リセット防止)。
       if (groups == null || currentGroupID == null || groups.any((group) => group.id == currentGroupID)) {
+        return null;
+      }
+      // 招待コードで参加した直後は、所属グループの一覧に参加先がまだ届いていないだけで、外されたわけではない (#731)。
+      if (currentGroupID == pendingJoinedGroupID) {
         return null;
       }
       final fallbackGroupID = fallbackCurrentGroupID(groups: groups, defaultGroupID: defaultGroupID);
@@ -107,7 +123,7 @@ class CurrentGroupResolver extends HookConsumerWidget {
         }
       });
       return null;
-    }, [currentGroupID, userGroups, defaultGroupID]);
+    }, [currentGroupID, userGroups, defaultGroupID, pendingJoinedGroupID]);
 
     final error = fallbackGroupCreationError.value;
     if (currentGroupID == null && defaultGroupID == null && !isCreatingFallbackGroup.value && error != null) {

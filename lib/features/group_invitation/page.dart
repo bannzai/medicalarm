@@ -35,6 +35,7 @@ class GroupInvitationPage extends HookConsumerWidget {
       isLoading.value = true;
       try {
         final groupID = await acceptGroupInvitation.call(invitationCode: invitationCode.value);
+        ref.read(pendingJoinedGroupIDProvider.notifier).update(groupID);
         ref.read(currentGroupIDProvider.notifier).update(groupID);
         if (context.mounted) {
           Navigator.pop(context);
