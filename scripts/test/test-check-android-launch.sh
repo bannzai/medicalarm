@@ -1,0 +1,46 @@
+#!/bin/bash
+# check-android-launch.sh の終了コードを、偽の adb で確かめる。
+# 使い方: bash scripts/test/test-check-android-launch.sh
+# 終了コード: 0 = 全件成功 / 1 = 失敗あり
+set -uo pipefail
+
+target="$(cd "$(dirname "$0")/.." && pwd)/check-android-launch.sh"
+work_dir=$(mktemp -d)
+failed=0
+
+# 端末の代わり。WINDOW は dump が書き出す画面の中身 (空なら dump は失敗)、PID はアプリのプロセス (空なら終了済み)。
+cat > "$work_dir/adb" <<'EOF'
+#!/bin/bash
+case "$*" in
+  "shell pidof"*) [ -n "$PID" ] && echo "$PID" ;;
+  "shell uiautomator dump"*) [ -n "$WINDOW" ] && echo "$WINDOW" > "$DEVICE_DIR/window.xml" ;;
+  "shell cat"*) cat "$DEVICE_DIR/window.xml" ;;
+  "shell rm"*) : > "$DEVICE_DIR/window.xml" ;;
+esac
+EOF
+# 時間切れまで実際に待たないための sleep の代わり
+printf '#!/bin/bash\n' > "$work_dir/sleep"
+chmod +x "$work_dir/adb" "$work_dir/sleep"
+
+# 前回の実行の画面が端末に残った状態から実行し、終了コードを期待値と比べる。
+check() {
+  local name=$1 expected=$2 pid=$3 window=$4 actual
+  echo '<node text="はじめる"/>' > "$work_dir/window.xml"
+  DEVICE_DIR="$work_dir" PID="$pid" WINDOW="$window" LAUNCH_TIMEOUT_SECONDS=2 PATH="$work_dir:$PATH" \
+    bash "$target" dummy.apk "$work_dir/out" > /dev/null 2>&1
+  actual=$?
+  if [ "$actual" -eq "$expected" ]; then
+    echo "PASS: $name"
+  else
+    echo "FAIL: $name (期待 $expected、実際 $actual)"
+    failed=1
+  fi
+}
+
+check "日本語の最初の画面が出れば成功する" 0 123 '<node text="はじめる"/>'
+check "英語の最初の画面が出れば成功する" 0 123 '<node text="Get started"/>'
+check "プロセスが終了していれば失敗する" 1 "" '<node text="はじめる"/>'
+check "別の画面のまま時間切れになれば失敗する" 1 123 '<node text="読み込み中"/>'
+check "画面を取れない時に前回の実行の画面を読まず失敗する" 1 123 ""
+
+exit "$failed"

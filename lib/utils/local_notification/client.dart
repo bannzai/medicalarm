@@ -104,6 +104,7 @@ class LocalNotificationService {
     // NOTE: iOSではやっていることが、UNUserNotificationCenter.current().requestAuthorization(options: options)である。なので何度読んでも良い
     await plugin.initialize(
       const InitializationSettings(
+        // 通知専用の画像を用意していないため、アプリのアイコンを使う
         android: AndroidInitializationSettings('@mipmap/ic_launcher'),
         iOS: DarwinInitializationSettings(
           // Alertはdeprecatedなので、banner,listをtrueにしておけばよい。

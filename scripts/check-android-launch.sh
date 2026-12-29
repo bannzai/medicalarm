@@ -24,15 +24,17 @@ adb shell pm clear "$package"
 adb logcat -c
 adb shell am start -W -n "$package/.MainActivity"
 
-# SECONDS は本スクリプトの開始からの秒数。APK のインストールと、遅い CI のエミュレータの初回起動を待つための余裕を取る。#709 の手元の確認では 12 秒以内に出た
-while [ "$SECONDS" -lt 180 ]; do
+# SECONDS は本スクリプトの開始からの秒数。180 秒は、APK のインストールと、遅い CI のエミュレータの初回起動を待つための余裕
+# (#709 の手元の確認では 12 秒以内に出た)。LAUNCH_TIMEOUT_SECONDS はテストが時間切れを待たずに確かめるために使う
+while [ "$SECONDS" -lt "${LAUNCH_TIMEOUT_SECONDS:-180}" ]; do
   if ! adb shell pidof "$package" > /dev/null; then
     echo "アプリのプロセスが終了しました" >&2
     # 例外の文言と呼び出し元が入る行数
     adb logcat -d | grep -A 15 "FATAL EXCEPTION" >&2 || true
     exit 1
   fi
-  # 画面が動いている間の dump は失敗するため、次の回で取り直す
+  # 画面が動いている間の dump は失敗するため、次の回で取り直す。失敗した回に前の画面を読まないよう、先に消す
+  adb shell rm -f /sdcard/window.xml
   adb shell uiautomator dump /sdcard/window.xml > /dev/null 2>&1 || true
   if adb shell cat /sdcard/window.xml 2> /dev/null | grep -qE "はじめる|Get started"; then
     echo "最初の画面が出ました"
@@ -42,7 +44,7 @@ while [ "$SECONDS" -lt 180 ]; do
   sleep 2
 done
 
-echo "180 秒以内に最初の画面が出ませんでした" >&2
-# 全文は logcat.txt に残すため、CI のログには止まった直前の Dart の出力だけを出す
+echo "時間内に最初の画面が出ませんでした" >&2
+# 全文は logcat.txt に残すため、CI のログには止まった直前の Dart の出力だけを出す。40 行は例外 1 件の stack trace が収まる行数
 adb logcat -d | grep -E "flutter *:" | tail -40 >&2 || true
 exit 1
