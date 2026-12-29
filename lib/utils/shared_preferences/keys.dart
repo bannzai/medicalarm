@@ -9,6 +9,10 @@ extension StringKey on String {
 
   /// ユーザー・グループごとの仮設定を保存するキーの接頭辞。
   static const String onboardingMedicationPlan = 'onboardingMedicationPlan';
+
+  /// ストアの評価を最後に頼んだアプリのバージョン (#723)。
+  /// 同じバージョンで 2 回以上頼まないために使用。
+  static const String storeReviewRequestedVersion = 'storeReviewRequestedVersion';
 }
 
 extension ReleaseNoteKey on String {}

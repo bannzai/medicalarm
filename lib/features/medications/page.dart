@@ -36,6 +36,7 @@ import 'package:medicalarm/provider/group_member_notification_settings.dart';
 import 'package:medicalarm/provider/medication_history.dart';
 import 'package:medicalarm/provider/medicine.dart';
 import 'package:medicalarm/provider/onboarding_medication_plan.dart';
+import 'package:medicalarm/provider/store_review.dart';
 import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/analytics/error.dart';
@@ -353,6 +354,7 @@ class MedicineTileScheduleRow extends HookConsumerWidget {
     final medicationHistoryRevert = ref.watch(medicationHistoryRevertProvider);
     final recentMedicationHistoriesFetch = ref.watch(recentMedicationHistoriesFetchProvider);
     final registerReminderLocalNotification = ref.watch(registerReminderLocalNotificationProvider);
+    final storeReviewRequest = ref.watch(storeReviewRequestProvider);
     // 他メンバーが記録した行に「誰が記録したか」を添えるための表示名。自分の記録・不明の場合は null
     final recorderName = scheduleRow.medicationHistory == null ? null : operatorMemberDisplayName(ref: ref, history: scheduleRow.medicationHistory!);
 
@@ -396,6 +398,7 @@ class MedicineTileScheduleRow extends HookConsumerWidget {
       // 最初の await より前に登録する。memberSettings の取得待ちの間のアンチェックも、この take の結果を取消対象にするため。
       // 既存記録の再書き込みは書き込み先が行に表示中の記録と同じで、アンチェックは行の記録を取り消せばよいため登録しない
       final takeWrite = Completer<MedicationHistory?>();
+      final takeStartedDateTime = now();
       final newMedicationHistoryID = medicationHistory == null ? medicationHistoryTake.newMedicationHistoryID() : null;
       if (newMedicationHistoryID != null) {
         pendingTake.value = (medicationHistoryID: newMedicationHistoryID, write: takeWrite);
@@ -467,6 +470,14 @@ class MedicineTileScheduleRow extends HookConsumerWidget {
         if (focusConnectScheduleID != null) {
           launchedFocusConnectScheduleID.value = focusConnectScheduleID;
           await launchUrl(focusConnectScheduleUnlockURL(focusConnectScheduleID: focusConnectScheduleID, authCode: focusConnectAuthCode));
+        } else {
+          // Focus を開く時は画面が切り替わるため頼まず、次の記録に回す
+          unawaited(
+            storeReviewRequest.call(
+              takeStartedDateTime: takeStartedDateTime,
+              isRecordedScreenShown: () => context.mounted && (ModalRoute.of(context)?.isCurrent ?? false),
+            ),
+          );
         }
       } finally {
         // memberSettings の取得や書き込みに失敗して記録が無い時も、待っているアンチェックを止めない。
