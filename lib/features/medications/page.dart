@@ -398,7 +398,6 @@ class MedicineTileScheduleRow extends HookConsumerWidget {
       // 最初の await より前に登録する。memberSettings の取得待ちの間のアンチェックも、この take の結果を取消対象にするため。
       // 既存記録の再書き込みは書き込み先が行に表示中の記録と同じで、アンチェックは行の記録を取り消せばよいため登録しない
       final takeWrite = Completer<MedicationHistory?>();
-      final takeStartedDateTime = now();
       final newMedicationHistoryID = medicationHistory == null ? medicationHistoryTake.newMedicationHistoryID() : null;
       if (newMedicationHistoryID != null) {
         pendingTake.value = (medicationHistoryID: newMedicationHistoryID, write: takeWrite);
@@ -474,8 +473,8 @@ class MedicineTileScheduleRow extends HookConsumerWidget {
           // Focus を開く時は画面が切り替わるため頼まず、次の記録に回す
           unawaited(
             storeReviewRequest.call(
-              takeStartedDateTime: takeStartedDateTime,
-              isRecordedScreenShown: () => context.mounted && (ModalRoute.of(context)?.isCurrent ?? false),
+              checkedDateTime: checkedDateTime,
+              isCheckedRowShown: () => context.mounted && isChecked.value && (ModalRoute.of(context)?.isCurrent ?? false),
             ),
           );
         }

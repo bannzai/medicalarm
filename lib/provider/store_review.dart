@@ -16,7 +16,7 @@ part 'store_review.g.dart';
 /// 3 日は実測の根拠が無い仮の値。始めたばかりの人に頼まず、毎日飲む人なら 1 週間以内に届く長さとして選んだ (#723)
 const _requiredConsecutiveRecordedDays = 3;
 
-/// 服薬の記録の書き込みを始めてから、評価を頼んでよい時間の上限。
+/// 利用者が服薬をチェックしてから、評価を頼んでよい時間の上限。
 /// オフラインの書き込みは通信が戻るまで完了せず、次にアプリを開いた時に完了すると、開いただけで頼むことになるため打ち切る。
 /// 10 秒は Firestore の SDK が接続できない時にオフラインと見なすまでの時間に合わせた
 /// (https://github.com/firebase/firebase-ios-sdk/blob/main/Firestore/core/src/remote/online_state_tracker.cc の kOnlineStateTimeout)
@@ -39,19 +39,19 @@ class StoreReviewRequest {
   StoreReviewRequest({required this.recentMedicationHistoriesFetch, required this.userID, required this.isReleaseMode, required this.inAppReview});
 
   /// 服薬の記録の書き込みが成功した直後に呼ぶ。条件を満たさない時は何もしない。失敗は記録するだけで、呼び出し元へ投げない。
-  /// [takeStartedDateTime] は服薬の記録の書き込みを始めた時刻。
-  /// [isRecordedScreenShown] は、記録した画面が別の画面やダイアログに覆われずに表示されているかを返す。
+  /// [checkedDateTime] は利用者が服薬をチェックした時刻。
+  /// [isCheckedRowShown] は、チェックした行が、取り消されずチェック済みのまま、別の画面やダイアログに覆われずに表示されているかを返す。
   /// 判定の待ち時間の間に変わるため、値ではなく関数で受け取って求める直前に確かめる
-  Future<void> call({required DateTime takeStartedDateTime, required bool Function() isRecordedScreenShown}) async {
+  Future<void> call({required DateTime checkedDateTime, required bool Function() isCheckedRowShown}) async {
     if (!isReleaseMode || defaultTargetPlatform != TargetPlatform.iOS) {
       return;
     }
     try {
-      final version = (await PackageInfo.fromPlatform()).version;
+      final appVersion = (await PackageInfo.fromPlatform()).version;
       final sharedPreferences = await SharedPreferences.getInstance();
 
       /// このバージョンで既に頼んだか。判定の途中で変わるため、呼ぶたびに保存した値を読む
-      bool isRequested() => sharedPreferences.getString(StringKey.storeReviewRequestedVersion) == version;
+      bool isRequested() => sharedPreferences.getString(StringKey.storeReviewRequestedVersion) == appVersion;
       if (isRequested()) {
         return;
       }
@@ -67,11 +67,11 @@ class StoreReviewRequest {
       }
 
       // 続けて記録した時は複数の判定が並んで走る。取得を待つ間に別の判定が頼んでいたら、ここで止める
-      if (isRequested() || !isRecordedScreenShown() || now().difference(takeStartedDateTime) > _storeReviewRequestTimeLimit) {
+      if (isRequested() || !isCheckedRowShown() || now().difference(checkedDateTime) > _storeReviewRequestTimeLimit) {
         return;
       }
       // 求めた後の保存に失敗すると記録のたびに頼み直してしまうため、求める前に保存する。求める処理が失敗しても、このバージョンではもう頼まない
-      if (!await sharedPreferences.setString(StringKey.storeReviewRequestedVersion, version)) {
+      if (!await sharedPreferences.setString(StringKey.storeReviewRequestedVersion, appVersion)) {
         throw StateError('ストアの評価を頼んだバージョンを保存できませんでした');
       }
       await inAppReview.requestReview();

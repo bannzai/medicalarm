@@ -147,14 +147,14 @@ void main() {
     });
   });
 
-  /// 服薬の記録の直後の判定を 1 回行う。既定は、書き込みがすぐ終わり、記録した画面が表示されたままのリリースビルド
-  Future<void> request({bool isReleaseMode = true, DateTime? takeStartedDateTime, bool isRecordedScreenShown = true}) {
+  /// 服薬の記録の直後の判定を 1 回行う。既定は、書き込みがすぐ終わり、チェックした行が表示されたままのリリースビルド
+  Future<void> request({bool isReleaseMode = true, DateTime? checkedDateTime, bool isCheckedRowShown = true}) {
     return StoreReviewRequest(
       recentMedicationHistoriesFetch: recentMedicationHistoriesFetch,
       userID: 'user-a',
       isReleaseMode: isReleaseMode,
       inAppReview: inAppReview,
-    ).call(takeStartedDateTime: takeStartedDateTime ?? _now, isRecordedScreenShown: () => isRecordedScreenShown);
+    ).call(checkedDateTime: checkedDateTime ?? _now, isCheckedRowShown: () => isCheckedRowShown);
   }
 
   group('頼む回数', () {
@@ -295,19 +295,19 @@ void main() {
       expect(inAppReview.requestReviewCallCount, 0);
     });
 
-    test('記録した画面が隠れていると頼まず、次の記録で頼む', () async {
-      await request(isRecordedScreenShown: false);
+    test('チェックした行が隠れているか取り消されていると頼まず、次の記録で頼む', () async {
+      await request(isCheckedRowShown: false);
       expect(inAppReview.requestReviewCallCount, 0);
 
       await request();
       expect(inAppReview.requestReviewCallCount, 1);
     });
 
-    test('記録の書き込みを始めてから 10 秒までは頼み、過ぎていたら頼まず次の記録に回す', () async {
-      await request(takeStartedDateTime: _now.subtract(const Duration(seconds: 10, milliseconds: 1)));
+    test('チェックしてから 10 秒までは頼み、過ぎていたら頼まず次の記録に回す', () async {
+      await request(checkedDateTime: _now.subtract(const Duration(seconds: 10, milliseconds: 1)));
       expect(inAppReview.requestReviewCallCount, 0);
 
-      await request(takeStartedDateTime: _now.subtract(const Duration(seconds: 10)));
+      await request(checkedDateTime: _now.subtract(const Duration(seconds: 10)));
       expect(inAppReview.requestReviewCallCount, 1);
     });
   });

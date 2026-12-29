@@ -1749,6 +1749,23 @@ void main() {
       expect(inAppReview.requestReviewCallCount, 0);
     }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
+    testWidgets('判定を待つ間に記録を取り消したら求めない', (tester) async {
+      final pendingMedicationHistories = Completer<List<MedicationHistory>>();
+      final medicationHistories = await recentMedicationHistoriesFetch.call(recordedSinceDateTime: now());
+      when(recentMedicationHistoriesFetch.call(recordedSinceDateTime: anyNamed('recordedSinceDateTime')))
+          .thenAnswer((_) => pendingMedicationHistories.future);
+      await pumpScheduleRow(tester, scheduleRow: buildUncheckedScheduleRow(), inAppReview: inAppReview);
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+      pendingMedicationHistories.complete(medicationHistories);
+      await tester.pumpAndSettle();
+
+      expect(tester.widget<Checkbox>(find.byType(Checkbox)).value, false);
+      expect(inAppReview.requestReviewCallCount, 0);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
     testWidgets('判定を待つ間に行が閉じられたら求めない', (tester) async {
       final pendingMedicationHistories = Completer<List<MedicationHistory>>();
       final medicationHistories = await recentMedicationHistoriesFetch.call(recordedSinceDateTime: now());
@@ -1786,6 +1803,34 @@ void main() {
       pendingTake.complete(buildMedicationHistory());
       await tester.pumpAndSettle();
 
+      expect(inAppReview.requestReviewCallCount, 0);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+    // オフラインのチェックし直しは、取消が同期されてから記録を書く。書き込みがすぐ終わっても、チェックした時刻から数える
+    testWidgets('チェックし直しが取消の完了を 10 秒より長く待った時は、記録しても求めない', (tester) async {
+      final startedDateTime = DateTime.now();
+      fixedNowForTesting = startedDateTime;
+      addTearDown(() => fixedNowForTesting = null);
+      final revertCompleter = Completer<MedicationHistory>();
+      when(medicationHistoryRevert.call(takeMedicationHistory: anyNamed('takeMedicationHistory'))).thenAnswer((_) => revertCompleter.future);
+      await pumpScheduleRow(tester, scheduleRow: buildCheckedScheduleRow(), inAppReview: inAppReview);
+      await tester.tap(find.byType(Checkbox));
+      await tester.pump();
+      await tester.tap(find.byType(Checkbox));
+      await tester.pump();
+      fixedNowForTesting = startedDateTime.add(const Duration(seconds: 12));
+      revertCompleter.complete(buildRevertMedicationHistory());
+      await tester.pumpAndSettle();
+
+      verify(medicationHistoryTake.call(
+        medicationHistory: anyNamed('medicationHistory'),
+        newMedicationHistoryID: anyNamed('newMedicationHistoryID'),
+        recordedDateTime: anyNamed('recordedDateTime'),
+        scheduledRecordedDate: anyNamed('scheduledRecordedDate'),
+        medicine: anyNamed('medicine'),
+        medicationSchedule: anyNamed('medicationSchedule'),
+        memberSettings: anyNamed('memberSettings'),
+      )).called(1);
       expect(inAppReview.requestReviewCallCount, 0);
     }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
   });
