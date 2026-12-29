@@ -9,6 +9,7 @@ import 'package:medicalarm/provider/app_user.dart';
 import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/billing/created_count.dart';
+import 'package:medicalarm/utils/functions/firebase_functions.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
 import 'package:medicalarm/features/localization/l.dart';
 
@@ -82,7 +83,7 @@ Future<void> selectMethodAndAddMedicine({
     case MedicineAddMethod.form:
       await showMedicineForm(context, null, initialSchedules: initialSchedules);
     case MedicineAddMethod.image:
-      await importMedicinesFromImage(context: context, ref: ref, medicines: medicines, isImporting: isImporting);
+      await importMedicinesFromImage(context: context, ref: ref, firebaseFunctions: functions, medicines: medicines, isImporting: isImporting);
   }
 }
 
