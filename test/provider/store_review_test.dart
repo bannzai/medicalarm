@@ -1,49 +1,24 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:medicalarm/entity/dose_receiver.dart';
-import 'package:medicalarm/entity/medication_frequency.dart';
 import 'package:medicalarm/entity/medication_history.dart';
-import 'package:medicalarm/entity/medicine.dart';
 import 'package:medicalarm/features/resolver/database.dart';
 import 'package:medicalarm/provider/medication_history.dart';
 import 'package:medicalarm/provider/store_review.dart';
 import 'package:medicalarm/utils/analytics/error.dart';
 import 'package:medicalarm/utils/date_time/date_time_ext.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 
 import '../support/error_logger.dart';
 import '../support/in_app_review.dart';
+import '../support/medicine.dart';
+import '../support/package_info.dart';
 
 /// テストの間の現在時刻。1 日の途中で、前後の日と月をまたがない時刻にする
 final _now = DateTime(2026, 12, 29, 9, 30);
 
-/// 記録の対象にする、毎日 9 時の服用の予定
-const _medicationSchedule = MedicationSchedule(
-  id: 'schedule-1',
-  hour: 9,
-  minute: 0,
-  quantityMemo: '',
-  notificationSetting: MedicineScheduleNotificationSetting(isReminderEnabled: true, isFollowupEnabled: false, useCriticalAlert: false),
-  focusConnectSetting: null,
-);
-
-/// 記録の対象にする薬。[_medicationSchedule] だけを持つ
-final _medicine = Medicine(
-  id: 'medicine-1',
-  userID: 'user-a',
-  name: '薬',
-  frequency: const MedicationFrequency.daily(),
-  schedules: const [_medicationSchedule],
-  doseReceiver: const DoseReceiver(id: 'dose-receiver-1', userID: 'user-a', name: '自分'),
-  memo: '',
-  memoImageURL: '',
-  minimumDoseIntervalHours: null,
-  beganDateTime: DateTime(2026, 7, 1),
-);
-
-/// [recordedDateTime] に記録した take。[scheduledRecordedDate] を省くと、記録した日の予定への記録になる
+/// [recordedDateTime] に記録した take。[scheduledRecordedDate] を省くと、記録した日の予定への記録になる。
+/// [userID] と [recordedByUserID] の既定値は、日数を数える対象になる本人の uid ([StoreReviewRequest.userID] に渡す値) に合わせる
 MedicationHistory _buildTake({
   required DateTime recordedDateTime,
   String userID = 'user-a',
@@ -54,10 +29,10 @@ MedicationHistory _buildTake({
     id: 'take-$userID-${recordedDateTime.toIso8601String()}',
     userID: userID,
     recordedByUserID: recordedByUserID,
-    medicine: _medicine,
+    medicine: buildMedicine(),
     actionKind: MedicationHistoryActionKind.take,
     action: MedicationHistoryAction.take(
-      medicationSchedule: _medicationSchedule,
+      medicationSchedule: medicationSchedule,
       scheduledRecordedDate: scheduledRecordedDate ?? recordedDateTime.date(),
     ),
     memo: '',
@@ -72,7 +47,7 @@ MedicationHistory _buildRevert({required MedicationHistory take}) {
   return take.copyWith(
     id: '${take.id}-revert',
     actionKind: MedicationHistoryActionKind.revert,
-    action: MedicationHistoryAction.revert(takeAction: take, medicationSchedule: _medicationSchedule),
+    action: MedicationHistoryAction.revert(takeAction: take, medicationSchedule: medicationSchedule),
   );
 }
 
@@ -108,11 +83,6 @@ class _FailingSharedPreferencesStore extends InMemorySharedPreferencesStore {
   Future<bool> setValue(String valueType, String key, Object value) async => false;
 }
 
-/// 端末に入っているアプリのバージョンを [version] にする
-void _setAppVersion(String version) {
-  PackageInfo.setMockInitialValues(appName: 'medicalarm', packageName: 'medicalarm', version: version, buildNumber: '1', buildSignature: '');
-}
-
 void main() {
   late RecordingInAppReview inAppReview;
   late _FakeRecentMedicationHistoriesFetch recentMedicationHistoriesFetch;
@@ -122,7 +92,7 @@ void main() {
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     fixedNowForTesting = _now;
     SharedPreferences.setMockInitialValues({});
-    _setAppVersion('202612.29.000000');
+    setAppVersion(version: '202612.29.000000');
     inAppReview = RecordingInAppReview();
     recentMedicationHistoriesFetch = _FakeRecentMedicationHistoriesFetch()
       ..medicationHistories = [_buildTakeDaysAgo(2), _buildTakeDaysAgo(1), _buildTakeDaysAgo(0)];
@@ -159,7 +129,7 @@ void main() {
 
     test('バージョンが変わると再び 1 回だけ頼む', () async {
       await request();
-      _setAppVersion('202701.15.000000');
+      setAppVersion(version: '202701.15.000000');
       await request();
       await request();
 

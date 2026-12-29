@@ -3,9 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:medicalarm/entity/dose_receiver.dart';
 import 'package:medicalarm/entity/group_member_notification_settings.dart';
-import 'package:medicalarm/entity/medication_frequency.dart';
 import 'package:medicalarm/entity/medication_history.dart';
 import 'package:medicalarm/entity/medicine.dart';
 import 'package:medicalarm/features/medications/entity/grouped.dart';
@@ -20,43 +18,15 @@ import 'package:medicalarm/utils/date_time/date_time_ext.dart';
 import 'package:medicalarm/utils/local_notification/client.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'medicine_tile_schedule_row_test.mocks.dart';
 import '../../support/app_links.dart';
 import '../../support/error_logger.dart';
 import '../../support/in_app_review.dart';
+import '../../support/medicine.dart';
+import '../../support/package_info.dart';
 import '../../support/url_launcher.dart';
-
-// AlarmKit 等の platform channel に触れないよう useAlarmKit はデフォルト(false)のままにする
-const medicationSchedule = MedicationSchedule(
-  id: 'schedule-1',
-  hour: 9,
-  minute: 0,
-  quantityMemo: '',
-  notificationSetting: MedicineScheduleNotificationSetting(
-    isReminderEnabled: true,
-    isFollowupEnabled: false,
-    useCriticalAlert: false,
-  ),
-  focusConnectSetting: null,
-);
-
-Medicine buildMedicine({int? minimumDoseIntervalHours}) {
-  return Medicine(
-    id: 'medicine-1',
-    userID: 'user-a',
-    name: '共有薬X',
-    frequency: const MedicationFrequency.daily(),
-    schedules: const [medicationSchedule],
-    doseReceiver: const DoseReceiver(id: 'dose-receiver-1', userID: 'user-a', name: '自分'),
-    memo: '',
-    memoImageURL: '',
-    minimumDoseIntervalHours: minimumDoseIntervalHours,
-    beganDateTime: DateTime(2026, 7, 1),
-  );
-}
 
 MedicationHistory buildMedicationHistory() {
   return MedicationHistory(
@@ -1641,7 +1611,7 @@ void main() {
     setUp(() {
       inAppReview = RecordingInAppReview();
       SharedPreferences.setMockInitialValues({});
-      PackageInfo.setMockInitialValues(appName: 'medicalarm', packageName: 'medicalarm', version: '1.0.0', buildNumber: '1', buildSignature: '');
+      setAppVersion(version: '1.0.0');
       when(recentMedicationHistoriesFetch.call(recordedSinceDateTime: anyNamed('recordedSinceDateTime'))).thenAnswer(
         (_) async => [
           for (var daysAgo = 0; daysAgo < 3; daysAgo++)
@@ -1809,6 +1779,26 @@ void main() {
       await tester.tap(find.byType(Checkbox));
       await tester.pumpAndSettle();
       expect(inAppReview.requestReviewCallCount, 1);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+    testWidgets('判定を待つ間に他メンバーの取消で行が未チェックに戻ったら求めない', (tester) async {
+      final pendingMedicationHistories = Completer<List<MedicationHistory>>();
+      final medicationHistories = await recentMedicationHistoriesFetch.call(recordedSinceDateTime: now());
+      when(recentMedicationHistoriesFetch.call(recordedSinceDateTime: anyNamed('recordedSinceDateTime')))
+          .thenAnswer((_) => pendingMedicationHistories.future);
+      await pumpScheduleRow(tester, scheduleRow: buildUncheckedScheduleRow(), inAppReview: inAppReview);
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+      // 自分の記録が行に反映された後、他メンバーの取消で行の記録が消える
+      await pumpScheduleRow(tester, scheduleRow: buildCheckedScheduleRow(), inAppReview: inAppReview);
+      await tester.pumpAndSettle();
+      await pumpScheduleRow(tester, scheduleRow: buildUncheckedScheduleRow(), inAppReview: inAppReview);
+      await tester.pumpAndSettle();
+      pendingMedicationHistories.complete(medicationHistories);
+      await tester.pumpAndSettle();
+
+      expect(tester.widget<Checkbox>(find.byType(Checkbox)).value, false);
+      expect(inAppReview.requestReviewCallCount, 0);
     }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
     testWidgets('判定を待つ間に行が閉じられたら求めない', (tester) async {

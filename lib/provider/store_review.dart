@@ -39,6 +39,7 @@ class StoreReviewRequest {
   StoreReviewRequest({required this.recentMedicationHistoriesFetch, required this.userID, required this.isReleaseMode, required this.inAppReview});
 
   /// 服薬の記録の書き込みが成功した直後に呼ぶ。条件を満たさない時は何もしない。失敗は記録するだけで、呼び出し元へ投げない。
+  /// 頼んだバージョンを保存できない時は、記録のたびに頼み直すのを避けるため頼まない。求める処理が失敗した時も、同じバージョンではもう頼まない。
   /// [checkedDateTime] は利用者が服薬をチェックした時刻。
   /// [isCheckedRowShown] は、アプリが前面にあり、チェックした行が、取り消されずチェック済みのまま、別の画面やダイアログに覆われずに表示されているかを返す。
   /// 判定の待ち時間の間に変わるため、値ではなく関数で受け取って求める直前に確かめる
@@ -70,7 +71,6 @@ class StoreReviewRequest {
       if (isRequested() || !isCheckedRowShown() || now().difference(checkedDateTime) > _storeReviewRequestTimeLimit) {
         return;
       }
-      // 求めた後の保存に失敗すると記録のたびに頼み直してしまうため、求める前に保存する。求める処理が失敗しても、このバージョンではもう頼まない
       if (!await sharedPreferences.setString(StringKey.storeReviewRequestedVersion, appVersion)) {
         throw StateError('ストアの評価を頼んだバージョンを保存できませんでした');
       }
