@@ -209,6 +209,20 @@ void main() {
       expect(_currentGroupID(tester), _soloGroup.id);
     });
 
+    testWidgets('参加の完了より先に参加先が一覧に届いていて、ホームに戻る前に外されたら、ホームに戻った時に自分のグループへ戻る', (tester) async {
+      final streams = await _pumpHome(tester);
+      streams.userGroups.add([_soloGroup, _joinedGroup]);
+      await tester.pumpAndSettle();
+      await _submitInvitationCode(tester);
+      streams.userGroups.add([_soloGroup]);
+      await tester.pumpAndSettle();
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      expect(_currentGroupID(tester), _soloGroup.id);
+    });
+
     testWidgets('この起動で参加したのではないグループから外されたら、自分のグループへ戻る', (tester) async {
       final streams = await _pumpHome(tester);
       streams.userGroups.add([_soloGroup, _joinedGroup]);
