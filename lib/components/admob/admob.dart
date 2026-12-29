@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:medicalarm/components/admob/admob_banner.dart';
 import 'package:medicalarm/components/admob/admob_native_advanced.dart';
@@ -10,6 +11,10 @@ class AdMob extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // 広告の枠は iOS 用しか AdMob に作っていないため、iOS 以外では枠も出さない (#716)
+    if (defaultTargetPlatform != TargetPlatform.iOS) {
+      return const SizedBox.shrink();
+    }
     // 何度呼んでも冪等なので、WidgetsBinding.instance.addPostFrameCallback で処理してしまう
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       if (Platform.isIOS) {
