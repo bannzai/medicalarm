@@ -208,6 +208,24 @@ void main() {
       expect(inAppReview.requestReviewCallCount, 0);
     });
 
+    test('作成者と記録者が違う記録は、記録者が本人なら数え、ほかのメンバーなら数えない', () async {
+      recentMedicationHistoriesFetch.medicationHistories = [
+        _buildTakeDaysAgo(2),
+        _buildTake(recordedDateTime: _now.addDays(-1), recordedByUserID: 'user-b'),
+        _buildTakeDaysAgo(0),
+      ];
+      await request();
+      expect(inAppReview.requestReviewCallCount, 0);
+
+      recentMedicationHistoriesFetch.medicationHistories = [
+        _buildTakeDaysAgo(2),
+        _buildTake(recordedDateTime: _now.addDays(-1), userID: 'user-b'),
+        _buildTakeDaysAgo(0),
+      ];
+      await request();
+      expect(inAppReview.requestReviewCallCount, 1);
+    });
+
     test('記録者の無い旧データは、作成者が本人なら数え、ほかのメンバーなら数えない', () async {
       recentMedicationHistoriesFetch.medicationHistories = [
         _buildTakeDaysAgo(2),
