@@ -25,6 +25,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'medicine_tile_schedule_row_test.mocks.dart';
 import '../../support/app_links.dart';
+import '../../support/error_logger.dart';
 import '../../support/in_app_review.dart';
 import '../../support/url_launcher.dart';
 
@@ -123,18 +124,6 @@ MedicationGroupScheduleRow buildUncheckedScheduleRow({int? minimumDoseIntervalHo
 class _NoopErrorLogger implements ErrorLogger {
   @override
   void recordError(dynamic exception, StackTrace? stack) {}
-
-  @override
-  void log(String message) {}
-}
-
-/// 受けた失敗を記録する [ErrorLogger]。Focus の連携の ID を消す書き込みの失敗が記録されることを確かめるために使う
-class _RecordingErrorLogger implements ErrorLogger {
-  /// [recordError] に渡された例外。記録された順に並ぶ
-  final recordedErrors = <Object?>[];
-
-  @override
-  void recordError(dynamic exception, StackTrace? stack) => recordedErrors.add(exception);
 
   @override
   void log(String message) {}
@@ -1448,7 +1437,7 @@ void main() {
     });
 
     testWidgets('連携の ID を消す書き込みが失敗しても例外を漏らさず、失敗を記録する', (tester) async {
-      final recordingErrorLogger = _RecordingErrorLogger();
+      final recordingErrorLogger = RecordingErrorLogger();
       final originalErrorLogger = errorLogger;
       errorLogger = recordingErrorLogger;
       addTearDown(() => errorLogger = originalErrorLogger);
@@ -1768,6 +1757,30 @@ void main() {
 
       expect(tester.widget<Checkbox>(find.byType(Checkbox)).value, false);
       expect(inAppReview.requestReviewCallCount, 0);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+    testWidgets('判定を待つ間に取り消してチェックし直したら、前の回の判定では求めず、チェックし直しの記録の後に求める', (tester) async {
+      final pendingMedicationHistories = Completer<List<MedicationHistory>>();
+      final medicationHistories = await recentMedicationHistoriesFetch.call(recordedSinceDateTime: now());
+      when(recentMedicationHistoriesFetch.call(recordedSinceDateTime: anyNamed('recordedSinceDateTime')))
+          .thenAnswer((_) => pendingMedicationHistories.future);
+      final revertCompleter = Completer<MedicationHistory>();
+      when(medicationHistoryRevert.call(takeMedicationHistory: anyNamed('takeMedicationHistory'))).thenAnswer((_) => revertCompleter.future);
+      await pumpScheduleRow(tester, scheduleRow: buildUncheckedScheduleRow(), inAppReview: inAppReview);
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(Checkbox));
+      await tester.pump();
+      await tester.tap(find.byType(Checkbox));
+      await tester.pump();
+      pendingMedicationHistories.complete(medicationHistories);
+      await tester.pumpAndSettle();
+      expect(tester.widget<Checkbox>(find.byType(Checkbox)).value, true);
+      expect(inAppReview.requestReviewCallCount, 0);
+
+      revertCompleter.complete(buildRevertMedicationHistory());
+      await tester.pumpAndSettle();
+      expect(inAppReview.requestReviewCallCount, 1);
     }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
     testWidgets('判定を待つ間にアプリが背面に移ったら求めず、前面に戻った後の判定では求める', (tester) async {

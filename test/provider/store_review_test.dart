@@ -13,6 +13,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 
+import '../support/error_logger.dart';
 import '../support/in_app_review.dart';
 
 /// テストの間の現在時刻。1 日の途中で、前後の日と月をまたがない時刻にする
@@ -107,18 +108,6 @@ class _FailingSharedPreferencesStore extends InMemorySharedPreferencesStore {
   Future<bool> setValue(String valueType, String key, Object value) async => false;
 }
 
-/// 受けた失敗を記録する [ErrorLogger]
-class _RecordingErrorLogger implements ErrorLogger {
-  /// [recordError] に渡された例外。記録された順に並ぶ
-  final recordedErrors = <Object?>[];
-
-  @override
-  void recordError(dynamic exception, StackTrace? stack) => recordedErrors.add(exception);
-
-  @override
-  void log(String message) {}
-}
-
 /// 端末に入っているアプリのバージョンを [version] にする
 void _setAppVersion(String version) {
   PackageInfo.setMockInitialValues(appName: 'medicalarm', packageName: 'medicalarm', version: version, buildNumber: '1', buildSignature: '');
@@ -127,7 +116,7 @@ void _setAppVersion(String version) {
 void main() {
   late RecordingInAppReview inAppReview;
   late _FakeRecentMedicationHistoriesFetch recentMedicationHistoriesFetch;
-  late _RecordingErrorLogger recordingErrorLogger;
+  late RecordingErrorLogger recordingErrorLogger;
 
   setUp(() {
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
@@ -138,7 +127,7 @@ void main() {
     recentMedicationHistoriesFetch = _FakeRecentMedicationHistoriesFetch()
       ..medicationHistories = [_buildTakeDaysAgo(2), _buildTakeDaysAgo(1), _buildTakeDaysAgo(0)];
     final originalErrorLogger = errorLogger;
-    recordingErrorLogger = _RecordingErrorLogger();
+    recordingErrorLogger = RecordingErrorLogger();
     errorLogger = recordingErrorLogger;
     addTearDown(() {
       debugDefaultTargetPlatformOverride = null;

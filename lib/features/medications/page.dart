@@ -395,6 +395,8 @@ class MedicineTileScheduleRow extends HookConsumerWidget {
     /// Focus 連携の起動の失敗は呼び出し元へ投げる。
     /// [checkedDateTime] はユーザーがチェックした時刻で、新しい take の服用時刻にする (取消の結果を待った後でも、待ち明けの時刻にしない)
     Future<void> take({required MedicationHistory? medicationHistory, required DateTime checkedDateTime}) async {
+      // 評価の判定を待つ間に取り消してチェックし直された時、前の回の判定が後の回のチェックを見て頼まないように照合する
+      final operationGeneration = checkboxOperationGeneration.value;
       // 最初の await より前に登録する。memberSettings の取得待ちの間のアンチェックも、この take の結果を取消対象にするため。
       // 既存記録の再書き込みは書き込み先が行に表示中の記録と同じで、アンチェックは行の記録を取り消せばよいため登録しない
       final takeWrite = Completer<MedicationHistory?>();
@@ -477,6 +479,7 @@ class MedicineTileScheduleRow extends HookConsumerWidget {
               isCheckedRowShown: () =>
                   context.mounted &&
                   isChecked.value &&
+                  checkboxOperationGeneration.value == operationGeneration &&
                   // 画面の情報を取れない時は表示中と確かめられないため、頼まない側にする
                   (ModalRoute.of(context)?.isCurrent ?? false) &&
                   WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed,
