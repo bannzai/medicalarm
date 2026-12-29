@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -14,13 +15,18 @@ import 'package:medicalarm/features/resolver/database.dart';
 import 'package:medicalarm/provider/app_user.dart';
 import 'package:medicalarm/provider/group_member_notification_settings.dart';
 import 'package:medicalarm/provider/medication_history.dart';
+import 'package:medicalarm/provider/store_review.dart';
 import 'package:medicalarm/utils/analytics/error.dart';
+import 'package:medicalarm/utils/date_time/date_time_ext.dart';
 import 'package:medicalarm/utils/local_notification/client.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'medicine_tile_schedule_row_test.mocks.dart';
 import '../../support/app_links.dart';
+import '../../support/in_app_review.dart';
 import '../../support/url_launcher.dart';
 
 // AlarmKit 等の platform channel に触れないよう useAlarmKit はデフォルト(false)のままにする
@@ -206,12 +212,14 @@ void main() {
   });
 
   /// [scheduleRow] の行を描画する。[groupMemberNotificationSettings] はメンバー個別通知設定の読み出し結果で、
-  /// 読み出しの失敗を再現するテスト以外は、未作成 (null) が流れる既定のままにする
+  /// 読み出しの失敗を再現するテスト以外は、未作成 (null) が流れる既定のままにする。
+  /// [inAppReview] を渡すと、評価を頼む処理をリリースビルドとして動かし、求めた回数を [inAppReview] に数える
   Future<void> pumpScheduleRow(
     WidgetTester tester, {
     required MedicationGroupScheduleRow scheduleRow,
     Stream<GroupMemberNotificationSettings?> Function()? groupMemberNotificationSettings,
     GroupMemberNotificationSettingsUpdate? groupMemberNotificationSettingsUpdate,
+    RecordingInAppReview? inAppReview,
   }) async {
     await tester.pumpWidget(
       ProviderScope(
@@ -227,6 +235,15 @@ void main() {
           registerReminderLocalNotificationProvider.overrideWith((ref) => registerReminderLocalNotification),
           if (groupMemberNotificationSettingsUpdate != null)
             groupMemberNotificationSettingsUpdateProvider.overrideWith((ref) => groupMemberNotificationSettingsUpdate),
+          if (inAppReview != null)
+            storeReviewRequestProvider.overrideWith(
+              (ref) => StoreReviewRequest(
+                recentMedicationHistoriesFetch: recentMedicationHistoriesFetch,
+                userID: 'user-a',
+                isReleaseMode: true,
+                inAppReview: inAppReview,
+              ),
+            ),
         ],
         child: MaterialApp(
           home: Scaffold(
@@ -1623,5 +1640,154 @@ void main() {
       expect(groupMemberNotificationSettingsReadCount, 2);
       expect(groupMemberNotificationSettingsUpdate.calls, isEmpty);
     });
+  });
+
+  // #723: 服薬の記録が 3 日続いた人に、記録の直後に App Store の評価を頼む。日数・バージョンの判定は store_review_test.dart が確かめる
+  group('MedicineTileScheduleRow の記録の後の評価の依頼', () {
+    late RecordingInAppReview inAppReview;
+
+    setUp(() {
+      inAppReview = RecordingInAppReview();
+      SharedPreferences.setMockInitialValues({});
+      PackageInfo.setMockInitialValues(appName: 'medicalarm', packageName: 'medicalarm', version: '1.0.0', buildNumber: '1', buildSignature: '');
+      when(recentMedicationHistoriesFetch.call(recordedSinceDateTime: anyNamed('recordedSinceDateTime'))).thenAnswer(
+        (_) async => [
+          for (var daysAgo = 0; daysAgo < 3; daysAgo++)
+            buildMedicationHistory().copyWith(id: 'history-$daysAgo', recordedDateTime: now().addDays(-daysAgo)),
+        ],
+      );
+    });
+
+    testWidgets('記録が 3 日続いた人が服薬を記録すると、評価の依頼を 1 回求める', (tester) async {
+      await pumpScheduleRow(tester, scheduleRow: buildUncheckedScheduleRow(), inAppReview: inAppReview);
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+
+      expect(inAppReview.requestReviewCallCount, 1);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+    testWidgets('記録が 3 日続いていても、行を表示しただけでは求めない', (tester) async {
+      await pumpScheduleRow(tester, scheduleRow: buildCheckedScheduleRow(), inAppReview: inAppReview);
+      await tester.pumpAndSettle();
+
+      expect(inAppReview.requestReviewCallCount, 0);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+    testWidgets('評価の依頼が例外を投げても、服薬の記録は成功として扱われる', (tester) async {
+      final originalErrorLogger = errorLogger;
+      errorLogger = _NoopErrorLogger();
+      addTearDown(() => errorLogger = originalErrorLogger);
+      inAppReview.onRequestReview = () async => throw Exception('request review failed');
+      await pumpScheduleRow(tester, scheduleRow: buildUncheckedScheduleRow(), inAppReview: inAppReview);
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+
+      expect(inAppReview.requestReviewCallCount, 1);
+      expect(tester.widget<Checkbox>(find.byType(Checkbox)).value, true);
+      expect(find.byType(AlertDialog), findsNothing);
+      verify(registerReminderLocalNotification.call()).called(1);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+    testWidgets('服薬の記録の書き込みに失敗した時は求めない', (tester) async {
+      final originalErrorLogger = errorLogger;
+      errorLogger = _NoopErrorLogger();
+      addTearDown(() => errorLogger = originalErrorLogger);
+      when(medicationHistoryTake.call(
+        medicationHistory: anyNamed('medicationHistory'),
+        newMedicationHistoryID: anyNamed('newMedicationHistoryID'),
+        recordedDateTime: anyNamed('recordedDateTime'),
+        scheduledRecordedDate: anyNamed('scheduledRecordedDate'),
+        medicine: anyNamed('medicine'),
+        medicationSchedule: anyNamed('medicationSchedule'),
+        memberSettings: anyNamed('memberSettings'),
+      )).thenAnswer((_) async => throw Exception('take failed'));
+      await pumpScheduleRow(tester, scheduleRow: buildUncheckedScheduleRow(), inAppReview: inAppReview);
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+
+      expect(inAppReview.requestReviewCallCount, 0);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+    testWidgets('記録で Focus を開く時は求めない', (tester) async {
+      final urlLauncherPlatform = useRecordingUrlLauncherPlatform();
+      final focusConnectedMedicationSchedule = medicationSchedule.copyWith(
+        focusConnectSetting: const MedicineScheduleFocusConnectSetting(focusConnectScheduleID: 'focus-schedule-1'),
+      );
+      await pumpScheduleRow(
+        tester,
+        scheduleRow: buildUncheckedScheduleRow().copyWith(
+          medicine: buildMedicine().copyWith(schedules: [focusConnectedMedicationSchedule]),
+          medicationSchedule: focusConnectedMedicationSchedule,
+        ),
+        inAppReview: inAppReview,
+      );
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+
+      expect(urlLauncherPlatform.launchedURLs, hasLength(1));
+      expect(inAppReview.requestReviewCallCount, 0);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+    testWidgets('判定を待つ間にダイアログが開いたら求めない', (tester) async {
+      final pendingMedicationHistories = Completer<List<MedicationHistory>>();
+      final medicationHistories = await recentMedicationHistoriesFetch.call(recordedSinceDateTime: now());
+      when(recentMedicationHistoriesFetch.call(recordedSinceDateTime: anyNamed('recordedSinceDateTime')))
+          .thenAnswer((_) => pendingMedicationHistories.future);
+      await pumpScheduleRow(tester, scheduleRow: buildUncheckedScheduleRow(), inAppReview: inAppReview);
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+      unawaited(
+        showDialog<void>(
+          context: tester.element(find.byType(MedicineTileScheduleRow)),
+          builder: (context) => const AlertDialog(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      pendingMedicationHistories.complete(medicationHistories);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(inAppReview.requestReviewCallCount, 0);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+    testWidgets('判定を待つ間に行が閉じられたら求めない', (tester) async {
+      final pendingMedicationHistories = Completer<List<MedicationHistory>>();
+      final medicationHistories = await recentMedicationHistoriesFetch.call(recordedSinceDateTime: now());
+      when(recentMedicationHistoriesFetch.call(recordedSinceDateTime: anyNamed('recordedSinceDateTime')))
+          .thenAnswer((_) => pendingMedicationHistories.future);
+      await pumpScheduleRow(tester, scheduleRow: buildUncheckedScheduleRow(), inAppReview: inAppReview);
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+      await tester.pumpWidget(const SizedBox.shrink());
+      pendingMedicationHistories.complete(medicationHistories);
+      await tester.pumpAndSettle();
+
+      expect(inAppReview.requestReviewCallCount, 0);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+    // オフラインの書き込みは通信が戻るまで完了しない。次にアプリを開いた時に完了しても、開いただけで頼まない
+    testWidgets('服薬の記録の書き込みが 10 秒を過ぎて完了した時は求めない', (tester) async {
+      final startedDateTime = DateTime.now();
+      fixedNowForTesting = startedDateTime;
+      addTearDown(() => fixedNowForTesting = null);
+      final pendingTake = Completer<MedicationHistory>();
+      when(medicationHistoryTake.call(
+        medicationHistory: anyNamed('medicationHistory'),
+        newMedicationHistoryID: anyNamed('newMedicationHistoryID'),
+        recordedDateTime: anyNamed('recordedDateTime'),
+        scheduledRecordedDate: anyNamed('scheduledRecordedDate'),
+        medicine: anyNamed('medicine'),
+        medicationSchedule: anyNamed('medicationSchedule'),
+        memberSettings: anyNamed('memberSettings'),
+      )).thenAnswer((_) => pendingTake.future);
+      await pumpScheduleRow(tester, scheduleRow: buildUncheckedScheduleRow(), inAppReview: inAppReview);
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+      fixedNowForTesting = startedDateTime.add(const Duration(seconds: 11));
+      pendingTake.complete(buildMedicationHistory());
+      await tester.pumpAndSettle();
+
+      expect(inAppReview.requestReviewCallCount, 0);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
   });
 }
