@@ -3,6 +3,7 @@
 # ビルドの成功だけでは、起動した直後に落ちる不具合 (#716) に気づけないため。
 # 前提: エミュレータが 1 台だけ起動している。APK を --dart-define=USE_FIREBASE_EMULATOR=true でビルドした時は、Firebase Emulator が動いている。
 # 使い方: check-android-launch.sh <APK> <スクリーンショットと logcat の出力先>
+# 環境変数 OMIT_LOGCAT=true の時は、logcat をファイルにも標準エラーにも出さない (logcat.txt は空になる)。
 # 終了コード: 0 = 最初の画面が出た / 1 = 落ちた、または開始から 180 秒以内に出なかった
 set -euo pipefail
 
@@ -11,9 +12,17 @@ package=com.bannzai.medicalarm
 
 mkdir -p "$output_dir"
 
+# 端末の logcat を標準出力に出す。リポジトリが公開で CI のログと artifact を誰でも読めるため、
+# 本番の利用者の ID が入りうる、本番の Firebase に接続する確認では OMIT_LOGCAT=true を渡して何も出さない。
+read_logcat() {
+  if [ "${OMIT_LOGCAT:-}" != true ]; then
+    adb logcat -d
+  fi
+}
+
 # 終了した時点の logcat と画面を $output_dir に書き出す。採取に失敗しても終了コードを変えない。
 save_state() {
-  adb logcat -d > "$output_dir/logcat.txt" || true
+  read_logcat > "$output_dir/logcat.txt" || true
   adb exec-out screencap -p > "$output_dir/screen.png" || true
 }
 trap save_state EXIT
@@ -30,7 +39,7 @@ while [ "$SECONDS" -lt "${LAUNCH_TIMEOUT_SECONDS:-180}" ]; do
   if ! adb shell pidof "$package" > /dev/null; then
     echo "アプリのプロセスが終了しました" >&2
     # 例外の文言と呼び出し元が入る行数
-    adb logcat -d | grep -A 15 "FATAL EXCEPTION" >&2 || true
+    read_logcat | grep -A 15 "FATAL EXCEPTION" >&2 || true
     exit 1
   fi
   # 画面が動いている間の dump は失敗するため、次の回で取り直す。失敗した回に前の画面を読まないよう、先に消す
@@ -51,5 +60,5 @@ done
 
 echo "時間内に最初の画面が出ませんでした" >&2
 # 全文は logcat.txt に残すため、CI のログには止まった直前の Dart の出力だけを出す。40 行は例外 1 件の stack trace が収まる行数
-adb logcat -d | grep -E "flutter *:" | tail -40 >&2 || true
+read_logcat | grep -E "flutter *:" | tail -40 >&2 || true
 exit 1
