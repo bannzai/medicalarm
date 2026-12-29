@@ -8,7 +8,6 @@ target="$(cd "$(dirname "$0")/.." && pwd)/secret.sh"
 failed=0
 
 # 前回書き出した設定が残った状態から secret.sh を実行し、終了コードの成否と、実行後の設定の中身を期待値と比べる。
-# 期待する中身が - の時は、中身を比べない。
 check() {
   local name=$1 expected_result=$2 expected_content=$3 value=$4 work_dir actual_result=success
   work_dir=$(mktemp -d)
@@ -17,7 +16,7 @@ check() {
   printf 'previous' > "$work_dir/android/app/google-services.json"
   (cd "$work_dir" && REVENUE_CAT_PUBLIC_API_KEY=dummy GOOGLE_SERVICES_JSON_BASE64="$value" bash "$target") > /dev/null 2>&1 || actual_result=failure
   if [ "$actual_result" = "$expected_result" ] &&
-    { [ "$expected_content" = "-" ] || [ "$(cat "$work_dir/android/app/google-services.json")" = "$expected_content" ]; }; then
+    [ "$(cat "$work_dir/android/app/google-services.json")" = "$expected_content" ]; then
     echo "PASS: $name"
   else
     echo "FAIL: $name (期待 $expected_result、実際 $actual_result)"
@@ -27,6 +26,6 @@ check() {
 
 check "値があれば、戻した中身を書き出す" success '{"dummy":true}' "$(printf '{"dummy":true}' | base64)"
 check "値が空なら、前回の設定を残したまま成功する" success previous ""
-check "base64 でない値なら失敗する" failure - '!!!'
+check "base64 でない値なら、前回の設定を残して失敗する" failure previous '!!!'
 
 exit "$failed"

@@ -9,11 +9,15 @@ work_dir=$(mktemp -d)
 failed=0
 
 # 端末の代わり。WINDOW は dump が書き出す画面の中身 (空なら dump は失敗)、PID はアプリのプロセス (空なら終了済み)。
+# DIES_AFTER_DUMP が空でなければ、画面を書き出した時にプロセスが終了する (died に中身がある間は終了済み)。
 cat > "$work_dir/adb" <<'EOF'
 #!/bin/bash
 case "$*" in
-  "shell pidof"*) [ -n "$PID" ] && echo "$PID" ;;
-  "shell uiautomator dump"*) [ -n "$WINDOW" ] && echo "$WINDOW" > "$DEVICE_DIR/window.xml" ;;
+  "shell pidof"*) [ -n "$PID" ] && [ ! -s "$DEVICE_DIR/died" ] && echo "$PID" ;;
+  "shell uiautomator dump"*)
+    printf '%s' "$DIES_AFTER_DUMP" > "$DEVICE_DIR/died"
+    [ -n "$WINDOW" ] && echo "$WINDOW" > "$DEVICE_DIR/window.xml"
+    ;;
   "shell cat"*) cat "$DEVICE_DIR/window.xml" ;;
   "shell rm"*) : > "$DEVICE_DIR/window.xml" ;;
 esac
@@ -24,9 +28,10 @@ chmod +x "$work_dir/adb" "$work_dir/sleep"
 
 # 前回の実行の画面が端末に残った状態から実行し、終了コードを期待値と比べる。
 check() {
-  local name=$1 expected=$2 pid=$3 window=$4 actual
+  local name=$1 expected=$2 pid=$3 window=$4 dies_after_dump=${5:-} actual
+  printf '' > "$work_dir/died"
   echo '<node text="はじめる"/>' > "$work_dir/window.xml"
-  DEVICE_DIR="$work_dir" PID="$pid" WINDOW="$window" LAUNCH_TIMEOUT_SECONDS=2 PATH="$work_dir:$PATH" \
+  DEVICE_DIR="$work_dir" PID="$pid" WINDOW="$window" DIES_AFTER_DUMP="$dies_after_dump" LAUNCH_TIMEOUT_SECONDS=2 PATH="$work_dir:$PATH" \
     bash "$target" dummy.apk "$work_dir/out" > /dev/null 2>&1
   actual=$?
   if [ "$actual" -eq "$expected" ]; then
@@ -40,6 +45,7 @@ check() {
 check "日本語の最初の画面が出れば成功する" 0 123 '<node text="はじめる"/>'
 check "英語の最初の画面が出れば成功する" 0 123 '<node text="Get started"/>'
 check "プロセスが終了していれば失敗する" 1 "" '<node text="はじめる"/>'
+check "最初の画面が出た後にプロセスが終了すれば失敗する" 1 123 '<node text="はじめる"/>' yes
 check "別の画面のまま時間切れになれば失敗する" 1 123 '<node text="読み込み中"/>'
 check "画面を取れない時に前回の実行の画面を読まず失敗する" 1 123 ""
 

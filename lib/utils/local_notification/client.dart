@@ -148,6 +148,14 @@ class LocalNotificationService {
     await plugin.cancel(localNotificationID);
   }
 
+  /// 服薬のリマインダーとフォローアップを Android でどの正確さで予約するかを返す。
+  /// Android 12・12L では利用者が「アラームとリマインダー」の許可を取り消せ、その状態で正確な予約をすると plugin が例外を投げて
+  /// 通知が 1 件も登録されないため、許可が無い時は時刻がずれうる予約を返す。iOS では予約に使われない。
+  Future<AndroidScheduleMode> reminderAndroidScheduleMode() async =>
+      await plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.canScheduleExactNotifications() == false
+          ? AndroidScheduleMode.inexactAllowWhileIdle
+          : AndroidScheduleMode.exactAllowWhileIdle;
+
   Future<void> test() async {
     await plugin.zonedSchedule(
       Random().nextInt(1000000),
@@ -162,7 +170,7 @@ class LocalNotificationService {
         ),
         android: reminderAndroidNotificationDetails(body: 'test body'),
       ),
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      androidScheduleMode: await reminderAndroidScheduleMode(),
     );
   }
 
@@ -285,6 +293,7 @@ class RegisterReminderLocalNotification {
       return;
     }
 
+    final androidScheduleMode = await localNotificationService.reminderAndroidScheduleMode();
     final List<Future<void>> futures = [];
     final tzNow = tz.TZDateTime.now(tz.local);
 
@@ -407,7 +416,7 @@ class RegisterReminderLocalNotification {
                     ),
                     android: reminderAndroidNotificationDetails(body: message),
                   ),
-                  androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+                  androidScheduleMode: androidScheduleMode,
                 );
 
                 // AlarmKitが有効な場合は並行してAlarmKitアラームも登録
@@ -499,7 +508,7 @@ class RegisterReminderLocalNotification {
                     ),
                     android: reminderAndroidNotificationDetails(body: message),
                   ),
-                  androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+                  androidScheduleMode: androidScheduleMode,
                 );
 
                 // AlarmKitが有効な場合は並行してAlarmKitアラームも登録

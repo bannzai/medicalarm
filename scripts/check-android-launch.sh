@@ -37,6 +37,11 @@ while [ "$SECONDS" -lt "${LAUNCH_TIMEOUT_SECONDS:-180}" ]; do
   adb shell rm -f /sdcard/window.xml
   adb shell uiautomator dump /sdcard/window.xml > /dev/null 2>&1 || true
   if adb shell cat /sdcard/window.xml 2> /dev/null | grep -qE "はじめる|Get started"; then
+    # 画面を読んだ後に落ちていることがあるため、成功にする前にもう 1 度確かめる
+    if ! adb shell pidof "$package" > /dev/null; then
+      echo "最初の画面が出た後に、アプリのプロセスが終了しました" >&2
+      exit 1
+    fi
     echo "最初の画面が出ました"
     exit 0
   fi

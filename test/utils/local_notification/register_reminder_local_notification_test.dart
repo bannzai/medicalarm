@@ -61,13 +61,18 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const channel = MethodChannel('dexterous.com/flutter/local_notifications');
   late List<MethodCall> zonedScheduleCalls;
+  late bool canScheduleExactNotifications;
 
   setUp(() async {
     zonedScheduleCalls = [];
+    canScheduleExactNotifications = true;
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
       if (call.method == 'zonedSchedule') {
         zonedScheduleCalls.add(call);
+      }
+      if (call.method == 'canScheduleExactNotifications') {
+        return canScheduleExactNotifications;
       }
       return true;
     });
@@ -145,6 +150,28 @@ void main() {
       expect(androidDetails['channelName'], isNotEmpty);
       expect(androidDetails['importance'], Importance.high.value);
       expect((androidDetails['styleInformation'] as Map)['bigText'], call.arguments['body']);
+      expect(androidDetails['scheduleMode'], AndroidScheduleMode.exactAllowWhileIdle.name);
+    }
+  });
+
+  test('Android で正確な時刻の許可が無い時は、時刻がずれうる予約でリマインダーとフォローアップを登録する', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    AndroidFlutterLocalNotificationsPlugin.registerWith();
+    await localNotificationService.initialize();
+    canScheduleExactNotifications = false;
+
+    await RegisterReminderLocalNotification.run(
+      medicines: [momMedicine, userMedicine],
+      medicationHistories: [],
+      recentMedicationHistories: [],
+      memberNotificationSettings: null,
+      currentUserID: 'user-a',
+      loopCount: 1,
+    );
+
+    expect(zonedScheduleCalls.length, greaterThanOrEqualTo(8));
+    for (final call in zonedScheduleCalls) {
+      expect((call.arguments['platformSpecifics'] as Map)['scheduleMode'], AndroidScheduleMode.inexactAllowWhileIdle.name);
     }
   });
 
