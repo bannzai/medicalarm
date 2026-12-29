@@ -93,7 +93,7 @@ typedef _HomeStreams = ({StreamController<List<Group>> userGroups, StreamControl
 /// 「マイグループ」だけに所属する利用者のホームを描画する。
 ///
 /// アプリと同じく、ホームは内側の ProviderScope、後から開くグループ一覧は外側の ProviderScope の provider を購読する。
-/// ホームの購読は、グループ一覧がホームを覆っている間 riverpod が一時停止し、その間に届いた値は戻った後に届く。
+/// グループ一覧がホームを覆っている間、ホームの ref.watch は riverpod が一時停止し、その間に届いた値は戻った後に build に渡る。
 /// 参加に成功する場合を確かめるテストが大半のため、[acceptFails] の既定は成功 (false) にする。
 Future<_HomeStreams> _pumpHome(WidgetTester tester, {bool acceptFails = false, Completer<void>? acceptCompleter}) async {
   final streams = (userGroups: StreamController<List<Group>>(), appUser: StreamController<AppUser>());
@@ -191,7 +191,8 @@ void main() {
       expect(_isChipSelected(tester, name: _joinedGroup.name!), isTrue);
     });
 
-    testWidgets('参加の完了を待つ間に招待コードの画面を閉じても、参加先を表示する', (tester) async {
+    // 開いたままの薬のフォームは表示中のグループに保存するため、途中で切り替わると薬が参加先に入る。
+    testWidgets('参加の完了を待つ間に招待コードの画面を閉じたら、表示中のグループを変えない', (tester) async {
       final acceptCompleter = Completer<void>();
       final streams = await _pumpHome(tester, acceptCompleter: acceptCompleter);
       await _enterInvitationCode(tester);
@@ -204,10 +205,11 @@ void main() {
       acceptCompleter.complete();
       streams.userGroups.add([_soloGroup, _joinedGroup]);
       await tester.pumpAndSettle();
+      expect(_currentGroupID(tester), _soloGroup.id);
+
       await tester.pageBack();
       await tester.pumpAndSettle();
-
-      expect(_isChipSelected(tester, name: _joinedGroup.name!), isTrue);
+      expect(_isChipSelected(tester, name: _soloGroup.name!), isTrue);
     });
 
     testWidgets('参加に失敗したら、表示中のグループを変えない', (tester) async {
