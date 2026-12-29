@@ -1,0 +1,212 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:medicalarm/entity/app_user.dart';
+import 'package:medicalarm/entity/group.dart';
+import 'package:medicalarm/features/group_list/page.dart';
+import 'package:medicalarm/features/localization/l.dart';
+import 'package:medicalarm/features/medications/components/group_chips_bar.dart';
+import 'package:medicalarm/features/resolver/current_group.dart';
+import 'package:medicalarm/features/resolver/database.dart';
+import 'package:medicalarm/provider/app_user.dart';
+import 'package:medicalarm/provider/current_group_id.dart';
+import 'package:medicalarm/provider/default_group_update.dart';
+import 'package:medicalarm/provider/group_invitation.dart';
+import 'package:medicalarm/provider/user_groups.dart';
+import 'package:medicalarm/utils/purchase/purchase.dart';
+
+import '../../support/customer_info.dart';
+
+/// 利用者が自分で持つ「マイグループ」。
+const _soloGroup = Group(id: 'solo', memberUserIDs: ['test-user'], name: 'マイグループ', ownerUserID: 'test-user');
+
+/// 招待コードで参加する「わがや」。
+const _joinedGroup = Group(id: 'joined', memberUserIDs: ['other-user', 'test-user'], name: 'わがや', ownerUserID: 'other-user');
+
+/// [defaultGroupID] を既定にしている移行済みの利用者。
+AppUser _appUser({required String defaultGroupID}) =>
+    AppUser(id: 'test-user', defaultGroupID: defaultGroupID, groupMigratedDateTime: DateTime(2026, 10, 30));
+
+/// Cloud Functions と Firestore を呼ばずに、参加先の ID を返すか失敗する AcceptGroupInvitation。
+class _FakeAcceptGroupInvitation extends AcceptGroupInvitation {
+  /// 参加を失敗させるか。
+  final bool fails;
+
+  _FakeAcceptGroupInvitation({required this.fails}) : super(userDatabase: UserDatabase(userID: 'test-user'));
+
+  @override
+  Future<String> call({required String invitationCode}) async {
+    if (fails) {
+      throw Exception('acceptGroupInvitation failed');
+    }
+    return _joinedGroup.id;
+  }
+}
+
+/// Firestore に書かない DefaultGroupUpdate。チップでの切り替えが既定のグループの書き込みで失敗しないようにする。
+class _NoopDefaultGroupUpdate extends DefaultGroupUpdate {
+  _NoopDefaultGroupUpdate() : super(userDatabase: UserDatabase(userID: 'test-user'));
+
+  @override
+  Future<void> call({required String groupID}) async {}
+}
+
+/// 服薬画面の代わりに、表示中のグループのチップと、グループ一覧を開くボタンを描く画面。
+class _Home extends StatelessWidget {
+  const _Home();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Column(
+        children: [
+          const GroupChipsBar(),
+          TextButton(
+            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const GroupListPage())),
+            child: const Text('グループ一覧を開く'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// ホームの側の購読に流す所属グループの一覧と利用者。
+typedef _HomeStreams = ({StreamController<List<Group>> userGroups, StreamController<AppUser> appUser});
+
+/// 「マイグループ」だけに所属する利用者のホームを描画する。
+///
+/// アプリと同じく、ホームは内側の ProviderScope、後から開くグループ一覧は外側の ProviderScope の provider を購読する。
+/// ホームの購読は、グループ一覧がホームを覆っている間 riverpod が一時停止し、その間に届いた値は戻った後に届く。
+Future<_HomeStreams> _pumpHome(WidgetTester tester, {bool acceptFails = false}) async {
+  final streams = (userGroups: StreamController<List<Group>>(), appUser: StreamController<AppUser>());
+  addTearDown(() {
+    // 購読が一時停止したまま終わると close の Future が完了しないため待たない
+    unawaited(streams.userGroups.close());
+    unawaited(streams.appUser.close());
+  });
+  streams.userGroups.add([_soloGroup]);
+  streams.appUser.add(_appUser(defaultGroupID: _soloGroup.id));
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        appUserIDProvider.overrideWithValue('test-user'),
+        customerInfoProvider.overrideWith((ref) => Stream.value(freeCustomerInfo())),
+        acceptGroupInvitationProvider.overrideWithValue(_FakeAcceptGroupInvitation(fails: acceptFails)),
+        userGroupsProvider.overrideWith((ref) => Stream.value([_soloGroup])),
+        appUserProvider.overrideWith((ref) => Stream.value(_appUser(defaultGroupID: _soloGroup.id))),
+      ],
+      child: MaterialApp(
+        home: ProviderScope(
+          overrides: [
+            userDatabaseProvider.overrideWith((ref) => UserDatabase(userID: 'test-user')),
+            defaultGroupUpdateProvider.overrideWithValue(_NoopDefaultGroupUpdate()),
+            userGroupsProvider.overrideWith((ref) => streams.userGroups.stream),
+            appUserProvider.overrideWith((ref) => streams.appUser.stream),
+          ],
+          child: CurrentGroupResolver(builder: (context) => const _Home()),
+        ),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+  expect(_currentGroupID(tester), _soloGroup.id);
+  return streams;
+}
+
+/// 表示中のグループの ID。
+String? _currentGroupID(WidgetTester tester) =>
+    ProviderScope.containerOf(tester.element(find.byType(MaterialApp)), listen: false).read(currentGroupIDProvider);
+
+/// ホームからグループ一覧を開き、招待コードを入力して参加のボタンを押す。
+Future<void> _submitInvitationCode(WidgetTester tester) async {
+  await tester.tap(find.text('グループ一覧を開く'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(L.joinWithInvitationCode));
+  await tester.pumpAndSettle();
+  await tester.enterText(find.byType(TextFormField), 'ABCDEFGH');
+  await tester.pumpAndSettle();
+  await tester.tap(find.widgetWithText(ElevatedButton, L.join));
+  await tester.pumpAndSettle();
+}
+
+/// 名前が [name] のグループのチップが選ばれているか。
+bool _isChipSelected(WidgetTester tester, {required String name}) => tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, name)).selected;
+
+void main() {
+  // 参加した直後の服薬画面が参加先のグループを表示する (#731)。
+  group('招待コードでの参加', () {
+    testWidgets('グループ一覧がホームを覆っている間に届いた参加先が、ホームに戻った後で一覧に加わっても、参加先を表示する', (tester) async {
+      final streams = await _pumpHome(tester);
+      await _submitInvitationCode(tester);
+      streams.appUser.add(_appUser(defaultGroupID: _joinedGroup.id));
+      streams.userGroups.add([_soloGroup, _joinedGroup]);
+      await tester.pumpAndSettle();
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      expect(_currentGroupID(tester), _joinedGroup.id);
+      expect(_isChipSelected(tester, name: 'わがや'), isTrue);
+      expect(_isChipSelected(tester, name: 'マイグループ'), isFalse);
+    });
+
+    testWidgets('ホームに戻った後に、参加先を含まない一覧が先に届いても、参加先を表示したまま待つ', (tester) async {
+      final streams = await _pumpHome(tester);
+      await _submitInvitationCode(tester);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(_currentGroupID(tester), _joinedGroup.id);
+
+      streams.userGroups.add([_soloGroup]);
+      await tester.pumpAndSettle();
+      streams.appUser.add(_appUser(defaultGroupID: _joinedGroup.id));
+      await tester.pumpAndSettle();
+      expect(_currentGroupID(tester), _joinedGroup.id);
+
+      streams.userGroups.add([_soloGroup, _joinedGroup]);
+      await tester.pumpAndSettle();
+      expect(_isChipSelected(tester, name: 'わがや'), isTrue);
+    });
+
+    testWidgets('参加に失敗したら、表示中のグループを変えない', (tester) async {
+      await _pumpHome(tester, acceptFails: true);
+      await _submitInvitationCode(tester);
+
+      expect(find.textContaining('acceptGroupInvitation failed'), findsOneWidget);
+      expect(_currentGroupID(tester), _soloGroup.id);
+    });
+  });
+
+  // メンバーから外された利用者の表示は、自分のグループへ自動で戻る。
+  group('メンバーから外された時', () {
+    testWidgets('参加先が一覧に届いた後に外されたら、自分のグループへ戻る', (tester) async {
+      final streams = await _pumpHome(tester);
+      await _submitInvitationCode(tester);
+      await tester.pageBack();
+      streams.userGroups.add([_soloGroup, _joinedGroup]);
+      await tester.pumpAndSettle();
+
+      streams.userGroups.add([_soloGroup]);
+      await tester.pumpAndSettle();
+
+      expect(_currentGroupID(tester), _soloGroup.id);
+    });
+
+    testWidgets('この起動で参加したのではないグループから外されたら、自分のグループへ戻る', (tester) async {
+      final streams = await _pumpHome(tester);
+      streams.userGroups.add([_soloGroup, _joinedGroup]);
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ChoiceChip, 'わがや'));
+      await tester.pumpAndSettle();
+      expect(_currentGroupID(tester), _joinedGroup.id);
+
+      streams.userGroups.add([_soloGroup]);
+      await tester.pumpAndSettle();
+
+      expect(_currentGroupID(tester), _soloGroup.id);
+    });
+  });
+}
