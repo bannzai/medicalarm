@@ -130,7 +130,7 @@ CustomerInfo _customerInfo({required bool hasPremiumEntitlement}) {
 }
 
 /// [plan] を端末に保存し、薬を [medicines] だけ登録した状態で [screen] を表示する。
-/// 広告 (AdMob) は iOS 以外では組み立ての途中で UnimplementedError になるため、既定ではプレミアム会員にして広告を出さない。
+/// 既定ではプレミアム会員にして広告 (AdMob) を出さない。
 /// 表示した後に薬が登録される場面は、[activeMedicines]・[hasRegisteredMedicines] で差し替えて作る。
 /// カードを出すかの判定に使う値の読み込み中・失敗は、[hasRegisteredMedicines]・[doseReceivers] で差し替えて作る。
 Future<void> _pumpScreen(
@@ -481,8 +481,6 @@ void main() {
     hasRegisteredMedicines.add(true);
     await tester.pump();
     await tester.pump();
-    // 広告の中身は iOS 以外では UnimplementedError になる
-    expect(tester.takeException(), isA<UnimplementedError>());
     final button = _addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild);
     _expectImporting(tester, buttons: button, count: 1);
 
@@ -533,8 +531,7 @@ void main() {
       hasPremiumEntitlement: false,
     );
 
-    // 広告の中身は iOS 以外では UnimplementedError になる。ここで確かめるのは広告の部品が置かれていること
-    expect(tester.takeException(), isA<UnimplementedError>());
+    // テストの既定の OS は Android で広告の中身は空になる。ここで確かめるのは広告の部品が置かれていること
     expect(find.byType(AdMob), findsOneWidget);
   });
 }
