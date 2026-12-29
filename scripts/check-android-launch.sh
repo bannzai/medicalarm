@@ -1,13 +1,13 @@
 #!/bin/bash
 # Android のエミュレータに APK を入れて開き、最初の画面 (オンボーディングの「はじめる」) が出ることを確かめる。
 # ビルドの成功だけでは、起動した直後に落ちる不具合 (#716) に気づけないため。
-# 前提: エミュレータが 1 台だけ起動していて、APK は --dart-define=USE_FIREBASE_EMULATOR=true でビルドし、Firebase Emulator が動いている。
+# 前提: エミュレータが 1 台だけ起動している。APK を --dart-define=USE_FIREBASE_EMULATOR=true でビルドした時は、Firebase Emulator が動いている。
 # 使い方: check-android-launch.sh <APK> <スクリーンショットと logcat の出力先>
 # 終了コード: 0 = 最初の画面が出た / 1 = 落ちた、または開始から 180 秒以内に出なかった
 set -euo pipefail
 
 output_dir=$2
-package=com.bannzai.medicalarm.medicalarm
+package=com.bannzai.medicalarm
 
 mkdir -p "$output_dir"
 
