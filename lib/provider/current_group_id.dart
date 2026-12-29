@@ -21,8 +21,8 @@ class CurrentGroupID extends _$CurrentGroupID {
 
 /// 招待コードで参加したグループのうち、所属グループの一覧 (userGroupsProvider) にまだ届いていないものの ID。無ければ null。
 ///
-/// CurrentGroupResolver の一覧の購読は、グループ一覧などの画面がホームを覆っている間 riverpod が一時停止し、参加先はホームに戻った後に届く。
-/// その間の参加先を、メンバーから外されて一覧から消えたグループと CurrentGroupResolver が見分けるために使う (#731)。
+/// 参加の完了と一覧の更新は、どちらが先に届くか決まっていない。
+/// 一覧に届く前の参加先を、メンバーから外されて一覧から消えたグループと CurrentGroupResolver が見分けるために使う (#731)。
 @riverpod
 class PendingJoinedGroupID extends _$PendingJoinedGroupID {
   @override
@@ -31,6 +31,6 @@ class PendingJoinedGroupID extends _$PendingJoinedGroupID {
   /// 参加したグループを、一覧に届くのを待つ対象にする。
   void update(String groupID) => state = groupID;
 
-  /// 待つ対象を無くす。参加先が一覧に届いた時に使う。
+  /// 待つ対象を無くす。参加先が一覧に届いた時と、届かないままメンバーから外された時に使う。
   void reset() => state = null;
 }

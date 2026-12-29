@@ -73,21 +73,21 @@ abstract class _$CurrentGroupID extends $Notifier<String?> {
 
 /// 招待コードで参加したグループのうち、所属グループの一覧 (userGroupsProvider) にまだ届いていないものの ID。無ければ null。
 ///
-/// CurrentGroupResolver の一覧の購読は、グループ一覧などの画面がホームを覆っている間 riverpod が一時停止し、参加先はホームに戻った後に届く。
-/// その間の参加先を、メンバーから外されて一覧から消えたグループと CurrentGroupResolver が見分けるために使う (#731)。
+/// 参加の完了と一覧の更新は、どちらが先に届くか決まっていない。
+/// 一覧に届く前の参加先を、メンバーから外されて一覧から消えたグループと CurrentGroupResolver が見分けるために使う (#731)。
 
 @ProviderFor(PendingJoinedGroupID)
 final pendingJoinedGroupIDProvider = PendingJoinedGroupIDProvider._();
 
 /// 招待コードで参加したグループのうち、所属グループの一覧 (userGroupsProvider) にまだ届いていないものの ID。無ければ null。
 ///
-/// CurrentGroupResolver の一覧の購読は、グループ一覧などの画面がホームを覆っている間 riverpod が一時停止し、参加先はホームに戻った後に届く。
-/// その間の参加先を、メンバーから外されて一覧から消えたグループと CurrentGroupResolver が見分けるために使う (#731)。
+/// 参加の完了と一覧の更新は、どちらが先に届くか決まっていない。
+/// 一覧に届く前の参加先を、メンバーから外されて一覧から消えたグループと CurrentGroupResolver が見分けるために使う (#731)。
 final class PendingJoinedGroupIDProvider extends $NotifierProvider<PendingJoinedGroupID, String?> {
   /// 招待コードで参加したグループのうち、所属グループの一覧 (userGroupsProvider) にまだ届いていないものの ID。無ければ null。
   ///
-  /// CurrentGroupResolver の一覧の購読は、グループ一覧などの画面がホームを覆っている間 riverpod が一時停止し、参加先はホームに戻った後に届く。
-  /// その間の参加先を、メンバーから外されて一覧から消えたグループと CurrentGroupResolver が見分けるために使う (#731)。
+  /// 参加の完了と一覧の更新は、どちらが先に届くか決まっていない。
+  /// 一覧に届く前の参加先を、メンバーから外されて一覧から消えたグループと CurrentGroupResolver が見分けるために使う (#731)。
   PendingJoinedGroupIDProvider._()
     : super(
         from: null,
@@ -116,8 +116,8 @@ String _$pendingJoinedGroupIDHash() => r'25be9bd2d27f56c6d54e07433613f5a383992b7
 
 /// 招待コードで参加したグループのうち、所属グループの一覧 (userGroupsProvider) にまだ届いていないものの ID。無ければ null。
 ///
-/// CurrentGroupResolver の一覧の購読は、グループ一覧などの画面がホームを覆っている間 riverpod が一時停止し、参加先はホームに戻った後に届く。
-/// その間の参加先を、メンバーから外されて一覧から消えたグループと CurrentGroupResolver が見分けるために使う (#731)。
+/// 参加の完了と一覧の更新は、どちらが先に届くか決まっていない。
+/// 一覧に届く前の参加先を、メンバーから外されて一覧から消えたグループと CurrentGroupResolver が見分けるために使う (#731)。
 
 abstract class _$PendingJoinedGroupID extends $Notifier<String?> {
   String? build();
