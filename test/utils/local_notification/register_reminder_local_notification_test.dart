@@ -147,4 +147,16 @@ void main() {
       expect((androidDetails['styleInformation'] as Map)['bigText'], call.arguments['body']);
     }
   });
+
+  test('Android のテスト通知は、リマインダーと同じチャンネルで予約する', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    AndroidFlutterLocalNotificationsPlugin.registerWith();
+    await localNotificationService.initialize();
+
+    await localNotificationService.test();
+
+    final androidDetails = zonedScheduleCalls.single.arguments['platformSpecifics'] as Map;
+    expect(androidDetails['channelId'], 'medication_reminder');
+    expect((androidDetails['styleInformation'] as Map)['bigText'], 'test body');
+  });
 }

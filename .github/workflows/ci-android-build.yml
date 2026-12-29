@@ -31,6 +31,8 @@ jobs:
           persist-credentials: false
       - name: 起動を確かめるスクリプトをテストする
         run: bash scripts/test/test-check-android-launch.sh
+      - name: 設定を書き出すスクリプトをテストする
+        run: bash scripts/test/test-secret.sh
       # ubuntu-latest の既定の Java は 25 で、Gradle 8.14 は Java 25 で動かない (実測: Unsupported class file major version 69)。
       # Android Gradle Plugin 8 系が要求する JDK 17 を使う
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
