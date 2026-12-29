@@ -80,6 +80,7 @@ typedef _HomeStreams = ({StreamController<List<Group>> userGroups, StreamControl
 ///
 /// アプリと同じく、ホームは内側の ProviderScope、後から開くグループ一覧は外側の ProviderScope の provider を購読する。
 /// ホームの購読は、グループ一覧がホームを覆っている間 riverpod が一時停止し、その間に届いた値は戻った後に届く。
+/// 参加に成功する場合を確かめるテストが大半のため、[acceptFails] の既定は成功 (false) にする。
 Future<_HomeStreams> _pumpHome(WidgetTester tester, {bool acceptFails = false}) async {
   final streams = (userGroups: StreamController<List<Group>>(), appUser: StreamController<AppUser>());
   addTearDown(() {
@@ -190,6 +191,19 @@ void main() {
       await tester.pumpAndSettle();
 
       streams.userGroups.add([_soloGroup]);
+      await tester.pumpAndSettle();
+
+      expect(_currentGroupID(tester), _soloGroup.id);
+    });
+
+    testWidgets('グループ一覧がホームを覆っている間に、参加先が一覧に届いてから外されたら、ホームに戻った時に自分のグループへ戻る', (tester) async {
+      final streams = await _pumpHome(tester);
+      await _submitInvitationCode(tester);
+      streams.userGroups.add([_soloGroup, _joinedGroup]);
+      streams.userGroups.add([_soloGroup]);
+      await tester.pumpAndSettle();
+
+      await tester.pageBack();
       await tester.pumpAndSettle();
 
       expect(_currentGroupID(tester), _soloGroup.id);
