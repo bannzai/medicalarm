@@ -38,6 +38,7 @@ FILE_FIREBASE_IOS="<dev の plist の base64>" make secret
 ```
 
 - `ios/Firebase/GoogleService-Info.plist` と `lib/secret/secret.dart` が生成される
+- Android をビルドする時は、環境変数 `GOOGLE_SERVICES_JSON_BASE64` も渡すと `android/app/google-services.json` が生成される
 - ローカルのシミュレータを使う時は /sim-manager（sim-boot）で用意し、`flutter run -d <simulator>` で起動する
 
 ## ログイン方法

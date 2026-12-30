@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -63,7 +64,8 @@ void main() async {
     Intl.defaultLocale = 'ja';
 
     await (
-      _bootStep('MobileAds.initialize', MobileAds.instance.initialize()),
+      // Android では広告を出さず、AdMob のアプリ ID を持たない (#716)
+      Platform.isIOS ? _bootStep('MobileAds.initialize', MobileAds.instance.initialize()) : Future<void>.value(),
       // emulator 接続時は GoogleService-Info.plist のプロジェクトに触れないよう demo プロジェクト ID で初期化する。
       // demo-* プレフィックスは Firebase Emulator の完全オフラインモードで、非エミュレート API への到達を Emulator 側が遮断する。
       _bootStep(
