@@ -1,0 +1,39 @@
+# NEXT_TEXT の画面が出るまで待ち、途中で再試行の画面 (lib/components/retry/page.dart の RetryPage の「再試行」のボタン) が出たら、
+# 上限の回数まで「再試行」を押して待ち直す helper。
+# 上限まで押しても再試行の画面のままなら、最後の assertNotVisible で落ちる (再試行の画面は一時的な停止以外の失敗でも出るため、無制限に押すとアプリの回帰を隠す)。
+# 引数 (runFlow の env):
+#   NEXT_TEXT: 待つ画面のテキストの正規表現 (「|」で並べてよい。この helper が (?s)( ) で囲む)
+#   NEXT_TIMEOUT: NEXT_TEXT か再試行の画面を待つミリ秒。アプリが時間切れで再試行の画面を出すまでの時間より長くする
+# helpers/ 配下は `maestro test maestro/flows` の実行対象に含まれない (allow_notification.yaml の先頭コメントを参照)。
+appId: com.bannzai.medicalarm
+---
+- extendedWaitUntil:
+    visible: "(?s)(${NEXT_TEXT}|再試行)"
+    timeout: ${NEXT_TIMEOUT}
+# 押す回数の上限 3 回: 一時的な停止が続けて 2 度起きても抜けられ、かつ時間切れの再試行の画面は押すたびにアプリの時間切れの長さを待って
+# 出るため、上限まで押しても失敗の判定が長引かない回数として選んだ。停止が続けて起きる頻度は計っていない (未確認)
+- repeat:
+    while:
+      visible: "再試行"
+    times: 3
+    commands:
+      # CI の runner ではタップがアプリで処理されないまま tapOn が完了することがある (#552・#583・#651)。
+      # 再試行の画面が消える (読み込みをやり直してスピナーになる) までタップからやり直し、
+      # 消える前の画面を次の待ちが拾って押した回数だけを使い切らないようにする。遅れて処理されたタップの後に押す対象が無いまま失敗しないよう、見えている間だけ押す
+      - retry:
+          maxRetries: 2
+          commands:
+            - runFlow:
+                when:
+                  visible: "再試行"
+                commands:
+                  - tapOn: "再試行"
+            # 10 秒: 押した直後の再描画は 1 フレームで済み、待つのはタップが処理されるまでの時間だけのため
+            - extendedWaitUntil:
+                notVisible: "再試行"
+                timeout: 10000
+      - extendedWaitUntil:
+          visible: "(?s)(${NEXT_TEXT}|再試行)"
+          timeout: ${NEXT_TIMEOUT}
+# 上限まで押しても再試行の画面のままなら、ここですぐに落とす
+- assertNotVisible: "再試行"

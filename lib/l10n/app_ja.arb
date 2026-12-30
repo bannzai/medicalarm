@@ -1,20 +1,44 @@
 {
   "@@locale": "ja",
-  "onboardingMedicationRegistrationTitle": "最初のお薬を登録しましょう",
-  "onboardingMedicationRegistrationBody": "服用時刻を仮に用意しました\nお薬に合わせて変更できます",
-  "@onboardingMedicationRegistrationBody": {
-    "description": "オンボーディングの回答から服用時刻を仮に作ってあることを伝え、お薬に合わせて変えられると案内する説明文。「仮に用意した」は、アプリが下書きとして先に作った状態を指す"
+  "onboardingMedicationRegistrationTitle": "最初の薬を登録しましょう",
+  "onboardingMedicationExampleBody": "登録できる飲み方の例です",
+  "@onboardingMedicationExampleBody": {
+    "description": "最初の薬の登録を勧める画面の説明文。下に並ぶカードが、このアプリに登録できる薬の飲み方の見本だと伝える"
+  },
+  "onboardingMedicationExampleChild": "子供",
+  "@onboardingMedicationExampleChild": {
+    "description": "飲み方の例のカードの見出し。薬を飲む人が利用者の子供であることを表す。onboardingCareTargetSelf (自分) と同じ並びに出すため、同じ言い回しにそろえる"
+  },
+  "onboardingMedicationExampleChildDosage": "1日2回、1回に1錠",
+  "@onboardingMedicationExampleChildDosage": {
+    "description": "飲み方の例のカードで、1日に飲む回数と1回に飲む錠剤の数を表す"
+  },
+  "onboardingMedicationExampleSelfDosage": "1日1回、1回に3錠",
+  "@onboardingMedicationExampleSelfDosage": {
+    "description": "飲み方の例のカードで、1日に飲む回数と1回に飲む錠剤の数を表す"
+  },
+  "onboardingMedicationExampleParent": "親",
+  "@onboardingMedicationExampleParent": {
+    "description": "飲み方の例のカードの見出し。薬を飲む人が利用者の親 (高齢の父か母) であることを表す。onboardingCareTargetSelf (自分) と同じ並びに出すため、同じ言い回しにそろえる"
+  },
+  "onboardingMedicationExampleParentDosage": "1日3回、1回に粉薬1包",
+  "@onboardingMedicationExampleParentDosage": {
+    "description": "飲み方の例のカードで、1日に飲む回数と1回に飲む粉薬の袋の数を表す"
   },
   "onboardingMedicationLater": "あとで",
   "@onboardingMedicationLater": {
-    "description": "オンボーディングのお薬登録画面で、登録せずに画面を閉じて後回しにするボタンのテキスト。時刻ではなく「今はやらない」の意味"
+    "description": "オンボーディングの薬登録画面で、登録せずに画面を閉じて後回しにするボタンのテキスト。時刻ではなく「今はやらない」の意味"
   },
-  "onboardingMedicationPlaceholderTitle": "お薬が未登録です",
-  "onboardingMedicationPlaceholderBody": "この時刻にお薬の登録をお知らせします",
+  "onboardingMedicationPlaceholderTitle": "薬が未登録です",
+  "onboardingMedicationPlaceholderBody": "薬を登録するまで、毎日この時刻に登録のお知らせが届きます",
   "@onboardingMedicationPlaceholderBody": {
-    "description": "仮の服用時刻だけがある状態のカードに出す説明文。「この時刻」は同じカードに表示している時刻を指し、その時刻になったらお薬の登録を通知で知らせると伝える"
+    "description": "仮の服用時刻だけがある状態のカードに出す説明文。「この時刻」は同じカードに表示している時刻を指し、薬を 1 つ登録するまでの間、薬の登録を促す通知が毎日その時刻に届くと伝える。薬を飲む時刻の通知ではない。「登録」は同じカードのボタン addMedicine と同じ動詞で、「薬」も addMedicine と同じ語で訳す"
   },
-  "onboardingMedicationPlanNotificationBody": "お薬を登録して服薬リマインダーを設定しましょう",
+  "onboardingMedicationPlaceholderDelete": "この時刻を削除",
+  "@onboardingMedicationPlaceholderDelete": {
+    "description": "仮の服用時刻だけがある状態のカードから、そのカードの時刻を消すボタンのテキスト。「この時刻」は同じカードに表示している時刻を指す"
+  },
+  "onboardingMedicationPlanNotificationBody": "薬を登録して服薬リマインダーを設定しましょう",
   "retry": "再試行",
   "@retry": {
     "description": "エラーが発生した際やデータの読み込みに失敗した際に、再度処理を実行するためのボタンテキスト"
@@ -31,17 +55,17 @@
   "@completed": {
     "description": "フォームの入力や設定の変更などの操作が完了した際に使用するボタンテキスト"
   },
-  "medicineRegistration": "お薬登録画面",
+  "medicineRegistration": "薬の登録",
   "@medicineRegistration": {
-    "description": "お薬の新規登録・編集画面のタイトル"
+    "description": "薬の新規登録・編集のフォームの見出し。「画面」に当たる語は付けず、短い名詞句で訳す"
   },
   "medicineName": "薬の名前",
   "@medicineName": {
-    "description": "お薬登録フォームでの薬の名前を入力するフィールドのプレースホルダー"
+    "description": "薬登録フォームでの薬の名前を入力するフィールドのラベル"
   },
-  "medicineList": "お薬一覧",
+  "medicineList": "薬一覧",
   "@medicineList": {
-    "description": "登録されているお薬の一覧を表示する画面のタイトル"
+    "description": "登録されている薬の一覧を表示する画面のタイトル"
   },
   "medicationSchedule": "服用スケジュール",
   "@medicationSchedule": {
@@ -75,7 +99,7 @@
   "@medicationHistory": {
     "description": "服薬履歴を表示する画面のタイトル"
   },
-  "noMedicationHistory": "服薬履歴がありません",
+  "noMedicationHistory": "この日の服薬の記録はありません",
   "@noMedicationHistory": {
     "description": "服薬履歴が存在しない場合に表示するメッセージ"
   },
@@ -175,13 +199,33 @@
   "@specificWeekdaysDescription": {
     "description": "特定の曜日の服用頻度の説明文"
   },
-  "medicineFormValidationError": "名前と服用スケジュールを入力してください",
-  "@medicineFormValidationError": {
-    "description": "お薬登録フォームでの入力バリデーションエラーメッセージ"
+  "medicineNameExample": "例: 痛み止め、ビタミンC",
+  "@medicineNameExample": {
+    "description": "薬の名前の入力欄が空の時に欄の中に薄く出す入力の例"
   },
-  "quantity": "容量",
+  "medicineNameRequired": "薬の名前を入力してください",
+  "@medicineNameRequired": {
+    "description": "薬の名前が未入力の間、名前の欄のすぐ下に赤で出す案内。名前は人ではなく薬の名前"
+  },
+  "medicationScheduleRequired": "服用スケジュールを1つ以上追加してください",
+  "@medicationScheduleRequired": {
+    "description": "服用スケジュールが 1 つも無い間、服用スケジュールの見出しのすぐ下に赤で出す案内"
+  },
+  "medicationScheduleExample": "例: 8:00に1錠、20:00に1錠",
+  "@medicationScheduleExample": {
+    "description": "服用スケジュールが 1 つも無い間、追加を促す案内の下に出す例。時刻と 1 回に飲む量の組"
+  },
+  "deleteMedicine": "薬を削除",
+  "@deleteMedicine": {
+    "description": "薬の編集フォームの見出しの右に置く、薬そのものを削除するボタンの文字。幅が狭いため短く訳す"
+  },
+  "deleteMedicationSchedule": "服用スケジュールを削除",
+  "@deleteMedicationSchedule": {
+    "description": "服用スケジュールの行のゴミ箱のアイコンのボタンの tooltip。押すとその行だけを削除する"
+  },
+  "quantity": "1回の量",
   "@quantity": {
-    "description": "服用量を入力するフィールドのラベル"
+    "description": "1回に飲む量 (例: 1錠、100mg) を入力する幅の狭いフィールドのラベル。容器の容積・収容力の意味ではない。短く訳す"
   },
   "quantityExample": "例: 1錠、100mg",
   "@quantityExample": {
@@ -259,9 +303,9 @@
   "@viewFaq": {
     "description": "FAQページを表示するためのボタンテキスト"
   },
-  "medicine": "お薬",
+  "medicine": "薬",
   "@medicine": {
-    "description": "お薬タブのタイトル"
+    "description": "薬タブのタイトル"
   },
   "inquiry": "お問い合わせ",
   "@inquiry": {
@@ -427,9 +471,13 @@
   "@writeDiary": {
     "description": "その日の日記がまだない場合に表示する日記投稿画面への導線ボタンテキスト"
   },
-  "editDiaryTooltip": "日記を編集",
-  "@editDiaryTooltip": {
-    "description": "カレンダーの日付詳細シートにある日記編集アイコンの tooltip"
+  "edit": "編集",
+  "@edit": {
+    "description": "カレンダーの日付詳細シートにある、日記を編集するボタン"
+  },
+  "hideKeyboard": "キーボードを閉じる",
+  "@hideKeyboard": {
+    "description": "日記の入力画面のキーボードの上にある、キーボードを下げるアイコンのボタンの読み上げ用の説明"
   },
   "medicineRegistrationLimit": "薬の登録数を",
   "@medicineRegistrationLimit": {
@@ -443,13 +491,17 @@
   "@notificationScheduleLimit": {
     "description": "通知スケジュールの上限を説明するテキストの一部"
   },
-  "addMedicine": "お薬を追加",
+  "addMedicine": "薬を登録",
   "@addMedicine": {
-    "description": "お薬を追加するボタンのテキスト"
+    "description": "薬を登録するボタンのテキスト"
   },
-  "medicineMaxCount": "お薬は{count}つまで登録できます。",
+  "medicineAddManually": "手入力で登録",
+  "@medicineAddManually": {
+    "description": "薬を登録するボタンを押した後に出す選択肢のうち、登録のフォームに手で入力する方。もう 1 つの選択肢 medicineImageImport (画像から登録) と並べて出す。日本語以外の addMedicine と medicineImageImport は「追加する」(add) に当たる動詞で訳してあるため、この文も同じ動詞で訳す (英語なら Add manually)"
+  },
+  "medicineMaxCount": "薬は{count}つまで登録できます。",
   "@medicineMaxCount": {
-    "description": "お薬の最大登録数を表示するメッセージ",
+    "description": "薬の最大登録数を表示するメッセージ",
     "placeholders": {
       "count": {
         "type": "int",
@@ -459,7 +511,7 @@
   },
   "increaseMedicineLimitWithPremium": "プレミアムプランで上限を{count}に増やす",
   "@increaseMedicineLimitWithPremium": {
-    "description": "お薬の登録上限をプレミアムプランで増やすことを案内するメッセージ",
+    "description": "薬の登録上限をプレミアムプランで増やすことを案内するメッセージ",
     "placeholders": {
       "count": {
         "type": "int",
@@ -815,7 +867,7 @@
   "@screenshotMedicationName2": {
     "description": "薬の名前の例"
   },
-  "notificationTitle": "お薬の時間です",
+  "notificationTitle": "薬の時間です",
   "@notificationTitle": {
     "description": "薬の通知のタイトル"
   },
@@ -911,9 +963,15 @@
   "@medicationPauseDescription": {
     "description": "薬の稼働/一時停止トグルの説明文"
   },
-  "medicinePausedSnackbar": "薬の服用を一時停止しました",
+  "medicinePausedSnackbar": "「{medicineName}」の服用を一時停止しました。再開するまで通知は届きません",
   "@medicinePausedSnackbar": {
-    "description": "薬を一時停止したときに表示するSnackbarのメッセージ"
+    "description": "薬を一時停止したときに表示するSnackbarのメッセージ",
+    "placeholders": {
+      "medicineName": {
+        "type": "String",
+        "example": "ロキソニン"
+      }
+    }
   },
   "medicationHistoryDeletedSnackbar": "服薬記録を取り消しました",
   "@medicationHistoryDeletedSnackbar": {
@@ -951,13 +1009,27 @@
       }
     }
   },
-  "medicineResumedSnackbar": "薬の服用を再開しました",
+  "medicineResumedSnackbar": "「{medicineName}」の服用を再開しました",
   "@medicineResumedSnackbar": {
-    "description": "一時停止中の薬を再開したときに表示するSnackbarのメッセージ"
+    "description": "一時停止中の薬を再開したときに表示するSnackbarのメッセージ",
+    "placeholders": {
+      "medicineName": {
+        "type": "String",
+        "example": "ロキソニン"
+      }
+    }
+  },
+  "medicineStatusTaking": "服用中",
+  "@medicineStatusTaking": {
+    "description": "薬一覧のカードのスイッチの横に出す、服用中の薬の状態"
+  },
+  "medicineStatusPaused": "一時停止中",
+  "@medicineStatusPaused": {
+    "description": "薬一覧のカードのスイッチの横に出す、服用を一時停止している薬の状態"
   },
   "medicineEditTooltip": "薬を編集",
   "@medicineEditTooltip": {
-    "description": "お薬一覧カード右上の編集アイコンの tooltip"
+    "description": "薬一覧カード右上の編集アイコンの tooltip"
   },
   "groups": "グループ",
   "@groups": {
@@ -1147,11 +1219,11 @@
   "@medicineImageImport": {
     "description": "お薬手帳・処方箋などの画像から薬を登録するボタンのラベル"
   },
-  "medicineImageImportReviewTitle": "読み取ったお薬",
+  "medicineImageImportReviewTitle": "読み取った薬",
   "@medicineImageImportReviewTitle": {
     "description": "画像から読み取った薬の候補を確認するシートのタイトル"
   },
-  "medicineImageImportEmpty": "画像からお薬を読み取れませんでした",
+  "medicineImageImportEmpty": "画像から薬を読み取れませんでした",
   "@medicineImageImportEmpty": {
     "description": "画像から薬の候補を 1 件も読み取れなかった場合にシートへ表示する文言"
   },
@@ -1165,7 +1237,7 @@
       }
     }
   },
-  "medicineImageImportAddCount": "{count}件を追加",
+  "medicineImageImportAddCount": "{count}件を登録",
   "@medicineImageImportAddCount": {
     "description": "レビューシートで選択中の候補を登録する確定ボタンのラベル",
     "placeholders": {
@@ -1175,7 +1247,7 @@
       }
     }
   },
-  "medicineImageImportCompletedSnackbar": "{count}件のお薬を登録しました",
+  "medicineImageImportCompletedSnackbar": "{count}件の薬を登録しました",
   "@medicineImageImportCompletedSnackbar": {
     "description": "画像から読み取った薬の登録完了時に表示する SnackBar",
     "placeholders": {
@@ -1207,7 +1279,7 @@
   "@medicineImageImportConsentTitle": {
     "description": "画像から登録で、選んだ画像を外部の AI に送る前に出す確認ダイアログのタイトル"
   },
-  "medicineImageImportConsentMessage": "選んだ画像を OpenAI の AI に送り、お薬の名前と服用時刻を読み取ります。画像は本サービスのサーバーには保存しません。",
+  "medicineImageImportConsentMessage": "選んだ画像を OpenAI の AI に送り、薬の名前と服用時刻を読み取ります。画像は本サービスのサーバーには保存しません。",
   "@medicineImageImportConsentMessage": {
     "description": "画像から登録で、選んだ画像の送り先 (OpenAI の AI) と目的を説明する確認ダイアログの本文"
   },

@@ -19,18 +19,18 @@ appId: com.bannzai.medicalarm
     timeout: 5000
 - assertVisible: "服薬履歴"
 - takeScreenshot: tmp/maestro/calendar_day_detail_sheet
-# 日記が無い日は「日記を書く」、既にある日(再実行時)は編集アイコン(tooltip: 日記を編集)から開く。
+# 日記が無い日は「日記を書く」、既にある日(再実行時)は「編集」のボタンから開く。
 # 日記の取得中はどちらも出ない(インジケータ)ため、取得が終わるまで待ってから分岐する (#373)
 - extendedWaitUntil:
-    visible: "(日記を書く|日記を編集)"
+    visible: "(日記を書く|編集)"
     timeout: 15000
-# 「日記を編集」を先に判定する。「日記を書く」をタップした後の投稿画面では「日記を書く」が見えないため、
-# notVisible で分岐すると投稿画面で「日記を編集」を探しに行って失敗する (#373)
+# 「編集」を先に判定する。「日記を書く」をタップした後の投稿画面では「日記を書く」が見えないため、
+# notVisible で分岐すると投稿画面で「編集」を探しに行って失敗する (#373)
 - runFlow:
     when:
-      visible: "日記を編集"
+      visible: "編集"
     commands:
-      - tapOn: "日記を編集"
+      - tapOn: "編集"
 - runFlow:
     when:
       visible: "日記を書く"

@@ -167,8 +167,8 @@ async function sendMedicationRecordNotificationHandler(req: {
     const notification = {
       title: `${senderName}さんが服薬を記録しました`,
       body: doseReceiverName.length
-        ? `${doseReceiverName}の「${medicineName.length ? medicineName : "お薬"}」を記録しました`
-        : `「${medicineName.length ? medicineName : "お薬"}」を記録しました`,
+        ? `${doseReceiverName}の「${medicineName.length ? medicineName : "薬"}」を記録しました`
+        : `「${medicineName.length ? medicineName : "薬"}」を記録しました`,
     };
     const data = {
       groupID,

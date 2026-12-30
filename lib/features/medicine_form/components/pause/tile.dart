@@ -34,7 +34,7 @@ class MedicinePauseTile extends HookConsumerWidget {
               unawaited(ref.read(registerReminderLocalNotificationProvider).call());
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(value ? L.medicineResumedSnackbar : L.medicinePausedSnackbar)),
+                  SnackBar(content: Text(value ? L.medicineResumedSnackbar(medicine.name) : L.medicinePausedSnackbar(medicine.name))),
                 );
               }
             } catch (e) {

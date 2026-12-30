@@ -31,9 +31,11 @@ import 'package:medicalarm/features/medicines/page.dart';
 import 'package:medicalarm/features/preium_introduction/premium_introduction_sheet.dart';
 import 'package:medicalarm/provider/app_user.dart';
 import 'package:medicalarm/provider/current_group_id.dart';
+import 'package:medicalarm/provider/dose_receiver.dart';
 import 'package:medicalarm/provider/group_member_notification_settings.dart';
 import 'package:medicalarm/provider/medication_history.dart';
 import 'package:medicalarm/provider/medicine.dart';
+import 'package:medicalarm/provider/onboarding_medication_plan.dart';
 import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/analytics/error.dart';
@@ -100,6 +102,8 @@ class MedicationsPageBody extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final page = useState(todayCalendarPageIndex);
+    final isImporting = useState(false);
+    final showsPlaceholder = watchMedicationPlaceholder(ref: ref, date: date.value) != null;
     final pageController = usePageController(initialPage: page.value);
     pageController.addListener(() {
       final pageControllerPage = pageController.page;
@@ -154,7 +158,10 @@ class MedicationsPageBody extends HookConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            if (!customerInfo.hasPremiumEntitlement) ...[
+                            if (!customerInfo.hasPremiumEntitlement &&
+                                !showsPlaceholder &&
+                                ref.watch(hasRegisteredMedicinesProvider) is! AsyncLoading &&
+                                ref.watch(doseReceiversProvider) is! AsyncLoading) ...[
                               const AdMob(),
                             ],
                             if (customerInfo.isInPromotion) ...[
@@ -182,7 +189,17 @@ class MedicationsPageBody extends HookConsumerWidget {
                               ),
                               const SizedBox(height: 20),
                             ],
-                            MedicationPlaceholderCards(date: date.value),
+                            MedicationPlaceholderCards(
+                              date: date.value,
+                              isImporting: isImporting,
+                              onAddMedicine: ({required initialSchedules}) => selectMethodAndAddMedicine(
+                                context: context,
+                                ref: ref,
+                                medicines: medicines,
+                                initialSchedules: initialSchedules,
+                                isImporting: isImporting,
+                              ),
+                            ),
                             for (final tileValue in medicationGroups(
                               medicines: medicines,
                               medicationHistories: medicationHistories,
@@ -206,7 +223,8 @@ class MedicationsPageBody extends HookConsumerWidget {
         ),
         floatingActionButton: MedicalAddFloatingActionButtonChild(
           medicines: medicines,
-          showsAddMedicineButton: watchMedicationPlaceholder(ref: ref, date: date.value) == null,
+          showsAddMedicineButton: !showsPlaceholder,
+          isImporting: isImporting,
         ),
       ),
     );

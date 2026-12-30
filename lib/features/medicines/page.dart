@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:medicalarm/components/error/error_alert.dart';
 import 'package:medicalarm/components/fab/layout.dart';
@@ -50,7 +51,7 @@ class MedicinesPageBody extends HookConsumerWidget {
         // 左右の safe area (iPhone Duo の右端のステータス表示の列) にカードの編集アイコンと Switch が重ならないよう避ける (#370)
         scaffoldBody: SafeArea(
           child: ListView(
-            // 下余白は 2 段の FAB (薬の追加・画像から登録) の高さぶん取り、末尾のカードが FAB と
+            // 下余白は画面下部の登録のボタンの高さぶん取り、末尾のカードが FAB と
             // FloatingActionButtonLayout が本文の末尾に重ねるフェード (24) のどちらにもかからないようにする (#288)
             padding: const EdgeInsets.only(top: 16.0, bottom: medicalAddFloatingActionButtonBottomInset),
             children: medicines
@@ -66,6 +67,7 @@ class MedicinesPageBody extends HookConsumerWidget {
         floatingActionButton: MedicalAddFloatingActionButtonChild(
           medicines: medicines,
           showsAddMedicineButton: true,
+          isImporting: useState(false),
         ),
       ),
     );
@@ -78,13 +80,12 @@ class MedicinesPageSection extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-
     return Stack(
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 10.0),
+            padding: const EdgeInsetsDirectional.only(start: 10.0, top: 10.0),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(8),
@@ -101,37 +102,87 @@ class MedicinesPageSection extends HookConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  medicine.name,
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: TextColor.main,
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 10.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        // 右上に重ねる編集アイコン (幅 20) に、長い名前が隠れないようにする
+                        padding: const EdgeInsetsDirectional.only(end: 28.0),
+                        child: Text(
+                          medicine.name,
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: TextColor.main,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        medicine.doseReceiver.name,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      for (final schedule in medicine.schedules) ...[
+                        MedicinesPageMedicationScheduleRow(schedule: schedule, isPaused: medicine.pausedDateTime != null),
+                      ],
+                      if (medicine.memo.isNotEmpty) ...[
+                        Text(medicine.memo),
+                      ],
+                    ],
                   ),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  medicine.doseReceiver.name,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
+                // Switch は見える部分 (オンの時のつまみ) の外側に 10 の余白を持つため、右の余白を付けずに置いて、見える右端を編集アイコンの右端にそろえる
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        medicine.pausedDateTime == null ? L.medicineStatusTaking : L.medicineStatusPaused,
+                        textAlign: TextAlign.end,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    Semantics(
+                      identifier: 'medicine_pause_switch',
+                      child: Switch(
+                        value: medicine.pausedDateTime == null,
+                        onChanged: (value) async {
+                          analytics.logEvent(name: 'medicines_pause_switch_changed');
+                          try {
+                            await ref.read(medicineSetPausedProvider).call(
+                                  medicineID: medicine.id,
+                                  medicine: medicine,
+                                  pausedDateTime: value ? null : DateTime.now(),
+                                );
+                            unawaited(ref.read(registerReminderLocalNotificationProvider).call());
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text(value ? L.medicineResumedSnackbar(medicine.name) : L.medicinePausedSnackbar(medicine.name))),
+                              );
+                            }
+                          } catch (e) {
+                            if (context.mounted) {
+                              showErrorAlert(context, e.toString());
+                            }
+                          }
+                        },
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 4),
-                for (final schedule in medicine.schedules) ...[
-                  MedicinesPageMedicationScheduleRow(schedule: schedule),
-                ],
-                if (medicine.memo.isNotEmpty) ...[
-                  Text(medicine.memo),
-                ],
-                // カード右下に配置するSwitchと重ならないための下余白
-                const SizedBox(height: 28),
               ],
             ),
           ),
         ),
-        Positioned(
-          right: 12,
+        PositionedDirectional(
+          // アイコンのボタンの内側の余白 14 と合わせて、アイコンの右端をカードの中身の右端 (カードの外の余白 16 + 枠線 1 + 内側の余白 10) にそろえる
+          end: 13,
           top: 0,
           // E2E (maestro) は、ListView の項目のノードに束ねられる tooltip の文字列ではなく、右下の Switch と同じく identifier で探す (#388)。
           // MergeSemantics で identifier を IconButton のタップ操作と同じ 1 ノードにまとめる。iOS は label・操作を持たないノードを
@@ -151,36 +202,6 @@ class MedicinesPageSection extends HookConsumerWidget {
             ),
           ),
         ),
-        Positioned(
-          right: 24,
-          bottom: 4,
-          child: Semantics(
-            identifier: 'medicine_pause_switch',
-            child: Switch(
-              value: medicine.pausedDateTime == null,
-              onChanged: (value) async {
-                analytics.logEvent(name: 'medicines_pause_switch_changed');
-                try {
-                  await ref.read(medicineSetPausedProvider).call(
-                        medicineID: medicine.id,
-                        medicine: medicine,
-                        pausedDateTime: value ? null : DateTime.now(),
-                      );
-                  unawaited(ref.read(registerReminderLocalNotificationProvider).call());
-                  if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(value ? L.medicineResumedSnackbar : L.medicinePausedSnackbar)),
-                    );
-                  }
-                } catch (e) {
-                  if (context.mounted) {
-                    showErrorAlert(context, e.toString());
-                  }
-                }
-              },
-            ),
-          ),
-        ),
       ],
     );
   }
@@ -188,20 +209,31 @@ class MedicinesPageSection extends HookConsumerWidget {
 
 class MedicinesPageMedicationScheduleRow extends StatelessWidget {
   final MedicationSchedule schedule;
-  const MedicinesPageMedicationScheduleRow({super.key, required this.schedule});
+
+  /// 服用を一時停止している薬の行か。止まっている予定だと分かるよう文字を薄くする。
+  final bool isPaused;
+  const MedicinesPageMedicationScheduleRow({super.key, required this.schedule, required this.isPaused});
 
   @override
   Widget build(BuildContext context) {
+    final color = isPaused ? TextColor.gray : null;
+
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Text(
           schedule.toTimeString(),
-          style: const TextStyle(fontSize: 16),
+          style: TextStyle(fontSize: 16, color: color),
         ),
-        const Spacer(),
         if (schedule.quantityMemo.isNotEmpty) ...[
-          Text(schedule.quantityMemo),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              schedule.quantityMemo,
+              textAlign: TextAlign.end,
+              style: TextStyle(color: color),
+            ),
+          ),
         ],
       ],
     );

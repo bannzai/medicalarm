@@ -30,6 +30,10 @@ import 'package:medicalarm/utils/local_notification/client.dart';
 import 'package:medicalarm/features/localization/l.dart';
 import 'package:medicalarm/components/app_bar/horizontal_safe_area_app_bar.dart';
 
+/// 「薬を削除」の文字を拡大する倍率の上限。
+/// AppBar の見出しと同じ倍率 (Flutter の AppBar の見出しの上限 1.34) で止め、文字を拡大しても AppBar からはみ出さないようにする
+const _deleteButtonMaxTextScaleFactor = 1.34;
+
 class MedicineFormPage extends HookConsumerWidget {
   final Medicine? medicine;
 
@@ -108,28 +112,55 @@ class MedicineFormPage extends HookConsumerWidget {
                 child: Scaffold(
                   appBar: HorizontalSafeAreaAppBar(
                     appBar: AppBar(
-                      title: Text(L.medicineRegistration, style: const TextStyle(color: TextColor.main)),
+                      // 「薬を削除」の文字のボタンが幅を取り、見出しの長い言語では見出しが途中で切れるため、入る大きさまで縮める
+                      title: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(L.medicineRegistration, style: const TextStyle(color: TextColor.main)),
+                      ),
                       actions: [
-                        IconButton(
-                          onPressed: () async {
-                            analytics.logEvent(name: 'medicine_form_delete_pressed');
-                            final medicineID = medicine?.id;
-                            if (medicineID != null) {
-                              try {
-                                unawaited(ref.read(registerReminderLocalNotificationProvider).call());
-                                await ref.read(medicineDeleteProvider).call(medicineID: medicineID);
-                                if (context.mounted) {
-                                  Navigator.of(context).pop();
+                        if (medicine case final medicine?)
+                          MediaQuery.withClampedTextScaling(
+                            maxScaleFactor: _deleteButtonMaxTextScaleFactor,
+                            child: TextButton(
+                              // 2 行に折り返した文字が AppBar の高さ 56 に収まるよう、上下の余白を無くす。左右は本文の欄の左右の余白と同じ 12 にして、文字の右端を欄の右端にそろえる
+                              style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 12)),
+                              onPressed: () async {
+                                analytics.logEvent(name: 'medicine_form_delete_pressed');
+                                try {
+                                  unawaited(ref.read(registerReminderLocalNotificationProvider).call());
+                                  await ref.read(medicineDeleteProvider).call(medicineID: medicine.id);
+                                  if (context.mounted) {
+                                    Navigator.of(context).pop();
+                                  }
+                                } catch (e) {
+                                  if (context.mounted) {
+                                    showErrorAlert(context, e.toString());
+                                  }
                                 }
-                              } catch (e) {
-                                if (context.mounted) {
-                                  showErrorAlert(context, e.toString());
-                                }
-                              }
-                            }
-                          },
-                          icon: const Icon(Icons.delete),
-                        ),
+                              },
+                              // テーマの 16 では長い言語で見出しがほとんど残らないため、Material のボタンの文字の既定 (labelLarge) の 14 にする
+                              child: ConstrainedBox(
+                                // 訳の長い言語 (フランス語の「Supprimer le médicament」等) では折り返し、戻るボタンを除いた幅の半分ほどを見出しに残す
+                                constraints: const BoxConstraints(maxWidth: 120),
+                                // 1 つの単語が長い言語 (ウェールズ語の「meddyginiaeth」等) で文字を拡大しても、途中で切らずに入る大きさまで縮める
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: ConstrainedBox(
+                                    // 折り返す幅を文字と同じ倍率で広げ、拡大しても折り返す位置を変えない
+                                    constraints: BoxConstraints(
+                                      maxWidth: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: _deleteButtonMaxTextScaleFactor).scale(120),
+                                    ),
+                                    child: Text(
+                                      L.deleteMedicine,
+                                      textAlign: TextAlign.center,
+                                      textWidthBasis: TextWidthBasis.longestLine,
+                                      style: const TextStyle(fontSize: 14),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
                       ],
                     ),
                   ),
@@ -145,7 +176,8 @@ class MedicineFormPage extends HookConsumerWidget {
                                   child: Column(
                                     children: [
                                       Padding(
-                                        padding: const EdgeInsets.symmetric(vertical: 16.0),
+                                        // 名前の欄のラベルは枠の上端から上に半分はみ出すため、文字を拡大しても AppBar に隠れないよう上の余白も広げる
+                                        padding: EdgeInsets.only(top: 8.0 + MediaQuery.textScalerOf(context).scale(8), bottom: 16.0),
                                         child: Column(
                                           children: [
                                             MedicineFormNameTextField(name: name, focusNode: nameFocusNode),
@@ -193,45 +225,35 @@ class MedicineFormPage extends HookConsumerWidget {
                       ),
                     ),
                     floatingActionButton: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: SizedBox(
-                        width: double.infinity,
-                        child: Column(
-                          children: [
-                            if (!canSubmit) ...[
-                              Text(L.medicineFormValidationError, style: const TextStyle(color: TextColor.danger, fontSize: 10.0)),
-                            ],
-                            ElevatedButton.icon(
-                              onPressed: canSubmit
-                                  ? () async {
-                                      analytics.logEvent(name: 'medicine_form_save_pressed');
-                                      try {
-                                        if (isLoading.value) {
-                                          return;
-                                        }
-                                        isLoading.value = true;
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                      child: ElevatedButton.icon(
+                        onPressed: canSubmit
+                            ? () async {
+                                analytics.logEvent(name: 'medicine_form_save_pressed');
+                                try {
+                                  if (isLoading.value) {
+                                    return;
+                                  }
+                                  isLoading.value = true;
 
-                                        await submit();
-                                        unawaited(registerReminderLocalNotification());
+                                  await submit();
+                                  unawaited(registerReminderLocalNotification());
 
-                                        if (context.mounted) {
-                                          Navigator.pop(context, true);
-                                        }
-                                      } catch (e) {
-                                        if (context.mounted) {
-                                          showErrorAlert(context, e.toString());
-                                        }
-                                      } finally {
-                                        isLoading.value = false;
-                                      }
-                                    }
-                                  : null,
-                              label: Loading(
-                                isLoading: isLoading.value,
-                                child: Text(L.save),
-                              ),
-                            ),
-                          ],
+                                  if (context.mounted) {
+                                    Navigator.pop(context, true);
+                                  }
+                                } catch (e) {
+                                  if (context.mounted) {
+                                    showErrorAlert(context, e.toString());
+                                  }
+                                } finally {
+                                  isLoading.value = false;
+                                }
+                              }
+                            : null,
+                        label: Loading(
+                          isLoading: isLoading.value,
+                          child: Text(L.save),
                         ),
                       ),
                     ),
@@ -248,6 +270,7 @@ class MedicineFormPage extends HookConsumerWidget {
 Future<bool?> showMedicineForm(BuildContext context, Medicine? medicine, {List<MedicationSchedule> initialSchedules = const []}) {
   return showFullScreenModalBottomSheet<bool>(
     context: context,
+    paintsStatusBar: true,
     builder: (context) => MedicineFormPage(medicine: medicine, initialSchedules: initialSchedules),
   );
 }
