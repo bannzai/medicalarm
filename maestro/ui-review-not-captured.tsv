@@ -1,0 +1,4 @@
+medicine_image_import_review_sheet	OS の画像の選択と送信の同意の後、画像を第三者の AI へ送る Functions (generateMedicinesFromImage) の結果が返った後にだけ開く。毎日の実行のたびに AI への送信が増えるため撮らない
+account_link_sheet	2 人以上のグループに入っていて Apple・Google のどちらとも連携していない利用者に出るバナーからだけ開く。E2E の利用者は 1 人で、2 人目がグループに入る操作ができない
+premium_complete_dialog	プレミアムの購入が成功した時だけ出る。毎日の実行の Simulator で購入を完了できるかは確かめていない
+promotion_start	利用者の作成から 1 日以上が経った時だけ出る。E2E の利用者は実行のたびに新しく作られ、1 日が経たない

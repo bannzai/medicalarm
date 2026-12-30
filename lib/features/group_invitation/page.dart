@@ -17,7 +17,8 @@ import 'package:medicalarm/style/color.dart';
 /// 招待コードを入力してグループに参加する画面。
 ///
 /// 8 文字のコードを入力し、[acceptGroupInvitationProvider] で参加した上で、
-/// 参加先を表示中グループ([currentGroupIDProvider])に切り替えて閉じる。
+/// 参加先を、所属グループの一覧に届くのを待つ対象 ([pendingJoinedGroupIDProvider]) にし、
+/// 表示中グループ ([currentGroupIDProvider]) に切り替えて閉じる。参加の完了より先に閉じた時は、参加は成立するが表示中グループは変えない。
 class GroupInvitationPage extends HookConsumerWidget {
   const GroupInvitationPage({super.key});
 
@@ -35,16 +36,21 @@ class GroupInvitationPage extends HookConsumerWidget {
       isLoading.value = true;
       try {
         final groupID = await acceptGroupInvitation.call(invitationCode: invitationCode.value);
-        ref.read(currentGroupIDProvider.notifier).update(groupID);
-        if (context.mounted) {
-          Navigator.pop(context);
+        // 参加の完了を待つ間にこの画面を閉じた時は切り替えない。閉じた後に開いた薬のフォームの保存先は表示中グループで、途中で参加先に替わると意図しない相手に薬が見える。
+        if (!context.mounted) {
+          return;
         }
+        ref.read(pendingJoinedGroupIDProvider.notifier).update(groupID);
+        ref.read(currentGroupIDProvider.notifier).update(groupID);
+        Navigator.pop(context);
       } catch (e) {
         if (context.mounted) {
           showErrorAlert(context, e.toString());
         }
       } finally {
-        isLoading.value = false;
+        if (context.mounted) {
+          isLoading.value = false;
+        }
       }
     }
 

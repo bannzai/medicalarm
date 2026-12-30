@@ -1,6 +1,5 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
-import 'package:medicalarm/components/calendar/const.dart';
 import 'package:medicalarm/components/calendar/day/tile.dart';
 import 'package:medicalarm/components/calendar/monthly/calendar.dart';
 import 'package:medicalarm/components/calendar/weekly/line.dart';
@@ -22,7 +21,6 @@ class MonthCalendarPager extends StatelessWidget {
       decoration: const BoxDecoration(
         color: Colors.white,
       ),
-      height: CalendarConst.monthlyCalendarHeight,
       width: MediaQuery.of(context).size.width,
       child: MonthCalendar(
           dateForMonth: displayedMonth,
@@ -31,7 +29,7 @@ class MonthCalendarPager extends StatelessWidget {
               dateRange: weekDateRange,
               horizontalPadding: 0,
               day: (context, weekday, date) {
-                if (date.isPreviousMonth(displayedMonth)) {
+                if (!isSameMonth(date, displayedMonth)) {
                   return CalendarDayTile.grayout(
                     weekday: weekday,
                     date: date,

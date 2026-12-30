@@ -8,10 +8,10 @@ import 'package:medicalarm/entity/medicine.dart';
 import 'package:medicalarm/features/medicines/page.dart';
 
 void main() {
-  // nightly E2E (maestro) がお薬一覧のカード右上の編集アイコンを tooltip の文字列で見つけられなくなったため、
+  // nightly E2E (maestro) が薬一覧のカード右上の編集アイコンを tooltip の文字列で見つけられなくなったため、
   // 右下の Switch と同じく Semantics identifier で識別でき、その identifier がタップ操作を持つ編集アイコン自身のノードに付くことを検証する。
   // https://github.com/bannzai/medicalarm/issues/388
-  testWidgets('お薬一覧のカードの編集アイコンが Semantics identifier で識別できる', (WidgetTester tester) async {
+  testWidgets('薬一覧のカードの編集アイコンが Semantics identifier で識別できる', (WidgetTester tester) async {
     final semanticsHandle = tester.ensureSemantics();
 
     final medicine = Medicine(

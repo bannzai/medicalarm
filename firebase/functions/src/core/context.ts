@@ -34,7 +34,6 @@ export function reject(
   return Promise.reject();
 }
 
-// eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
 export function reportWithError(
   context: RequestContext,
   error: Error | string | unknown,

@@ -61,13 +61,18 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const channel = MethodChannel('dexterous.com/flutter/local_notifications');
   late List<MethodCall> zonedScheduleCalls;
+  late bool canScheduleExactNotifications;
 
   setUp(() async {
     zonedScheduleCalls = [];
+    canScheduleExactNotifications = true;
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
       if (call.method == 'zonedSchedule') {
         zonedScheduleCalls.add(call);
+      }
+      if (call.method == 'canScheduleExactNotifications') {
+        return canScheduleExactNotifications;
       }
       return true;
     });
@@ -122,5 +127,63 @@ void main() {
     for (final call in tomorrowCalls) {
       expect(call.arguments['body'], allOf(isNot(contains('Mom Loxonin')), contains('User Aspirin')));
     }
+  });
+
+  test('Android では、リマインダーとフォローアップを画面の上に出るチャンネルで、薬の全行が読める形で予約する', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    AndroidFlutterLocalNotificationsPlugin.registerWith();
+    await localNotificationService.initialize();
+
+    await RegisterReminderLocalNotification.run(
+      medicines: [momMedicine, userMedicine],
+      medicationHistories: [],
+      recentMedicationHistories: [],
+      memberNotificationSettings: null,
+      currentUserID: 'user-a',
+      loopCount: 1,
+    );
+
+    expect(zonedScheduleCalls.length, greaterThanOrEqualTo(8));
+    for (final call in zonedScheduleCalls) {
+      final androidDetails = call.arguments['platformSpecifics'] as Map;
+      expect(androidDetails['channelId'], 'medication_reminder');
+      expect(androidDetails['channelName'], isNotEmpty);
+      expect(androidDetails['importance'], Importance.high.value);
+      expect((androidDetails['styleInformation'] as Map)['bigText'], call.arguments['body']);
+      expect(androidDetails['scheduleMode'], AndroidScheduleMode.exactAllowWhileIdle.name);
+    }
+  });
+
+  test('Android で正確な時刻の許可が無い時は、時刻がずれうる予約でリマインダーとフォローアップを登録する', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    AndroidFlutterLocalNotificationsPlugin.registerWith();
+    await localNotificationService.initialize();
+    canScheduleExactNotifications = false;
+
+    await RegisterReminderLocalNotification.run(
+      medicines: [momMedicine, userMedicine],
+      medicationHistories: [],
+      recentMedicationHistories: [],
+      memberNotificationSettings: null,
+      currentUserID: 'user-a',
+      loopCount: 1,
+    );
+
+    expect(zonedScheduleCalls.length, greaterThanOrEqualTo(8));
+    for (final call in zonedScheduleCalls) {
+      expect((call.arguments['platformSpecifics'] as Map)['scheduleMode'], AndroidScheduleMode.inexactAllowWhileIdle.name);
+    }
+  });
+
+  test('Android のテスト通知は、リマインダーと同じチャンネルで予約する', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    AndroidFlutterLocalNotificationsPlugin.registerWith();
+    await localNotificationService.initialize();
+
+    await localNotificationService.test();
+
+    final androidDetails = zonedScheduleCalls.single.arguments['platformSpecifics'] as Map;
+    expect(androidDetails['channelId'], 'medication_reminder');
+    expect((androidDetails['styleInformation'] as Map)['bigText'], 'test body');
   });
 }

@@ -1,0 +1,22 @@
+# PAGE_TEXT が見えている画面 (シート・ダイアログを含む) を CLOSE_TEXT のタップで閉じ、PAGE_TEXT が消えるまでタップからやり直す helper。
+# CI の runner では、タップがアプリで処理されないまま tapOn が完了することがある (#552)。
+# 遅れて処理された 1 回目のタップで閉じた後に、下の画面の CLOSE_TEXT (「戻る」「保存」等) を押さないよう、PAGE_TEXT が見えている間だけタップする。
+# 引数 (runFlow の env):
+#   PAGE_TEXT: 閉じる画面だけに出るテキスト
+#   CLOSE_TEXT: タップすると画面が閉じるテキスト
+# helpers/ 配下は `maestro test maestro/flows` の実行対象に含まれない (allow_notification.yaml の先頭コメントを参照)。
+appId: com.bannzai.medicalarm
+---
+- retry:
+    maxRetries: 3
+    commands:
+      - runFlow: dismiss_ad_validator.yaml
+      - runFlow:
+          when:
+            visible: ${PAGE_TEXT}
+          commands:
+            - tapOn: ${CLOSE_TEXT}
+      # 待ちの 15000ms は、画面遷移を待つ open_medicines_page.yaml と同じ値
+      - extendedWaitUntil:
+          notVisible: ${PAGE_TEXT}
+          timeout: 15000

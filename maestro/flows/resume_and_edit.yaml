@@ -19,7 +19,7 @@ appId: com.bannzai.medicalarm
 # 服薬画面 AppBar 右上の編集アイコン（IconButton tooltip "薬を編集"）
 - tapOn: "薬を編集"
 - extendedWaitUntil:
-    visible: "お薬一覧"
+    visible: "薬一覧"
     timeout: 15000
 - tapOn:
     id: "medicine_pause_switch"

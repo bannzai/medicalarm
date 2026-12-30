@@ -1,4 +1,8 @@
-extension BoolKey on String {}
+extension BoolKey on String {
+  /// DEBUG ビルドの開発者メニューで、次の匿名サインインを返らないものに差し替えて時間切れにする予約 (#658)。
+  /// E2E (maestro/flows/sign_in_retry.yaml) が、起動直後の待ちで再試行の画面を押す分岐を通すために使う。
+  static const String debugSignInAnonymouslyTimeoutReserved = 'debugSignInAnonymouslyTimeoutReserved';
+}
 
 extension StringKey on String {
   static const String lastSignInFirebaseAuthUserID = 'lastSignInFirebaseAuthUserID';

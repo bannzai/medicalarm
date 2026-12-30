@@ -1,30 +1,102 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:medicalarm/components/loading/loading.dart';
 import 'package:medicalarm/entity/medicine.dart';
 import 'package:medicalarm/features/medicine_form/page.dart';
-import 'package:medicalarm/features/medicine_image_import/import_button.dart';
+import 'package:medicalarm/features/medicine_image_import/import_from_image.dart';
 import 'package:medicalarm/features/preium_introduction/premium_introduction_sheet.dart';
 import 'package:medicalarm/provider/app_user.dart';
 import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/billing/created_count.dart';
+import 'package:medicalarm/utils/functions/firebase_functions.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
 import 'package:medicalarm/features/localization/l.dart';
 
 /// [MedicalAddFloatingActionButtonChild] を FloatingActionButtonLayout に載せた時に、
 /// スクロール内容の下端が隠れないよう各画面が確保する余白。
-/// 内訳は「お薬を追加」ボタン(ElevatedButton の minimumSize 48) + ボタン間 8 +
-/// 「画像から登録」ボタン(TextButton.icon の縦 padding 12x2 + テキスト 24 で約 48) +
+/// 内訳は「薬を登録」ボタン(ElevatedButton の minimumSize 48) +
 /// FloatingActionButtonLayout が末尾に足す 20 + 余裕 16。
-const double medicalAddFloatingActionButtonBottomInset = 140;
+const double medicalAddFloatingActionButtonBottomInset = 84;
+
+/// 薬を登録する方法。
+enum MedicineAddMethod {
+  /// 登録のフォームに手で入力する。
+  form,
+
+  /// お薬手帳・処方箋などの画像から読み取る。
+  image,
+}
+
+/// 薬を登録する方法を選ぶダイアログを出し、選んだ方法を返す。選ばずに閉じた時は null を返す。
+Future<MedicineAddMethod?> showMedicineAddMethodDialog(BuildContext context) async {
+  return await showDialog<MedicineAddMethod>(
+    context: context,
+    builder: (context) => AlertDialog(
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ListTile(
+            title: Text(L.medicineAddManually),
+            leading: const Icon(Icons.edit),
+            onTap: () {
+              analytics.logEvent(name: 'medicine_add_method_form_selected');
+              Navigator.of(context).pop(MedicineAddMethod.form);
+            },
+          ),
+          ListTile(
+            title: Text(L.medicineImageImport),
+            leading: const Icon(Icons.photo_camera),
+            onTap: () {
+              analytics.logEvent(name: 'medicine_add_method_image_selected');
+              Navigator.of(context).pop(MedicineAddMethod.image);
+            },
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () {
+            analytics.logEvent(name: 'medicine_add_method_close_pressed');
+            Navigator.of(context).pop();
+          },
+          child: Text(L.close),
+        ),
+      ],
+    ),
+  );
+}
+
+/// 薬を登録する方法を選ばせ、選んだ方法の登録を始める。登録の画面が閉じるか、画像からの登録が終わるまで待つ。
+/// [initialSchedules] は手入力のフォームに初めから入れる時刻。
+/// [medicines]・[isImporting] と、[context] に渡す widget の条件は [importMedicinesFromImage] と同じ。
+Future<void> selectMethodAndAddMedicine({
+  required BuildContext context,
+  required WidgetRef ref,
+  required List<Medicine> medicines,
+  required List<MedicationSchedule> initialSchedules,
+  required ValueNotifier<bool> isImporting,
+}) async {
+  final medicineAddMethod = await showMedicineAddMethodDialog(context);
+  if (medicineAddMethod == null || !context.mounted) return;
+  switch (medicineAddMethod) {
+    case MedicineAddMethod.form:
+      await showMedicineForm(context, null, initialSchedules: initialSchedules);
+    case MedicineAddMethod.image:
+      await importMedicinesFromImage(context: context, ref: ref, firebaseFunctions: functions, medicines: medicines, isImporting: isImporting);
+  }
+}
 
 class MedicalAddFloatingActionButtonChild extends HookConsumerWidget {
-  const MedicalAddFloatingActionButtonChild({super.key, required this.medicines, required this.showsAddMedicineButton});
+  const MedicalAddFloatingActionButtonChild({super.key, required this.medicines, required this.showsAddMedicineButton, required this.isImporting});
 
   final List<Medicine> medicines;
 
-  /// 「お薬を追加」のボタンを出すか。同じ文言のボタンを持つ未登録の時刻のカードが本文に出ている間は false を渡す。
+  /// 「薬を登録」のボタンを出すか。同じ文言のボタンを持つ未登録の時刻のカードが本文に出ている間は false を渡す。
   final bool showsAddMedicineButton;
+
+  /// 画像からの登録の処理中か。同じ画面のほかの登録のボタンと共有し、処理中はどのボタンからも登録を始めさせない。
+  final ValueNotifier<bool> isImporting;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -56,18 +128,22 @@ class MedicalAddFloatingActionButtonChild extends HookConsumerWidget {
           ],
           if (showsAddMedicineButton) ...[
             ElevatedButton.icon(
-              onPressed: createdMedicinesCount < Medicine.maxCount(hasPremiumEntitlement: customerInfo?.hasPremiumEntitlement)
+              onPressed: createdMedicinesCount < Medicine.maxCount(hasPremiumEntitlement: customerInfo?.hasPremiumEntitlement) && !isImporting.value
                   ? () {
                       analytics.logEvent(name: 'medications_add_pressed');
-                      showMedicineForm(context, null);
+                      selectMethodAndAddMedicine(
+                        context: context,
+                        ref: ref,
+                        medicines: medicines,
+                        initialSchedules: const [],
+                        isImporting: isImporting,
+                      );
                     }
                   : null,
               icon: const Icon(Icons.add),
-              label: Text(L.addMedicine),
+              label: Loading(isLoading: isImporting.value, child: Text(L.addMedicine)),
             ),
-            const SizedBox(height: 8),
           ],
-          MedicineImageImportButton(medicines: medicines),
         ],
       ),
     );
