@@ -33,6 +33,11 @@ wait_for_boot() {
   done
 }
 
+# 端末の時刻を、端末の今日の $1 (HHMM.SS) にする。
+set_time_today() {
+  adb shell date "$(adb shell date +%m%d | tr -d '\r')${1%.*}$(adb shell date +%Y | tr -d '\r').${1#*.}"
+}
+
 # 服薬の通知が出ていることを確かめ、通知の一覧を $1.png に撮る。
 check_notification() {
   adb shell dumpsys notification --noredact > "$output_dir/$1.txt"
@@ -56,6 +61,8 @@ wait_for_boot
 adb shell setprop persist.sys.timezone Asia/Tokyo
 adb shell service call alarm 3 s16 Asia/Tokyo
 adb shell settings put global auto_time 0
+# アプリは登録した時に過ぎている時刻の通知を予約しないため、19:00 より前にしてから登録する
+set_time_today 1200.00
 # 確認の途中で画面が消えない長さ (30 分)
 adb shell settings put system screen_off_timeout 1800000
 
@@ -70,7 +77,7 @@ adb shell input tap 49 327
 python3 "$scripts_dir/android_ui.py" "$output_dir" see:服用済 shot:checked 'tap:タブ: 2/4' see:TestMed shot:history
 
 adb shell input keyevent 3
-adb shell date "$(adb shell date +%m%d | tr -d '\r')1859$(adb shell date +%Y | tr -d '\r').50"
+set_time_today 1859.50
 # 画面の上に出る表示は数秒で消えるため、19:00 をまたぐ間、続けて撮る
 for index in $(seq -w 1 16); do
   # 数秒で消える表示を撮り逃さない間隔
