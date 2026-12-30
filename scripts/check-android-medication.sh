@@ -33,21 +33,32 @@ wait_for_boot() {
   done
 }
 
+# 端末のタイムゾーンを日本時間にする。
+set_timezone_to_tokyo() {
+  adb shell setprop persist.sys.timezone Asia/Tokyo
+  adb shell service call alarm 3 s16 Asia/Tokyo
+}
+
 # 端末の時刻を、端末の今日の $1 (HHMM.SS) にする。
 set_time_today() {
   adb shell date "$(adb shell date +%m%d | tr -d '\r')${1%.*}$(adb shell date +%Y | tr -d '\r').${1#*.}"
 }
 
+# 服薬の通知が出ているかを、終了コードで返す。通知の一覧は $1.txt に書き出す。
+has_notification() {
+  adb shell dumpsys notification --noredact > "$output_dir/$1.txt"
+  # アプリの通知 1 件分の項目が入る行数だけを読む
+  grep -A 40 "NotificationRecord.*com.bannzai.medicalarm" "$output_dir/$1.txt" | grep "android.title=.*薬の時間です"
+}
+
 # 服薬の通知が出ていることを確かめ、通知の一覧を $1.png に撮る。
 check_notification() {
-  adb shell dumpsys notification --noredact > "$output_dir/$1.txt"
   adb shell cmd statusbar expand-notifications
   # 一覧が開く動きの待ち
   sleep 2
   adb exec-out screencap -p > "$output_dir/$1.png"
   adb shell cmd statusbar collapse
-  # アプリの通知 1 件分の項目が入る行数だけを読む
-  if ! grep -A 40 "NotificationRecord.*com.bannzai.medicalarm" "$output_dir/$1.txt" | grep "android.title=.*薬の時間です"; then
+  if ! has_notification "$1"; then
     echo "服薬の通知が出ていません ($1)" >&2
     exit 1
   fi
@@ -58,8 +69,7 @@ adb shell "setprop persist.sys.locale ja-JP; stop; start"
 # 画面側の再起動が始まる前の boot_completed を読まないための待ち
 sleep 25
 wait_for_boot
-adb shell setprop persist.sys.timezone Asia/Tokyo
-adb shell service call alarm 3 s16 Asia/Tokyo
+set_timezone_to_tokyo
 adb shell settings put global auto_time 0
 # アプリは登録した時に過ぎている時刻の通知を予約しないため、19:00 より前にしてから登録する
 set_time_today 1200.00
@@ -95,7 +105,13 @@ wait_for_boot
 # 起動完了の知らせがアプリに届き、予約し直すまでの余裕
 sleep 30
 restart_adb_as_root
+# 再起動でタイムゾーンと時刻が元に戻るため、登録した時のタイムゾーンで 08:00 の直前にする
+set_timezone_to_tokyo
 adb shell date "$(date -d "$(adb shell date +%Y-%m-%d | tr -d '\r') tomorrow" +%m%d0759%Y).50"
+if has_notification notification-before-time; then
+  echo "登録した時刻より前に、服薬の通知が出ています" >&2
+  exit 1
+fi
 # 08:00 までの 10 秒に、通知が出るまでの余裕を足す
 sleep 30
 check_notification notification-after-reboot
