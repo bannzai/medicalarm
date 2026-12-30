@@ -71,10 +71,10 @@ bash "$scripts_dir/check-android-launch.sh" "$1" "$output_dir"
 python3 "$scripts_dir/android_ui.py" "$output_dir" \
   tap:はじめる tap:たまにある 'tap:^自分' tap:2回 'tap:1〜2種類' tap:プランを始める 'tap:^閉じる$' \
   see:最初の薬を登録 'tap:^薬を登録$' 'tap:^EDIT$' text:TestMed see:TestMed shot:form 'tap:^完了$' see:TestMed 'tap:^保存$' \
-  'see:タブ: 1/4' see:TestMed shot:record tap:薬を編集 see:TestMed shot:list back
+  'see:タブ: 1/4' see:TestMed shot:record tap:薬を編集 see:薬一覧 see:TestMed shot:list back
 # 08:00 の薬のチェックボックス。文字を持たず探せないため、既定の画面 (320x640) の座標で押す
 adb shell input tap 49 327
-python3 "$scripts_dir/android_ui.py" "$output_dir" see:服用済 shot:checked 'tap:タブ: 2/4' see:TestMed shot:history
+python3 "$scripts_dir/android_ui.py" "$output_dir" see:服用済 shot:checked 'tap:タブ: 2/4' see:服薬履歴 see:TestMed shot:history
 
 adb shell input keyevent 3
 set_time_today 1859.50

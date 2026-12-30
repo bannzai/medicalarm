@@ -2,7 +2,7 @@
 
 使い方: android_ui.py <スクリーンショットの出力先> <手順>...
 手順: tap:<正規表現> (出るまで待って押す) | see:<正規表現> (出るまで待つ) | text:<ASCII の文字列> | shot:<画像の名前> | back
-終了コード: 0 = 全部の手順が済んだ / 1 = 文字が時間内に出なかった
+終了コード: 0 = 全部の手順が済んだ / 1 = 文字が時間内に出なかったか、操作を端末に送れなかった
 """
 
 import re
@@ -17,6 +17,11 @@ def shell(command):
     return subprocess.run(["adb", "shell", command], capture_output=True, text=True, timeout=60).stdout
 
 
+def send_input(arguments):
+    """端末の input コマンドで操作を送る。送れなければ例外で止まる。"""
+    subprocess.run(["adb", "shell", f"input {arguments}"], check=True, timeout=60)
+
+
 def screenshot(name):
     """今の画面を <出力先>/<name>.png に書き出す。"""
     with open(f"{sys.argv[1]}/{name}.png", "wb") as file:
@@ -25,7 +30,7 @@ def screenshot(name):
 
 def tap(bounds):
     """bounds ([左, 上, 右, 下]) の中央を押す。"""
-    shell(f"input tap {(bounds[0] + bounds[2]) // 2} {(bounds[1] + bounds[3]) // 2}")
+    send_input(f"tap {(bounds[0] + bounds[2]) // 2} {(bounds[1] + bounds[3]) // 2}")
 
 
 def elements():
@@ -72,11 +77,11 @@ for step in sys.argv[2:]:
     elif kind == "see":
         find(value)
     elif kind == "text":
-        shell(f"input text {value}")
+        send_input(f"text {value}")
     elif kind == "shot":
         screenshot(value)
     elif kind == "back":
-        shell("input keyevent 4")
+        send_input("keyevent 4")
         # 前の画面に戻る動きを待つ (実測で足りた値)
         time.sleep(1)
     else:
