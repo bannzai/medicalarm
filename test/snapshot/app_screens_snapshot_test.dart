@@ -28,11 +28,13 @@ import 'package:medicalarm/provider/app_user.dart';
 import 'package:medicalarm/provider/diary.dart';
 import 'package:medicalarm/provider/medication_history.dart';
 import 'package:medicalarm/provider/medicine.dart';
+import 'package:medicalarm/provider/shared_preferences.dart';
 import 'package:medicalarm/provider/user_groups.dart';
 import 'package:medicalarm/utils/date_time/date_time_ext.dart';
 import 'package:medicalarm/utils/local_notification/client.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../support/app_links.dart';
 import '../support/customer_info.dart';
 
@@ -57,7 +59,7 @@ const _medicineFormHeight = 1300.0;
 const _medicineFormLargestTextHeight = 3200.0;
 
 /// 設定画面を末尾まで写す論理高さ。実測で内容がスクロールせずに収まる高さ
-const _settingsHeight = 1000.0;
+const _settingsHeight = 1140.0;
 
 /// 文字を最大にした時の倍率。iOS のアクセシビリティの文字サイズの最大 (AX5) が本文の約 3 倍のため 3.0 を使う
 const _largestTextScaleFactor = 3.0;
@@ -161,9 +163,12 @@ void _snapshotTest({
       Intl.defaultLocale = locale.languageCode;
       addTearDown(() => Intl.defaultLocale = null);
 
+      SharedPreferences.setMockInitialValues({});
+      final sharedPreferences = await SharedPreferences.getInstance();
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            sharedPreferencesProvider.overrideWith((ref) => sharedPreferences),
             userDatabaseProvider.overrideWith((ref) => UserDatabase(userID: _userID)),
             currentGroupDatabaseProvider.overrideWith((ref) => GroupDatabase(groupID: 'snapshot-group')),
             appUserIDProvider.overrideWith((ref) => _userID),

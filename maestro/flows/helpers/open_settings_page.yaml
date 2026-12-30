@@ -1,0 +1,14 @@
+# 設定タブを開き、設定画面が出るまで待つ helper。
+# 再起動後に読み込まれるネイティブ広告の「AdMob native ad validator」のポップアップが設定タブのタップを吸い、
+# 服薬タブのまま Local Notifications を探して失敗したことがある (#387)。ポップアップを閉じてから設定画面が出るまでやり直す
+# helpers/ 配下は `maestro test maestro/flows` の実行対象に含まれない (allow_notification.yaml の先頭コメントを参照)。
+appId: com.bannzai.medicalarm
+---
+- retry:
+    maxRetries: 3
+    commands:
+      - tapOn:
+          text: "Dismiss"
+          optional: true
+      - tapOn: "(?s)設定.*"
+      - assertVisible: "グループの管理"

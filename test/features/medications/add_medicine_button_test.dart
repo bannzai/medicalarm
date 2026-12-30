@@ -173,7 +173,7 @@ Future<void> _pumpScreen(
   await tester.pumpAndSettle();
 }
 
-/// [ancestorType] の中にある「お薬を登録」のボタン。
+/// [ancestorType] の中にある「薬を登録」のボタン。
 Finder _addMedicineButton({required Type ancestorType}) => find.descendant(
       of: find.byType(ancestorType),
       matching: find.widgetWithText(ElevatedButton, L.addMedicine),
@@ -233,7 +233,7 @@ void main() {
     expect(find.text(L.medicineImageImport), findsNothing);
   });
 
-  testWidgets('カードのお薬を登録から手入力を選ぶと、決めてある時刻をすべて初めから入れた登録画面が開く', (tester) async {
+  testWidgets('カードの薬を登録から手入力を選ぶと、決めてある時刻をすべて初めから入れた登録画面が開く', (tester) async {
     await _pumpScreen(
       tester,
       screen: const MedicationsPage(),
@@ -248,7 +248,7 @@ void main() {
     expect(tester.widget<MedicineFormPage>(find.byType(MedicineFormPage)).initialSchedules.map((schedule) => schedule.hour), [8, 12, 19]);
   });
 
-  testWidgets('時刻を決めていない時は、画面の下にお薬を登録だけが出て、手入力を選ぶと時刻の入っていない登録画面が開く', (tester) async {
+  testWidgets('時刻を決めていない時は、画面の下に薬を登録だけが出て、手入力を選ぶと時刻の入っていない登録画面が開く', (tester) async {
     await _pumpScreen(tester, screen: const MedicationsPage(), plan: null, medicines: []);
 
     expect(find.byType(MedicationPlaceholderTile), findsNothing);
@@ -260,7 +260,7 @@ void main() {
     expect(tester.widget<MedicineFormPage>(find.byType(MedicineFormPage)).initialSchedules, isEmpty);
   });
 
-  testWidgets('薬を登録した後は、保存済みの時刻が残っていても画面の下にお薬を登録だけが出る', (tester) async {
+  testWidgets('薬を登録した後は、保存済みの時刻が残っていても画面の下に薬を登録だけが出る', (tester) async {
     await _pumpScreen(
       tester,
       screen: const MedicationsPage(),
@@ -273,7 +273,7 @@ void main() {
     expect(find.text(L.medicineImageImport), findsNothing);
   });
 
-  testWidgets('時刻を決めた日より前の日ではカードが出ないため、画面の下にお薬を登録が出る', (tester) async {
+  testWidgets('時刻を決めた日より前の日ではカードが出ないため、画面の下に薬を登録が出る', (tester) async {
     await _pumpScreen(
       tester,
       screen: const MedicationsPage(),
@@ -285,7 +285,7 @@ void main() {
     expect(_addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild), findsOneWidget);
   });
 
-  testWidgets('最後のカードを削除すると、画面の下のお薬を登録が戻る', (tester) async {
+  testWidgets('最後のカードを削除すると、画面の下の薬を登録が戻る', (tester) async {
     await _pumpScreen(
       tester,
       screen: const MedicationsPage(),
@@ -308,7 +308,7 @@ void main() {
     ('服用者の読み込みに失敗した時', null, Stream.error(Exception('読み込みの失敗'))),
     ('保存済みの時刻の服用者が見つからない時', null, Stream.value([])),
   ]) {
-    testWidgets('$descriptionはカードが出ないため、画面の下にお薬を登録が出る', (tester) async {
+    testWidgets('$descriptionはカードが出ないため、画面の下に薬を登録が出る', (tester) async {
       await _pumpScreen(
         tester,
         screen: const MedicationsPage(),
@@ -323,7 +323,7 @@ void main() {
     });
   }
 
-  testWidgets('登録数が上限の時は、上限の文言が出てお薬を登録は押せず、選択肢も出ない', (tester) async {
+  testWidgets('登録数が上限の時は、上限の文言が出て薬を登録は押せず、選択肢も出ない', (tester) async {
     await _pumpScreen(
       tester,
       screen: const MedicationsPage(),
@@ -339,7 +339,7 @@ void main() {
     expect(find.text(L.medicineImageImport), findsNothing);
   });
 
-  testWidgets('お薬の一覧では、未登録の時刻が残っていてもお薬を登録が出る', (tester) async {
+  testWidgets('薬の一覧では、未登録の時刻が残っていても薬を登録が出る', (tester) async {
     await _pumpScreen(
       tester,
       screen: const MedicinesPage(),
@@ -425,7 +425,7 @@ void main() {
     });
   }
 
-  for (final (description, screen) in <(String, Widget)>[('服薬のタブ', const MedicationsPage()), ('お薬の一覧', const MedicinesPage())]) {
+  for (final (description, screen) in <(String, Widget)>[('服薬のタブ', const MedicationsPage()), ('薬の一覧', const MedicinesPage())]) {
     testWidgets('$descriptionの画面の下のボタンは、画像の読み取り中は処理中の表示になって押せず、終わると押せる', (tester) async {
       await _pumpScreen(tester, screen: screen, plan: null, medicines: []);
       final button = _addMedicineButton(ancestorType: MedicalAddFloatingActionButtonChild);

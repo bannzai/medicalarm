@@ -13,9 +13,10 @@ appId: com.bannzai.medicalarm
 - launchApp:
     clearState: false
 # 初回起動の Firebase 初期化中は白画面になるため、操作可能な画面が出てから分岐する。
-- extendedWaitUntil:
-    visible: "(?s)(はじめる|設定.*|許可|今はしない|アプリにトラッキングしないように要求|Dismiss)"
-    timeout: 240000
+- runFlow:
+    file: wait_for_launch_screen.yaml
+    env:
+      LAUNCH_TEXT: "はじめる|設定.*|許可|今はしない|アプリにトラッキングしないように要求|Dismiss"
 - repeat:
     times: 6
     commands:
@@ -47,9 +48,10 @@ appId: com.bannzai.medicalarm
 # 状態を消した直後の初回起動では、画面にオンボーディングが出ていても Flutter のアクセシビリティ要素が
 # しばらく空のままで (run 38090611530 の失敗時の hierarchy はステータスバーだけ)、上の repeat が全て skip で終わる。
 # アプリの要素が取れるようになるまで待ち、その時点で「はじめる」が見えていればオンボーディングを完走する (#373)
-- extendedWaitUntil:
-    visible: "(?s)(はじめる|設定.*|お薬が未登録です)"
-    timeout: 240000
+- runFlow:
+    file: wait_for_launch_screen.yaml
+    env:
+      LAUNCH_TEXT: "はじめる|設定.*|薬が未登録です"
 - runFlow:
     when:
       visible: "はじめる"

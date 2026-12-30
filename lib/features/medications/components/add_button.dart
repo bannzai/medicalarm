@@ -9,12 +9,13 @@ import 'package:medicalarm/provider/app_user.dart';
 import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/billing/created_count.dart';
+import 'package:medicalarm/utils/functions/firebase_functions.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
 import 'package:medicalarm/features/localization/l.dart';
 
 /// [MedicalAddFloatingActionButtonChild] を FloatingActionButtonLayout に載せた時に、
 /// スクロール内容の下端が隠れないよう各画面が確保する余白。
-/// 内訳は「お薬を登録」ボタン(ElevatedButton の minimumSize 48) +
+/// 内訳は「薬を登録」ボタン(ElevatedButton の minimumSize 48) +
 /// FloatingActionButtonLayout が末尾に足す 20 + 余裕 16。
 const double medicalAddFloatingActionButtonBottomInset = 84;
 
@@ -82,7 +83,7 @@ Future<void> selectMethodAndAddMedicine({
     case MedicineAddMethod.form:
       await showMedicineForm(context, null, initialSchedules: initialSchedules);
     case MedicineAddMethod.image:
-      await importMedicinesFromImage(context: context, ref: ref, medicines: medicines, isImporting: isImporting);
+      await importMedicinesFromImage(context: context, ref: ref, firebaseFunctions: functions, medicines: medicines, isImporting: isImporting);
   }
 }
 
@@ -91,7 +92,7 @@ class MedicalAddFloatingActionButtonChild extends HookConsumerWidget {
 
   final List<Medicine> medicines;
 
-  /// 「お薬を登録」のボタンを出すか。同じ文言のボタンを持つ未登録の時刻のカードが本文に出ている間は false を渡す。
+  /// 「薬を登録」のボタンを出すか。同じ文言のボタンを持つ未登録の時刻のカードが本文に出ている間は false を渡す。
   final bool showsAddMedicineButton;
 
   /// 画像からの登録の処理中か。同じ画面のほかの登録のボタンと共有し、処理中はどのボタンからも登録を始めさせない。

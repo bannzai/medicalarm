@@ -66,7 +66,7 @@ FILE_FIREBASE_IOS="<dev の plist の base64>" make secret
 - 画像を使う QA（画像からの薬の一括登録）では、事前に `xcrun simctl addmedia <UDID> scripts/e2e/fixtures/*.png` でテスト画像をシミュレータの写真ライブラリへ取り込んでおく。simslim 既定の `--except store` のままだと addmedia が PHPhotosErrorDomain 3301 で失敗するため、`SIMSLIM_EXCEPT=store,photos sim-boot` で photos カテゴリを残して起動する。写真ライブラリを初めて開くとアクセス許可のダイアログが出るため、mobile-mcp で許可してから画像を選ぶ。テスト画像と期待する抽出結果は `scripts/e2e/fixtures/` にあり、内容は lib/features/medicine_image_import/QA.md を参照
 - 非対話実行でも `flutter run -d <UDID>` はプロセスが常駐し続けるため、`run_in_background: true` で起動し、ログファイルを `grep` でポーリングして起動完了（`Flutter run key commands.` の出力）を待つ必要がある（フォアグラウンドで実行すると turn がブロックされたまま完了しない）
 - AdMob native ad validator の警告（開発ビルドのみ表示）は `overlayWebView` 内の要素で `mobile_list_elements_on_screen` にテキストとして現れず、`Dismiss` ボタン座標の目視推定タップが当たりにくい。無理に閉じようとせず、下部タブバー操作は overlay の下でも独立して機能するためそのまま操作を継続してよい
-  - この overlay は画面座標 x:0-335 y:355-510 に固定表示され、この範囲に重なるチェックボックス・ボタン等へのタップを奪う（`mobile_list_elements_on_screen` にはアクセシビリティ要素として現れるが、実タップは overlay 側が受け取る）。回避策: (1) 対象要素がこの範囲外（y>510）に来るよう事前に他のスケジュール・データを追加して並び順をずらす、(2) 広告を表示する画面から直接開いたモーダルには overlay が残るので、広告のない画面（例: 服薬画面ではなくお薬一覧画面）経由でフォームを開く
+  - この overlay は画面座標 x:0-335 y:355-510 に固定表示され、この範囲に重なるチェックボックス・ボタン等へのタップを奪う（`mobile_list_elements_on_screen` にはアクセシビリティ要素として現れるが、実タップは overlay 側が受け取る）。回避策: (1) 対象要素がこの範囲外（y>510）に来るよう事前に他のスケジュール・データを追加して並び順をずらす、(2) 広告を表示する画面から直接開いたモーダルには overlay が残るので、広告のない画面（例: 服薬画面ではなく薬一覧画面）経由でフォームを開く
   - 上記の y:355-510 という座標は画面が未スクロール時の値であり、overlay はバナー広告と同様に **スクロール可能なコンテンツの一部**として配置されている（固定オーバーレイではない）。そのため「対象要素を y>510 まで下げたつもり」でも、要素追加でリスト全体の高さが変わるとバナー位置も一緒にずれ、y>510 に見えても実際には overlay の裏に隠れていることがある。確実な回避策は、対象のチェックボックス等が画面内に見える状態で一度 `mobile_swipe_on_screen`（direction: up）でリストをスクロールし、その後の `mobile_list_elements_on_screen` で `overlayWebView` の最新 y 座標と対象要素の y 座標を比較してから（overlay の y+height より対象要素の y が大きいことを確認してから）タップする
 
 ## 横断確認項目
@@ -145,7 +145,7 @@ main の ebcfd81f (#392 の後) を simtunnel の build job (`flutter build ios 
 
 ## 2. iPhone Duo (外側・内側ディスプレイ) での主要画面の表示
 
-- [x] **主要画面が外側・内側の両方で崩れない**: iPhone Duo の Simulator (iOS 27.1) で、オンボーディング (価値宣言・質問・結果)・ペイウォール・薬登録の案内・お薬登録フォーム・服用頻度・服用者・通知設定・ホームの 4 タブ・お薬一覧を、閉じた姿勢 (外側) → 開いた姿勢 (内側) → 閉じ直した姿勢の順に撮り、見切れ・重なり・不自然な余白・固定幅による偏りが無い。オンボーディングのプラン生成は自動で進む演出のため閉じた姿勢の外側だけを撮り、内側・閉じ直しは未確認。全画面のモーダルシートが右端のステータス表示の列を避けて狭まらず、お薬一覧のカードがその列に重ならない
+- [x] **主要画面が外側・内側の両方で崩れない**: iPhone Duo の Simulator (iOS 27.1) で、オンボーディング (価値宣言・質問・結果)・ペイウォール・薬登録の案内・薬登録フォーム・服用頻度・服用者・通知設定・ホームの 4 タブ・薬一覧を、閉じた姿勢 (外側) → 開いた姿勢 (内側) → 閉じ直した姿勢の順に撮り、見切れ・重なり・不自然な余白・固定幅による偏りが無い。オンボーディングのプラン生成は自動で進む演出のため閉じた姿勢の外側だけを撮り、内側・閉じ直しは未確認。全画面のモーダルシートが右端のステータス表示の列を避けて狭まらず、薬一覧のカードがその列に重ならない
   - 自動化: manual (姿勢の切り替えは `~/.claude/skills/ios-simulator/scripts/duo-pose.sh` で Device Hub を操作するためローカルの Mac でのみ可能)
 
 ### 実行ナレッジ: iPhone Duo の Simulator で外側・内側ディスプレイを確認する
@@ -159,15 +159,15 @@ main の ebcfd81f (#392 の後) を simtunnel の build job (`flutter build ios 
 <details>
 <summary>動作確認エビデンス</summary>
 
-### **主要画面が外側・内側の両方で崩れない**: iPhone Duo の Simulator (iOS 27.1) で、オンボーディング (価値宣言・質問・結果)・ペイウォール・薬登録の案内・お薬登録フォーム・服用頻度・服用者・通知設定・ホームの 4 タブ・お薬一覧を、閉じた姿勢 (外側) → 開いた姿勢 (内側) → 閉じ直した姿勢の順に撮り、見切れ・重なり・不自然な余白・固定幅による偏りが無い。オンボーディングのプラン生成は自動で進む演出のため閉じた姿勢の外側だけを撮り、内側・閉じ直しは未確認。全画面のモーダルシートが右端のステータス表示の列を避けて狭まらず、お薬一覧のカードがその列に重ならない
+### **主要画面が外側・内側の両方で崩れない**: iPhone Duo の Simulator (iOS 27.1) で、オンボーディング (価値宣言・質問・結果)・ペイウォール・薬登録の案内・薬登録フォーム・服用頻度・服用者・通知設定・ホームの 4 タブ・薬一覧を、閉じた姿勢 (外側) → 開いた姿勢 (内側) → 閉じ直した姿勢の順に撮り、見切れ・重なり・不自然な余白・固定幅による偏りが無い。オンボーディングのプラン生成は自動で進む演出のため閉じた姿勢の外側だけを撮り、内側・閉じ直しは未確認。全画面のモーダルシートが右端のステータス表示の列を避けて狭まらず、薬一覧のカードがその列に重ならない
 
 <details><summary>動作確認スクショ</summary>
 
 **確認日: 2026-10-11**
-iPhone Duo の Simulator (iOS 27.1、Xcode 27.1 27A9275) で主要画面を 3 姿勢で撮影した (プラン生成だけは外側のみ)。全画面のモーダルシート (お薬登録フォーム・服用頻度・服用者・ペイウォール) とお薬一覧の崩れを修正し、修正後に崩れが無いことを確認した。全画面のスクリーンショットと修正前後の比較は issue https://github.com/bannzai/medicalarm/issues/370 を Closes する PR に載せている。
-2026-10-15 追記: 2026-10-11 の確認以降の lib/ の変更は、お薬一覧のカードの編集アイコンに Semantics identifier を付けた変更 (9f97f7ec) だけで画面の配置は変わらないため、Duo では撮り直していない。
+iPhone Duo の Simulator (iOS 27.1、Xcode 27.1 27A9275) で主要画面を 3 姿勢で撮影した (プラン生成だけは外側のみ)。全画面のモーダルシート (薬登録フォーム・服用頻度・服用者・ペイウォール) と薬一覧の崩れを修正し、修正後に崩れが無いことを確認した。全画面のスクリーンショットと修正前後の比較は issue https://github.com/bannzai/medicalarm/issues/370 を Closes する PR に載せている。
+2026-10-15 追記: 2026-10-11 の確認以降の lib/ の変更は、薬一覧のカードの編集アイコンに Semantics identifier を付けた変更 (9f97f7ec) だけで画面の配置は変わらないため、Duo では撮り直していない。
 2026-10-16 追記: その後の lib/ の変更は、容量欄の入力を入力のたびに保存する変更 (#403。行に key を付けた以外に配置の変更は無い) と、デバッグビルドで例外をログに出す変更 (#406) で、画面の配置は変わらないため Duo では撮り直していない。#392 の SwiftPM 化は依存の取り込み方の変更で、画面の配置は変わらない。
-<img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/2026/10/11/67c158b5-545c-478f-bb3d-1f7ddb1f2957-duo-10-medicine-form-after-outer.png" alt="iPhone Duo 外側ディスプレイのお薬登録フォーム (修正後)" width="300" /> <img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/2026/10/11/bc31f287-375f-482a-997b-7ca2a599fd0b-duo-10-medicine-form-after-inner.png" alt="iPhone Duo 内側ディスプレイのお薬登録フォーム (修正後)" width="420" />
+<img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/2026/10/11/67c158b5-545c-478f-bb3d-1f7ddb1f2957-duo-10-medicine-form-after-outer.png" alt="iPhone Duo 外側ディスプレイの薬登録フォーム (修正後)" width="300" /> <img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/2026/10/11/bc31f287-375f-482a-997b-7ca2a599fd0b-duo-10-medicine-form-after-inner.png" alt="iPhone Duo 内側ディスプレイの薬登録フォーム (修正後)" width="420" />
 
 </details>
 
@@ -176,7 +176,7 @@ iPhone Duo の Simulator (iOS 27.1、Xcode 27.1 27A9275) で主要画面を 3 �
 ## 機能別 QA.md
 
 - [onboarding](lib/features/onboarding/QA.md) — 初回起動の課金転換型オンボーディング
-- [medicines](lib/features/medicines/QA.md) — お薬一覧・一時停止/再開
+- [medicines](lib/features/medicines/QA.md) — 薬一覧・一時停止/再開
 - [medicine_form](lib/features/medicine_form/QA.md) — 薬の登録・編集・削除
 - [medicine_image_import](lib/features/medicine_image_import/QA.md) — 画像（お薬手帳・処方箋）からの薬の一括登録
 - [medicine_schedule_setting_form](lib/features/medicine_schedule_setting_form/QA.md) — スケジュールごとの通知設定

@@ -120,9 +120,12 @@ Future<List<Map<String, dynamic>>?> generateMedicinesFromImageAfterConsent({
 /// [medicines] は表示中の薬一覧で、登録数のプレミアム制限 (Medicine.maxCount) の残り枠計算に使う。
 /// 画像を選んでから終わるまで [isImporting] を true にする。
 /// [context] の widget が途中で破棄されると登録せずに打ち切るため、処理の間も画面に残り続ける widget のものを渡す。
+/// 途中で表示中のグループが変わった時は、[context] の widget が破棄されていても中止したことを表示する。
+/// [firebaseFunctions] を受け取るのは、widget test でモックに差し替えて読み取りの途中の状態を作るため。
 Future<void> importMedicinesFromImage({
   required BuildContext context,
   required WidgetRef ref,
+  required FirebaseFunctions firebaseFunctions,
   required List<Medicine> medicines,
   required ValueNotifier<bool> isImporting,
 }) async {
@@ -134,6 +137,10 @@ Future<void> importMedicinesFromImage({
   final registerReminderLocalNotification = ref.read(registerReminderLocalNotificationProvider);
   final medicineMaxCount = Medicine.maxCount(hasPremiumEntitlement: customerInfo?.hasPremiumEntitlement);
   final scheduleMaxCount = MedicationSchedule.maxCount(hasPremiumEntitlement: customerInfo?.hasPremiumEntitlement);
+  // グループを切り替えると服薬画面が作り直され、[context] と [ref] の widget が破棄される (#733)。
+  // 破棄の後もグループの変化を確かめて中止を知らせるため、画面より外側にある ProviderContainer とルートの Navigator を確保する
+  final providerContainer = ProviderScope.containerOf(context, listen: false);
+  final rootNavigator = Navigator.of(context, rootNavigator: true);
 
   final photo = await showImagePickerDialog(context);
   if (photo == null) {
@@ -150,17 +157,17 @@ Future<void> importMedicinesFromImage({
   try {
     final generatedMedicines = await generateMedicinesFromImageAfterConsent(
       context: context,
-      firebaseFunctions: functions,
+      firebaseFunctions: firebaseFunctions,
       imageFile: File(photo.path),
     );
     if (generatedMedicines == null) {
       return;
     }
-    if (!context.mounted) {
+    if (providerContainer.read(currentGroupIDProvider) != importGroupID) {
+      showMedicineImageImportGroupChangedError(rootNavigator: rootNavigator);
       return;
     }
-    if (ref.read(currentGroupIDProvider) != importGroupID) {
-      showErrorAlert(context, L.medicineImageImportGroupChangedError);
+    if (!context.mounted) {
       return;
     }
     final selectedCandidates = await showMedicineImageImportReviewSheet(
@@ -174,12 +181,12 @@ Future<void> importMedicinesFromImage({
     if (selectedCandidates == null || selectedCandidates.isEmpty) {
       return;
     }
-    // unmount 時は現在のグループを検証できないため、旧グループへの誤登録を防ぐ目的で登録自体を中止する
-    if (!context.mounted) {
+    if (providerContainer.read(currentGroupIDProvider) != importGroupID) {
+      showMedicineImageImportGroupChangedError(rootNavigator: rootNavigator);
       return;
     }
-    if (ref.read(currentGroupIDProvider) != importGroupID) {
-      showErrorAlert(context, L.medicineImageImportGroupChangedError);
+    // unmount 時は保存直前の残り枠の再計算に使う ref を読めないため、登録自体を中止する
+    if (!context.mounted) {
       return;
     }
     // AI 抽出・レビュー中に通常のフォームから薬が追加されていると、開始時に計算した残り枠が
@@ -226,4 +233,13 @@ Future<void> importMedicinesFromImage({
       isImporting.value = false;
     }
   }
+}
+
+/// 読み取りの途中で表示中のグループが変わり、登録を中止したことを [rootNavigator] の上に表示する。
+/// [rootNavigator] は服薬画面より外側にあり、グループの切り替えで画面が作り直されても破棄されない。
+void showMedicineImageImportGroupChangedError({required NavigatorState rootNavigator}) {
+  if (!rootNavigator.mounted) {
+    return;
+  }
+  showErrorAlert(rootNavigator.context, L.medicineImageImportGroupChangedError);
 }

@@ -46,7 +46,8 @@ appId: com.bannzai.medicalarm
     env:
       SCREEN_ID: "onboarding_plan_result"
 # 既存のプレミアム紹介シート。E2E の debug ビルドは RevenueCat に接続しない (#597) ため、料金プランの代わりに
-# 読み込みの失敗の画面 (閉じる・再試行) が出る。待ちの 10000ms は変更前にシートを待っていた値
+# 読み込みの失敗の画面 (閉じる・再試行) がすぐに出る。この画面は「再試行」を押しても料金プランにならないため、
+# press_retry_until_visible.yaml は使わない。待ちの 10000ms は変更前にシートを待っていた値
 - runFlow:
     file: tap_until_visible.yaml
     env:
@@ -63,7 +64,7 @@ appId: com.bannzai.medicalarm
     file: tap_until_visible.yaml
     env:
       TAP_TEXT: "閉じる"
-      NEXT_TEXT: "最初のお薬を登録しましょう"
+      NEXT_TEXT: "最初の薬を登録しましょう"
       NEXT_TIMEOUT: "15000"
 - assertNotVisible: ".*料金プランを表示できません.*"
 # 案内の画面には飲み方の例のカードだけが出て、回答から作った時刻 (08:00・19:00) は出ない
@@ -82,5 +83,5 @@ appId: com.bannzai.medicalarm
           commands:
             - tapOn: "あとで"
       - extendedWaitUntil:
-          notVisible: "最初のお薬を登録しましょう"
+          notVisible: "最初の薬を登録しましょう"
           timeout: 15000

@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:medicalarm/style/color.dart';
 
 const double keyboardToolbarHeight = 44;
 
@@ -15,12 +16,16 @@ class KeyboardToolbar extends StatelessWidget {
         Container(
           height: keyboardToolbarHeight,
           width: MediaQuery.of(context).size.width,
-          decoration: const BoxDecoration(color: Colors.white),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            border: Border(top: BorderSide(color: AppColors.border)),
+          ),
           child: Row(
             children: [
               const Spacer(),
               doneButton,
-              const SizedBox(width: 10),
+              // アイコンのボタンの内側の余白 12 と合わせて、アイコンの右端を日記の入力欄の枠の右端 (画面の右端から 16) にそろえる
+              const SizedBox(width: 4),
             ],
           ),
         ),
