@@ -7,6 +7,7 @@ import 'package:medicalarm/entity/dose_receiver.dart';
 import 'package:medicalarm/entity/medication_frequency.dart';
 import 'package:medicalarm/entity/medication_history.dart';
 import 'package:medicalarm/entity/medicine.dart';
+import 'package:medicalarm/features/localization/l.dart';
 import 'package:medicalarm/utils/date_time/date_time_ext.dart';
 import 'package:medicalarm/utils/local_notification/client.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
@@ -127,6 +128,55 @@ void main() {
     for (final call in tomorrowCalls) {
       expect(call.arguments['body'], allOf(isNot(contains('Mom Loxonin')), contains('User Aspirin')));
     }
+  });
+
+  test('リマインダーは服用時刻、フォローアップは 30 分後に、それぞれの題名で予約する', () async {
+    final tomorrow = tz.TZDateTime.now(tz.local).date().addDays(1);
+    await RegisterReminderLocalNotification.run(
+      medicines: [userMedicine],
+      medicationHistories: [],
+      recentMedicationHistories: [],
+      memberNotificationSettings: null,
+      currentUserID: 'user-a',
+      loopCount: 1,
+    );
+
+    expect(
+      {
+        for (final call in zonedScheduleCalls.where((call) => isSameDay(DateTime.parse(call.arguments['scheduledDateTime'] as String), tomorrow)))
+          call.arguments['title']: DateTime.parse(call.arguments['scheduledDateTime'] as String),
+      },
+      {
+        L.notificationTitle: DateTime(tomorrow.year, tomorrow.month, tomorrow.day, 10),
+        L.notificationFollowupTitle: DateTime(tomorrow.year, tomorrow.month, tomorrow.day, 10, 30),
+      },
+    );
+  });
+
+  test('一時停止した薬は通知を予約せず、服用中の薬だけを通知に含める', () async {
+    await RegisterReminderLocalNotification.run(
+      medicines: [momMedicine.copyWith(pausedDateTime: DateTime(2026, 1, 2)), userMedicine],
+      medicationHistories: [],
+      recentMedicationHistories: [],
+      memberNotificationSettings: null,
+      currentUserID: 'user-a',
+      loopCount: 1,
+    );
+    expect(zonedScheduleCalls, isNotEmpty);
+    for (final call in zonedScheduleCalls) {
+      expect(call.arguments['body'], allOf(isNot(contains('Mom Loxonin')), contains('User Aspirin')));
+    }
+
+    zonedScheduleCalls.clear();
+    await RegisterReminderLocalNotification.run(
+      medicines: [userMedicine.copyWith(pausedDateTime: DateTime(2026, 1, 2))],
+      medicationHistories: [],
+      recentMedicationHistories: [],
+      memberNotificationSettings: null,
+      currentUserID: 'user-a',
+      loopCount: 1,
+    );
+    expect(zonedScheduleCalls, isEmpty);
   });
 
   test('Android では、リマインダーとフォローアップを画面の上に出るチャンネルで、薬の全行が読める形で予約する', () async {

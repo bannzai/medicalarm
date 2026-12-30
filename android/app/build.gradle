@@ -18,7 +18,8 @@ if (!usesFirebaseEmulator) {
 
 android {
     namespace = "com.bannzai.medicalarm"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications 23 が 37 以上を要求する (README の Gradle setup)。Flutter 3.47 の flutter.compileSdkVersion は 36
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

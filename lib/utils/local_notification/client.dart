@@ -74,11 +74,13 @@ class LocalNotificationService {
     for (final (index, schedule) in plan.schedules.indexed) {
       final scheduledDate = tz.TZDateTime(tz.local, now.year, now.month, now.day, schedule.hour, schedule.minute);
       await plugin.zonedSchedule(
-        onboardingMedicationPlanNotificationIDs[index],
-        L.addMedicine,
-        L.onboardingMedicationPlanNotificationBody,
-        scheduledDate.isAfter(now) ? scheduledDate : tz.TZDateTime(tz.local, now.year, now.month, now.day + 1, schedule.hour, schedule.minute),
-        const NotificationDetails(
+        id: onboardingMedicationPlanNotificationIDs[index],
+        title: L.addMedicine,
+        body: L.onboardingMedicationPlanNotificationBody,
+        scheduledDate: scheduledDate.isAfter(now)
+            ? scheduledDate
+            : tz.TZDateTime(tz.local, now.year, now.month, now.day + 1, schedule.hour, schedule.minute),
+        notificationDetails: const NotificationDetails(
           iOS: DarwinNotificationDetails(
             presentAlert: false,
             presentBanner: true,
@@ -103,7 +105,7 @@ class LocalNotificationService {
   Future<void> initialize() async {
     // NOTE: iOSではやっていることが、UNUserNotificationCenter.current().requestAuthorization(options: options)である。なので何度読んでも良い
     await plugin.initialize(
-      const InitializationSettings(
+      settings: const InitializationSettings(
         // 通知専用の画像を用意していないため、アプリのアイコンを使う
         android: AndroidInitializationSettings('@mipmap/ic_launcher'),
         iOS: DarwinInitializationSettings(
@@ -145,7 +147,7 @@ class LocalNotificationService {
   // iOSでは 以下の二つを実行しているだけなので今のところエラーは発生しない
   // center.removePendingNotificationRequests(withIdentifiers: ids), center.removeDeliveredNotifications(withIdentifiers: ids)
   Future<void> cancelNotification({required int localNotificationID}) async {
-    await plugin.cancel(localNotificationID);
+    await plugin.cancel(id: localNotificationID);
   }
 
   /// 服薬のリマインダーとフォローアップを Android でどの正確さで予約するかを返す。
@@ -158,11 +160,11 @@ class LocalNotificationService {
 
   Future<void> test() async {
     await plugin.zonedSchedule(
-      Random().nextInt(1000000),
-      'test title',
-      'test body',
-      tz.TZDateTime.from(now().add(const Duration(minutes: 1)), tz.local),
-      NotificationDetails(
+      id: Random().nextInt(1000000),
+      title: 'test title',
+      body: 'test body',
+      scheduledDate: tz.TZDateTime.from(now().add(const Duration(minutes: 1)), tz.local),
+      notificationDetails: NotificationDetails(
         iOS: const DarwinNotificationDetails(
           presentBadge: true,
           presentSound: true,
@@ -397,11 +399,11 @@ class RegisterReminderLocalNotification {
               try {
                 // Local Notificationを登録
                 await localNotificationService.plugin.zonedSchedule(
-                  notificationID,
-                  L.notificationTitle,
-                  message,
-                  reminderDateTime,
-                  NotificationDetails(
+                  id: notificationID,
+                  title: L.notificationTitle,
+                  body: message,
+                  scheduledDate: reminderDateTime,
+                  notificationDetails: NotificationDetails(
                     iOS: DarwinNotificationDetails(
                       presentBadge: true,
                       presentSound: true,
@@ -489,11 +491,11 @@ class RegisterReminderLocalNotification {
               try {
                 // Local Notificationを登録
                 await localNotificationService.plugin.zonedSchedule(
-                  notificationID,
-                  L.notificationFollowupTitle,
-                  message,
-                  followupDateTime,
-                  NotificationDetails(
+                  id: notificationID,
+                  title: L.notificationFollowupTitle,
+                  body: message,
+                  scheduledDate: followupDateTime,
+                  notificationDetails: NotificationDetails(
                     iOS: DarwinNotificationDetails(
                       presentBadge: true,
                       presentSound: true,

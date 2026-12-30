@@ -38,4 +38,4 @@ final class FirebaseUserChangesProvider extends $FunctionalProvider<AsyncValue<U
   }
 }
 
-String _$firebaseUserChangesHash() => r'b740f2329621400424046e9b11d791d877c101b7';
+String _$firebaseUserChangesHash() => r'919805d1280114c73cbc23e5ea50e6bf0373744d';

@@ -41,6 +41,9 @@ class HomePage extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final tabIndex = useState(0);
     final ticker = useSingleTickerProvider();
+    // 移行先の material_hooks は material_ui の TabController を返し、flutter/material.dart の TabBar に渡せない
+    // https://pub.dev/packages/material_hooks (0.1.0 の依存は material_ui)
+    // ignore: deprecated_member_use
     final tabController = useTabController(initialLength: HomePageTabType.values.length, vsync: ticker);
     final registerRemotePushNotificationToken = ref.watch(registerRemotePushNotificationTokenProvider);
     tabController.addListener(() {

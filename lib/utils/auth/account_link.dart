@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
@@ -51,7 +53,18 @@ class AppleAccountLink {
 /// 前提として main.dart で `GoogleSignIn.instance.initialize()` が一度呼ばれている必要がある(google_sign_in v7 の仕様)。
 class GoogleAccountLink {
   /// Google サインインを起動してリンクする。リンクした場合は true、ユーザーがキャンセルした場合は false を返す。
+  ///
+  /// GoogleService-Info.plist に CLIENT_ID が無い iOS では [GoogleSignInException] を投げる。
   Future<bool> call() async {
+    // google_sign_in_ios 6.3.7 以降は、設定の不足を Dart のエラーで返さずアプリごと落とす
+    // https://pub.dev/packages/google_sign_in_ios/changelog#637
+    if (defaultTargetPlatform == TargetPlatform.iOS && Firebase.app().options.iosClientId == null) {
+      throw const GoogleSignInException(
+        code: GoogleSignInExceptionCode.clientConfigurationError,
+        description: 'No active configuration. Make sure CLIENT_ID is set in GoogleService-Info.plist.',
+      );
+    }
+
     final GoogleSignInAccount googleUser;
     try {
       googleUser = await GoogleSignIn.instance.authenticate();
