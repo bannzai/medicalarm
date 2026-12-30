@@ -5,8 +5,15 @@
 appId: com.bannzai.medicalarm
 ---
 - runFlow: helpers/allow_notification.yaml
-# タブの accessibility ラベルは「カレンダー\nタブ: 3/4」のため、改行を跨いで前方一致させる
-- tapOn: "(?s)カレンダー.*"
+# タブの accessibility ラベルは「カレンダー\nタブ: 3/4」のため、改行を跨いで前方一致させる。
+# 服薬タブの週のカレンダーの日付にも下の calendar_day_tile の identifier が付いており、タブが切り替わらないまま日付を押せてしまう。
+# 月の見出し (例: 2026年12月) は服薬タブに出ないため、切り替わりの確認に使う (#748)
+- runFlow:
+    file: helpers/tap_until_visible.yaml
+    env:
+      TAP_TEXT: "(?s)カレンダー.*"
+      NEXT_TEXT: "[0-9]+年[0-9]+月"
+      NEXT_TIMEOUT: "15000"
 - takeScreenshot: tmp/maestro/calendar_page
 # 今日の日付タイルをタップする。日付は実行日に依存するため実行時に算出する。
 # 月初の行の前月のグレーアウトの日付と数字が重なる日 (月末寄り) に前月側をタップしないよう、数字の文字列ではなく
