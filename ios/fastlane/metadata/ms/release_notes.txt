@@ -1,7 +1,8 @@
-- Cipta kumpulan bersama keluarga atau penjaga dan urus ubat bersama-sama
-- Lihat semula rekod pengambilan ubat harian dalam kalendar dan tulis diari
-- Daftar jadual ubat sekali gus daripada foto ubat
-- Tetapkan selang minimum antara dos bagi setiap ubat dan dapatkan amaran jika terlalu awal
-- Hantar permintaan ciri daripada skrin Tetapan
-- Membaiki beberapa isu, termasuk pemberitahuan pada masa yang sama yang kadangkala tidak sampai
-- Kemas kini keselamatan
+- Tambah ubat daripada satu butang, kemudian pilih untuk mengisi secara manual atau daripada foto
+- Lihat contoh jadual pengambilan ubat semasa menambah ubat pertama anda
+- Maklumat yang belum diisi kini ditunjukkan berhampiran medan semasa menambah ubat
+- Pengesahan kini diminta sebelum foto dihantar kepada AI luaran untuk menambah ubat
+- Teks lebih gelap dan mudah dibaca, serta tidak lagi terpotong pada saiz teks yang lebih besar
+- Paparan dilaraskan untuk iPhone Duo
+- Membetulkan masalah pelancaran apl atau skrin Pelan Premium boleh tersekat, misalnya semasa luar talian
+- Pembetulan pepijat lain dan kemas kini keselamatan

@@ -1,7 +1,8 @@
-- Crea un grupo con tu familia o cuidadores para gestionar juntos la medicación
-- Revisa los registros diarios de medicación en el calendario y escribe un diario
-- Registra los horarios de medicación de una vez a partir de una foto del medicamento
-- Establece un intervalo mínimo entre tomas para cada medicamento y recibe un aviso si es demasiado pronto
-- Envía sugerencias de funciones desde la pantalla de Ajustes
-- Se corrigieron varios errores, como notificaciones a la misma hora que a veces no llegaban
-- Actualización de seguridad
+- Añade un medicamento desde un solo botón y elige si introducirlo a mano o a partir de una foto
+- Consulta ejemplos de pautas de toma al añadir tu primer medicamento
+- Al añadir un medicamento, los datos que faltan se indican junto al campo
+- Ahora se te pide confirmación antes de enviar una foto a una IA externa para añadir medicamentos
+- El texto es más oscuro y fácil de leer, y ya no se corta con tamaños de letra más grandes
+- Se ha ajustado la visualización para el iPhone Duo
+- Se ha corregido un problema por el que el inicio de la app o la pantalla del plan Premium podían quedarse bloqueados, por ejemplo, sin conexión
+- Otras correcciones de errores y una actualización de seguridad

@@ -1,7 +1,8 @@
-- Crea un grup amb la família o els cuidadors per gestionar junts la medicació
-- Revisa els registres diaris de medicació al calendari i escriu un diari
-- Registra els horaris de medicació de cop a partir d'una foto del medicament
-- Defineix un interval mínim entre preses per a cada medicament i rep un avís si és massa aviat
-- Envia suggeriments de funcions des de la pantalla de Configuració
-- S'han corregit diversos errors, com ara notificacions a la mateixa hora que de vegades no arribaven
-- Actualització de seguretat
+- Afegeix un medicament des d'un sol botó i tria si l'introdueixes manualment o a partir d'una foto
+- Consulta exemples de pautes de presa quan afegeixis el primer medicament
+- En afegir un medicament, la informació que falta s'indica al costat del camp
+- Ara se't demana confirmació abans d'enviar una foto a una IA externa per afegir medicaments
+- El text és més fosc i fàcil de llegir, i ja no es talla amb mides de lletra més grans
+- S'ha ajustat la visualització per a l'iPhone Duo
+- S'ha corregit un problema pel qual l'inici de l'app o la pantalla del pla prèmium es podien quedar bloquejats, per exemple sense connexió
+- Altres correccions d'errors i una actualització de seguretat

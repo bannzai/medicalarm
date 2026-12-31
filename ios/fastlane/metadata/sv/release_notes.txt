@@ -1,7 +1,8 @@
-- Skapa en grupp med familj eller vårdgivare och hantera mediciner tillsammans
-- Se tillbaka på dagliga medicinregistreringar i kalendern och skriv dagbok
-- Registrera medicinscheman på en gång från ett foto av medicinen
-- Ange ett minsta intervall mellan doser för varje medicin och få en varning om det är för tidigt
-- Skicka önskemål om funktioner från skärmen Inställningar
-- Flera fel har åtgärdats, bland annat att notiser vid samma tid ibland inte kom fram
-- Säkerhetsuppdatering
+- Lägg till läkemedel med en enda knapp och välj mellan att skriva in själv eller använda ett foto
+- Se exempel på doseringsscheman när du lägger till ditt första läkemedel
+- Uppgifter som saknas visas nu intill fältet när du lägger till ett läkemedel
+- Du får nu bekräfta innan ett foto skickas till en extern AI för att lägga till läkemedel
+- Texten är mörkare och lättare att läsa och klipps inte längre av vid större textstorlek
+- Visningen har anpassats för iPhone Duo
+- Åtgärdat ett problem där appstarten eller skärmen för premiumplanen kunde fastna, till exempel utan anslutning
+- Andra buggfixar och en säkerhetsuppdatering

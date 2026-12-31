@@ -1,7 +1,8 @@
-- Create a group with family or caregivers and manage medications together
-- Look back on daily medication records in the calendar and keep a diary
-- Register medication schedules at once from a photo of your medicine
-- Set a minimum interval between doses for each medicine and get a warning when it is too soon
-- Send feature requests from the Settings screen
-- Fixed several issues including notifications at the same time sometimes not arriving
-- Security update
+- Add a medicine from a single button, then choose to enter it manually or from a photo
+- See examples of dosing schedules when you add your first medicine
+- Missing information is now pointed out next to the field when adding a medicine
+- You are now asked to confirm before a photo is sent to an external AI to add medicines
+- Text is darker and easier to read, and no longer gets cut off at larger text sizes
+- Adjusted the layout for iPhone Duo
+- Fixed an issue where the app launch or the Premium Plan screen could get stuck, such as when offline
+- Other bug fixes and a security update

@@ -1,7 +1,8 @@
-- Crea un gruppo con familiari o assistenti per gestire insieme i farmaci
-- Rivedi nel calendario le registrazioni giornaliere dei farmaci e tieni un diario
-- Registra in una volta gli orari dei farmaci da una foto del farmaco
-- Imposta per ogni farmaco un intervallo minimo tra le dosi e ricevi un avviso se è troppo presto
-- Invia richieste di funzionalità dalla schermata Impostazioni
-- Corretti diversi problemi, tra cui notifiche alla stessa ora che a volte non arrivavano
-- Aggiornamento di sicurezza
+- Aggiungi un farmaco da un unico pulsante e scegli se inserirlo a mano o da una foto
+- Consulta esempi di orari di assunzione quando aggiungi il primo farmaco
+- Quando aggiungi un farmaco, le informazioni mancanti vengono indicate accanto al campo
+- Ora viene chiesta conferma prima di inviare una foto a un'IA esterna per aggiungere farmaci
+- Il testo è più scuro e leggibile e non viene più tagliato con caratteri più grandi
+- Visualizzazione adattata a iPhone Duo
+- Risolto un problema per cui l'avvio dell'app o la schermata del piano Premium potevano bloccarsi, ad esempio senza connessione
+- Altre correzioni di bug e un aggiornamento di sicurezza

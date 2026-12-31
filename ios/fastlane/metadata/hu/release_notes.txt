@@ -1,7 +1,8 @@
-- Hozzon létre csoportot a családdal vagy a gondozókkal és kezelje együtt a gyógyszereket
-- Tekintse át a napi gyógyszerszedési bejegyzéseket a naptárban, és vezessen naplót
-- Rögzítse egyszerre a gyógyszerszedési beosztást a gyógyszer fényképéből
-- Állítson be minden gyógyszerhez minimális időközt az adagok között, és kapjon figyelmeztetést, ha túl korán van
-- Küldjön funkciókéréseket a Beállítások képernyőről
-- Több hibát javítottunk, például hogy az azonos időpontú értesítések néha nem érkeztek meg
-- Biztonsági frissítés
+- Egyetlen gombbal adhatsz hozzá gyógyszert, majd választhatsz a kézi bevitel és a fotó közül
+- Az első gyógyszer hozzáadásakor példákat láthatsz az adagolási rendre
+- Gyógyszer hozzáadásakor a hiányzó adatok mostantól a mező mellett jelennek meg
+- Mielőtt egy fotót külső MI-nek küldenénk a gyógyszerek hozzáadásához, mostantól megerősítést kérünk
+- A szöveg sötétebb és könnyebben olvasható, és nagyobb betűméretnél sem vágódik le
+- A megjelenítést az iPhone Duo kijelzőjéhez igazítottuk
+- Javítottuk azt a hibát, amely miatt az alkalmazás indítása vagy a Prémium terv képernyője elakadhatott, például kapcsolat nélkül
+- Egyéb hibajavítások és biztonsági frissítés
