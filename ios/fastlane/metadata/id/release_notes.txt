@@ -1,7 +1,8 @@
-- Buat grup bersama keluarga atau pengasuh dan kelola obat bersama-sama
-- Lihat kembali catatan minum obat harian di kalender dan tulis buku harian
-- Daftarkan jadwal obat sekaligus dari foto obat
-- Atur jarak minimum antardosis untuk setiap obat dan dapatkan peringatan jika terlalu cepat
-- Kirim permintaan fitur dari layar Pengaturan
-- Memperbaiki beberapa masalah, termasuk notifikasi pada waktu yang sama yang terkadang tidak muncul
-- Pembaruan keamanan
+- Tambahkan obat dari satu tombol, lalu pilih mengisi secara manual atau dari foto
+- Lihat contoh jadwal minum obat saat menambahkan obat pertama
+- Informasi yang belum diisi kini ditampilkan di dekat kolom saat menambahkan obat
+- Kini ada konfirmasi sebelum foto dikirim ke AI eksternal untuk menambahkan obat
+- Teks lebih gelap dan mudah dibaca, serta tidak lagi terpotong pada ukuran teks yang lebih besar
+- Tampilan disesuaikan untuk iPhone Duo
+- Memperbaiki masalah aplikasi macet saat dibuka atau di layar Rencana Premium, misalnya saat offline
+- Perbaikan bug lainnya dan pembaruan keamanan

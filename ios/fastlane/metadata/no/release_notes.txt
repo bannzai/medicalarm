@@ -1,7 +1,8 @@
-- Opprett en gruppe med familie eller omsorgspersoner og administrer medisinene sammen
-- Se gjennom daglige medisinregistreringer i kalenderen og skriv dagbok
-- Registrer medisinplaner på én gang fra et bilde av medisinen
-- Angi et minsteintervall mellom doser for hver medisin og få en advarsel hvis det er for tidlig
-- Send ønsker om funksjoner fra Innstillinger-skjermen
-- Rettet flere feil, blant annet at varsler på samme tidspunkt noen ganger ikke kom frem
-- Sikkerhetsoppdatering
+- Legg til medisin med én knapp, og velg mellom manuell registrering og bilde
+- Se eksempler på doseringsplaner når du legger til din første medisin
+- Manglende opplysninger vises nå ved siden av feltet når du legger til medisin
+- Du blir nå bedt om å bekrefte før et bilde sendes til en ekstern KI for å legge til medisiner
+- Teksten er mørkere og lettere å lese, og blir ikke lenger kuttet ved større tekststørrelser
+- Visningen er tilpasset iPhone Duo
+- Rettet et problem der oppstart av appen eller skjermen for premiumplanen kunne henge, for eksempel uten nett
+- Andre feilrettinger og en sikkerhetsoppdatering

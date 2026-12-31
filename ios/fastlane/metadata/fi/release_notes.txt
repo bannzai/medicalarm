@@ -1,7 +1,8 @@
-- Luo ryhmä perheen tai hoitajien kanssa ja hallitse lääkitystä yhdessä
-- Katso päivittäiset lääkekirjaukset kalenterista ja kirjoita päiväkirjaa
-- Rekisteröi lääkeaikataulut kerralla lääkkeen valokuvasta
-- Aseta jokaiselle lääkkeelle annosten vähimmäisväli ja saat varoituksen, jos on liian aikaista
-- Lähetä toiveita uusista ominaisuuksista Asetukset-näytöltä
-- Korjattu useita virheitä, mm. samaan aikaan ajoitetut ilmoitukset, jotka eivät joskus tulleet perille
-- Tietoturvapäivitys
+- Lisää lääke yhdellä painikkeella ja valitse, syötätkö sen käsin vai kuvasta
+- Näet esimerkkejä annostusaikatauluista, kun lisäät ensimmäisen lääkkeesi
+- Puuttuvat tiedot näytetään nyt kentän vieressä lääkettä lisättäessä
+- Sinulta pyydetään nyt vahvistus ennen kuin kuva lähetetään ulkoiselle tekoälylle lääkkeiden lisäämistä varten
+- Teksti on tummempaa ja helpompi lukea, eikä se enää katkea suuremmilla tekstikoilla
+- Näkymä on sovitettu iPhone Duolle
+- Korjattu ongelma, jossa sovelluksen käynnistys tai Premium-suunnitelman näyttö saattoi jumiutua esimerkiksi ilman yhteyttä
+- Muita virhekorjauksia ja tietoturvapäivitys

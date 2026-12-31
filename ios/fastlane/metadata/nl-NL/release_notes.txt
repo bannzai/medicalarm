@@ -1,7 +1,8 @@
-- Maak een groep met familie of zorgverleners en beheer samen de medicatie
-- Bekijk de dagelijkse medicatieregistraties in de kalender en houd een dagboek bij
-- Registreer medicatieschema's in één keer vanaf een foto van het medicijn
-- Stel per medicijn een minimale tijd tussen doses in en krijg een waarschuwing als het te vroeg is
-- Stuur functieverzoeken vanuit het scherm Instellingen
-- Diverse problemen opgelost, waaronder meldingen op hetzelfde tijdstip die soms niet aankwamen
-- Beveiligingsupdate
+- Voeg een medicijn toe met één knop en kies tussen handmatig invoeren en een foto
+- Bekijk voorbeelden van innameschema's wanneer je je eerste medicijn toevoegt
+- Ontbrekende gegevens worden nu bij het veld aangegeven wanneer je een medicijn toevoegt
+- Er wordt nu om bevestiging gevraagd voordat een foto naar een externe AI wordt gestuurd om medicijnen toe te voegen
+- Tekst is donkerder en beter leesbaar en wordt niet meer afgekapt bij grotere tekst
+- Weergave aangepast voor de iPhone Duo
+- Probleem opgelost waarbij het starten van de app of het scherm van het Premiumplan kon vastlopen, bijvoorbeeld zonder verbinding
+- Andere bugfixes en een beveiligingsupdate

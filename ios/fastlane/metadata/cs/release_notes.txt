@@ -1,7 +1,8 @@
-- Vytvořte skupinu s rodinou nebo pečovateli a spravujte léky společně
-- Prohlížejte denní záznamy o užívání léků v kalendáři a pište si deník
-- Zaregistrujte rozpis léků najednou z fotografie léku
-- Nastavte pro každý lék minimální odstup mezi dávkami a dostaňte upozornění, když je příliš brzy
-- Posílejte návrhy funkcí z obrazovky Nastavení
-- Opraveno několik chyb, mimo jiné občas nedoručená oznámení ve stejný čas
-- Bezpečnostní aktualizace
+- Lék přidáte jedním tlačítkem a zvolíte ruční zadání nebo přidání z fotky
+- Při přidání prvního léku se zobrazí příklady rozvrhů užívání
+- Chybějící údaje se při přidávání léku zobrazují přímo u daného pole
+- Před odesláním fotky externí AI za účelem přidání léků se nyní zobrazí potvrzení
+- Text je tmavší a čitelnější a při větší velikosti písma se už neořezává
+- Zobrazení bylo přizpůsobeno pro iPhone Duo
+- Opraven problém, kdy se spuštění aplikace nebo obrazovka prémiového plánu mohly zaseknout, například bez připojení
+- Další opravy chyb a bezpečnostní aktualizace

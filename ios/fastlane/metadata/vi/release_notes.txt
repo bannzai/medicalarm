@@ -1,7 +1,8 @@
-- Tạo nhóm với gia đình hoặc người chăm sóc để cùng quản lý việc dùng thuốc
-- Xem lại nhật ký dùng thuốc hằng ngày trên lịch và viết nhật ký
-- Đăng ký lịch dùng thuốc cùng lúc từ ảnh chụp thuốc
-- Đặt khoảng cách tối thiểu giữa các liều cho từng loại thuốc và nhận cảnh báo khi còn quá sớm
-- Gửi đề xuất tính năng từ màn hình Cài đặt
-- Đã sửa một số lỗi, bao gồm thông báo cùng giờ đôi khi không đến
-- Cập nhật bảo mật
+- Thêm thuốc từ một nút duy nhất, rồi chọn nhập thủ công hoặc thêm từ ảnh
+- Xem ví dụ về lịch uống thuốc khi thêm loại thuốc đầu tiên
+- Thông tin còn thiếu nay được hiển thị cạnh ô nhập khi thêm thuốc
+- Nay có bước xác nhận trước khi gửi ảnh đến AI bên ngoài để thêm thuốc
+- Chữ đậm màu hơn, dễ đọc hơn và không còn bị cắt khi dùng cỡ chữ lớn
+- Điều chỉnh hiển thị cho iPhone Duo
+- Khắc phục lỗi ứng dụng bị treo khi khởi động hoặc ở màn hình Gói cao cấp, chẳng hạn khi không có mạng
+- Sửa các lỗi khác và cập nhật bảo mật

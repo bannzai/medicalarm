@@ -1,7 +1,8 @@
-- Creați un grup cu familia sau îngrijitorii și gestionați împreună medicamentele
-- Revedeți în calendar înregistrările zilnice ale medicației și țineți un jurnal
-- Înregistrați dintr-odată programul medicației dintr-o fotografie a medicamentului
-- Setați un interval minim între doze pentru fiecare medicament și primiți un avertisment când este prea devreme
-- Trimiteți solicitări de funcții din ecranul Setări
-- Am remediat mai multe probleme, inclusiv notificări la aceeași oră care uneori nu soseau
-- Actualizare de securitate
+- Adaugă un medicament de la un singur buton și alege între introducerea manuală și o fotografie
+- Vezi exemple de programe de administrare când adaugi primul medicament
+- La adăugarea unui medicament, informațiile lipsă sunt indicate acum lângă câmp
+- Acum ți se cere confirmarea înainte ca o fotografie să fie trimisă unei inteligențe artificiale externe pentru adăugarea medicamentelor
+- Textul este mai închis la culoare și mai ușor de citit și nu mai este tăiat la dimensiuni mai mari
+- Afișarea a fost ajustată pentru iPhone Duo
+- S-a remediat o problemă prin care pornirea aplicației sau ecranul planului Premium se putea bloca, de exemplu fără conexiune
+- Alte remedieri de erori și o actualizare de securitate

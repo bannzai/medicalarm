@@ -1,7 +1,8 @@
-- Stvorite grupu s obitelji ili njegovateljima i zajedno upravljajte lijekovima
-- Pregledajte dnevne zapise o uzimanju lijekova u kalendaru i vodite dnevnik
-- Registrirajte raspored lijekova odjednom s fotografije lijeka
-- Postavite najmanji razmak između doza za svaki lijek i dobijte upozorenje kad je prerano
-- Šaljite prijedloge značajki sa zaslona Postavke
-- Ispravljeno je nekoliko pogrešaka, među ostalim obavijesti u isto vrijeme koje ponekad nisu stizale
-- Sigurnosno ažuriranje
+- Dodajte lijek jednim gumbom i odaberite ručni unos ili dodavanje iz fotografije
+- Pri dodavanju prvog lijeka prikazuju se primjeri rasporeda uzimanja
+- Podaci koji nedostaju sada se prikazuju uz polje pri dodavanju lijeka
+- Prije slanja fotografije vanjskoj umjetnoj inteligenciji radi dodavanja lijekova sada se traži potvrda
+- Tekst je tamniji i čitljiviji te se više ne reže pri većoj veličini slova
+- Prikaz je prilagođen za iPhone Duo
+- Ispravljen je problem zbog kojeg su se pokretanje aplikacije ili zaslon premium plana mogli zaglaviti, primjerice bez veze
+- Ostali ispravci pogrešaka i sigurnosno ažuriranje
