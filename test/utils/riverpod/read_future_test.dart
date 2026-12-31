@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:medicalarm/utils/riverpod/read_future.dart';
+import 'package:riverpod/misc.dart';
 import 'package:riverpod/riverpod.dart';
 
 // 値が非同期に届く autoDispose の StreamProvider。Firestore の snapshots() を読む provider と同じ形
@@ -18,7 +19,7 @@ void main() {
       addTearDown(container.dispose);
       final ref = container.read(_refProvider);
 
-      await expectLater(ref.read(_delayedValueProvider.future), throwsA(isA<StateError>()));
+      await expectLater(ref.read(_delayedValueProvider.future), throwsA(isA<ProviderDisposedException>()));
     });
 
     test('値が届くまで購読して読むと値を返す', () async {

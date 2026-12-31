@@ -1,5 +1,13 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- 端末の再起動の後に、flutter_local_notifications が予約済みの通知を登録し直すために要る -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- 服薬の通知を登録した時刻ちょうどに鳴らすために要る。USE_EXACT_ALARM は API 33 からのため、API 31・32 は SCHEDULE_EXACT_ALARM を使う
+         (https://developer.android.com/about/versions/14/changes/schedule-exact-alarms) -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32"/>
     <application
+        android:usesCleartextTraffic="${usesCleartextTraffic}"
         android:label="medicalarm"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
@@ -30,6 +38,26 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- Android では広告を出さず、AdMob のアプリ ID を持たない。この provider はアプリ ID が無いと起動時に例外を投げるため取り除く (#716) -->
+        <provider
+            android:name="com.google.android.gms.ads.MobileAdsInitProvider"
+            android:authorities="${applicationId}.mobileadsinitprovider"
+            tools:node="remove"/>
+        <!-- flutter_local_notifications が予約した通知を表示する receiver と、端末の再起動・アプリの更新の後に予約し直す receiver
+             (同 plugin の README「AndroidManifest.xml setup」) -->
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"
+            android:exported="false"/>
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+            </intent-filter>
+        </receiver>
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

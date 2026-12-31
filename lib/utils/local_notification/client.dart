@@ -36,6 +36,19 @@ const followupNotificationIdentifierOffset = 2000000000;
 /// 既存の服薬通知（10 億以上）と重ならない仮設定専用の ID。
 const onboardingMedicationPlanNotificationIDs = [900000001, 900000002, 900000003];
 
+/// 服薬のリマインダーとフォローアップの Android での出し方。
+/// importance は iOS の presentBanner と同じく画面の上に出す high にする (チャンネルの importance は、作成後にアプリから上げられない:
+/// https://developer.android.com/develop/ui/views/notifications/channels#importance )。
+/// [body] は薬ごとに 1 行あり、Android の既定の形では 1 行に切り詰められるため BigText にする
+/// (https://developer.android.com/develop/ui/views/notifications/expanded#large-style )。
+AndroidNotificationDetails reminderAndroidNotificationDetails({required String body}) => AndroidNotificationDetails(
+      'medication_reminder',
+      L.notificationTitle,
+      importance: Importance.high,
+      priority: Priority.high,
+      styleInformation: BigTextStyleInformation(body),
+    );
+
 // NOTE: It can not be use Future.wait(processes) when register notification.
 class LocalNotificationService {
   final plugin = FlutterLocalNotificationsPlugin();
@@ -61,11 +74,13 @@ class LocalNotificationService {
     for (final (index, schedule) in plan.schedules.indexed) {
       final scheduledDate = tz.TZDateTime(tz.local, now.year, now.month, now.day, schedule.hour, schedule.minute);
       await plugin.zonedSchedule(
-        onboardingMedicationPlanNotificationIDs[index],
-        L.addMedicine,
-        L.onboardingMedicationPlanNotificationBody,
-        scheduledDate.isAfter(now) ? scheduledDate : tz.TZDateTime(tz.local, now.year, now.month, now.day + 1, schedule.hour, schedule.minute),
-        const NotificationDetails(
+        id: onboardingMedicationPlanNotificationIDs[index],
+        title: L.addMedicine,
+        body: L.onboardingMedicationPlanNotificationBody,
+        scheduledDate: scheduledDate.isAfter(now)
+            ? scheduledDate
+            : tz.TZDateTime(tz.local, now.year, now.month, now.day + 1, schedule.hour, schedule.minute),
+        notificationDetails: const NotificationDetails(
           iOS: DarwinNotificationDetails(
             presentAlert: false,
             presentBanner: true,
@@ -90,7 +105,9 @@ class LocalNotificationService {
   Future<void> initialize() async {
     // NOTE: iOSではやっていることが、UNUserNotificationCenter.current().requestAuthorization(options: options)である。なので何度読んでも良い
     await plugin.initialize(
-      const InitializationSettings(
+      settings: const InitializationSettings(
+        // 通知専用の画像を用意していないため、アプリのアイコンを使う
+        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
         iOS: DarwinInitializationSettings(
           // Alertはdeprecatedなので、banner,listをtrueにしておけばよい。
           // https://developer.apple.com/documentation/usernotifications/unnotificationpresentationoptions/unnotificationpresentationoptionalert
@@ -130,24 +147,32 @@ class LocalNotificationService {
   // iOSでは 以下の二つを実行しているだけなので今のところエラーは発生しない
   // center.removePendingNotificationRequests(withIdentifiers: ids), center.removeDeliveredNotifications(withIdentifiers: ids)
   Future<void> cancelNotification({required int localNotificationID}) async {
-    await plugin.cancel(localNotificationID);
+    await plugin.cancel(id: localNotificationID);
   }
+
+  /// 服薬のリマインダーとフォローアップを Android でどの正確さで予約するかを返す。
+  /// Android 12・12L では利用者が「アラームとリマインダー」の許可を取り消せ、その状態で正確な予約をすると plugin が例外を投げて
+  /// 通知が 1 件も登録されないため、許可が無い時は時刻がずれうる予約を返す。iOS では予約に使われない。
+  Future<AndroidScheduleMode> reminderAndroidScheduleMode() async =>
+      await plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.canScheduleExactNotifications() == false
+          ? AndroidScheduleMode.inexactAllowWhileIdle
+          : AndroidScheduleMode.exactAllowWhileIdle;
 
   Future<void> test() async {
     await plugin.zonedSchedule(
-      Random().nextInt(1000000),
-      'test title',
-      'test body',
-      tz.TZDateTime.from(now().add(const Duration(minutes: 1)), tz.local),
-      const NotificationDetails(
-        iOS: DarwinNotificationDetails(
+      id: Random().nextInt(1000000),
+      title: 'test title',
+      body: 'test body',
+      scheduledDate: tz.TZDateTime.from(now().add(const Duration(minutes: 1)), tz.local),
+      notificationDetails: NotificationDetails(
+        iOS: const DarwinNotificationDetails(
           presentBadge: true,
           presentSound: true,
           interruptionLevel: InterruptionLevel.timeSensitive,
         ),
-        android: AndroidNotificationDetails('', ''),
+        android: reminderAndroidNotificationDetails(body: 'test body'),
       ),
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      androidScheduleMode: await reminderAndroidScheduleMode(),
     );
   }
 
@@ -270,6 +295,7 @@ class RegisterReminderLocalNotification {
       return;
     }
 
+    final androidScheduleMode = await localNotificationService.reminderAndroidScheduleMode();
     final List<Future<void>> futures = [];
     final tzNow = tz.TZDateTime.now(tz.local);
 
@@ -373,11 +399,11 @@ class RegisterReminderLocalNotification {
               try {
                 // Local Notificationを登録
                 await localNotificationService.plugin.zonedSchedule(
-                  notificationID,
-                  L.notificationTitle,
-                  message,
-                  reminderDateTime,
-                  NotificationDetails(
+                  id: notificationID,
+                  title: L.notificationTitle,
+                  body: message,
+                  scheduledDate: reminderDateTime,
+                  notificationDetails: NotificationDetails(
                     iOS: DarwinNotificationDetails(
                       presentBadge: true,
                       presentSound: true,
@@ -390,9 +416,9 @@ class RegisterReminderLocalNotification {
                       criticalSoundVolume: useCriticalAlert ? largestCriticalAlertVolume : null,
                       badgeNumber: badgeNumber,
                     ),
-                    android: const AndroidNotificationDetails('', ''),
+                    android: reminderAndroidNotificationDetails(body: message),
                   ),
-                  androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+                  androidScheduleMode: androidScheduleMode,
                 );
 
                 // AlarmKitが有効な場合は並行してAlarmKitアラームも登録
@@ -465,11 +491,11 @@ class RegisterReminderLocalNotification {
               try {
                 // Local Notificationを登録
                 await localNotificationService.plugin.zonedSchedule(
-                  notificationID,
-                  L.notificationFollowupTitle,
-                  message,
-                  followupDateTime,
-                  NotificationDetails(
+                  id: notificationID,
+                  title: L.notificationFollowupTitle,
+                  body: message,
+                  scheduledDate: followupDateTime,
+                  notificationDetails: NotificationDetails(
                     iOS: DarwinNotificationDetails(
                       presentBadge: true,
                       presentSound: true,
@@ -482,9 +508,9 @@ class RegisterReminderLocalNotification {
                       criticalSoundVolume: useCriticalAlert ? largestCriticalAlertVolume : null,
                       badgeNumber: badgeNumber,
                     ),
-                    android: AndroidNotificationDetails('', ''),
+                    android: reminderAndroidNotificationDetails(body: message),
                   ),
-                  androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+                  androidScheduleMode: androidScheduleMode,
                 );
 
                 // AlarmKitが有効な場合は並行してAlarmKitアラームも登録

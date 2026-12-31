@@ -45,13 +45,20 @@ appId: com.bannzai.medicalarm
     file: take_ui_review_screenshot.yaml
     env:
       SCREEN_ID: "onboarding_plan_result"
-# 既存のプレミアム紹介シート。待ちの 10000ms は変更前にシートを待っていた値
+# 既存のプレミアム紹介シート。課金の情報が PremiumIntroductionSheet.loadingTimeout (10 秒) の間に届かないと、シートの中に再試行の画面が出る (#729)。
+# 待ちの 20000ms は、その 10 秒の時間切れの後に再試行の画面が見えるまで 10 秒の余裕を残す長さ
 - runFlow:
     file: tap_until_visible.yaml
     env:
       TAP_TEXT: "プランを始める"
+      NEXT_TEXT: "プレミアムプラン|再試行"
+      NEXT_TIMEOUT: "20000"
+- runFlow:
+    file: press_retry_until_visible.yaml
+    env:
       NEXT_TEXT: "プレミアムプラン"
-      NEXT_TIMEOUT: "10000"
+      NEXT_TIMEOUT: "20000"
+- assertVisible: "プレミアムプラン"
 - runFlow:
     file: take_ui_review_screenshot.yaml
     env:

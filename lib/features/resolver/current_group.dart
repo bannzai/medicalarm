@@ -41,6 +41,7 @@ class CurrentGroupResolver extends HookConsumerWidget {
     final defaultGroupID = appUser?.defaultGroupID;
     final migrated = appUser?.groupMigratedDateTime != null;
     final currentGroupIDNotifier = ref.watch(currentGroupIDProvider.notifier);
+    final pendingJoinedGroupID = ref.watch(pendingJoinedGroupIDProvider);
     final soloGroupPrepare = ref.watch(soloGroupPrepareProvider);
     final serverAppUserFetch = ref.watch(serverAppUserFetchProvider);
     final isCreatingFallbackGroup = useState(false);
@@ -89,6 +90,27 @@ class CurrentGroupResolver extends HookConsumerWidget {
       return null;
     }, [currentGroupID, defaultGroupID]);
 
+    // 参加先が所属グループの一覧に届いたら待つのをやめる。以後に一覧から消えた時は、メンバーから外されたものとして下の付け替えの対象になる。
+    void stopWaitingIfJoinedGroupArrived() {
+      if (ref.read(userGroupsProvider).value?.any((group) => group.id == ref.read(pendingJoinedGroupIDProvider)) ?? false) {
+        ref.read(pendingJoinedGroupIDProvider.notifier).reset();
+      }
+    }
+
+    // グループ一覧などの画面がホームを覆っている間、ref.watch の購読は riverpod が一時停止し、途中で届いた一覧は build に渡らない。
+    // その間に参加先が届いてから外されることがあるため、一時停止しない ref.listen で見る。一覧は参加の完了より先に届くこともあるので、両方の変化で確かめる。
+    ref.listen(userGroupsProvider, (previous, next) => stopWaitingIfJoinedGroupArrived());
+    ref.listen(pendingJoinedGroupIDProvider, (previous, next) => stopWaitingIfJoinedGroupArrived());
+    // 参加先が一覧に一度も届かないまま外された時も待つのをやめる。既定のグループは、参加した時に参加先になり、外された時に removeGroupMember が別のグループへ書き換える。
+    ref.listen(appUserProvider, (previous, next) {
+      final previousDefaultGroupID = previous?.value?.defaultGroupID;
+      if (previousDefaultGroupID != null &&
+          previousDefaultGroupID == ref.read(pendingJoinedGroupIDProvider) &&
+          previousDefaultGroupID != next.value?.defaultGroupID) {
+        ref.read(pendingJoinedGroupIDProvider.notifier).reset();
+      }
+    });
+
     // メンバー削除等で currentGroupID が所属グループから消えた場合、そのグループの provider は
     // permission-denied のまま復帰しない。userGroups がロード済みで currentGroupID が
     // 所属グループに存在しなければ、有効なグループ(defaultGroupID→先頭→null)へ付け替える。
@@ -96,6 +118,10 @@ class CurrentGroupResolver extends HookConsumerWidget {
       final groups = userGroups.value;
       // ロード前(AsyncLoading)は判定材料が無いため何もしない(誤リセット防止)。
       if (groups == null || currentGroupID == null || groups.any((group) => group.id == currentGroupID)) {
+        return null;
+      }
+      // 招待コードで参加した直後は、所属グループの一覧に参加先がまだ届いていないだけで、外されたわけではない (#731)。
+      if (currentGroupID == pendingJoinedGroupID) {
         return null;
       }
       final fallbackGroupID = fallbackCurrentGroupID(groups: groups, defaultGroupID: defaultGroupID);
@@ -107,7 +133,7 @@ class CurrentGroupResolver extends HookConsumerWidget {
         }
       });
       return null;
-    }, [currentGroupID, userGroups, defaultGroupID]);
+    }, [currentGroupID, userGroups, defaultGroupID, pendingJoinedGroupID]);
 
     final error = fallbackGroupCreationError.value;
     if (currentGroupID == null && defaultGroupID == null && !isCreatingFallbackGroup.value && error != null) {

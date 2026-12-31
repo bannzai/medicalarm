@@ -5,9 +5,21 @@ plugins {
     id "dev.flutter.flutter-gradle-plugin"
 }
 
+// Flutter は --dart-define を base64 にし、カンマ区切りで dart-defines プロパティに渡す
+def usesFirebaseEmulator = (project.findProperty("dart-defines") ?: "")
+    .split(",")
+    .any { new String(it.decodeBase64(), "UTF-8") == "USE_FIREBASE_EMULATOR=true" }
+
+// Firebase Emulator に接続するビルドは Dart 側の demo プロジェクトの設定で初期化し、google-services.json を使わない。
+// それ以外のビルドは、google-services.json が無ければこの plugin がビルドを失敗させる
+if (!usesFirebaseEmulator) {
+    apply plugin: "com.google.gms.google-services"
+}
+
 android {
-    namespace = "com.bannzai.medicalarm.medicalarm"
-    compileSdk = flutter.compileSdkVersion
+    namespace = "com.bannzai.medicalarm"
+    // flutter_local_notifications 23 が 37 以上を要求する (README の Gradle setup)。Flutter 3.47 の flutter.compileSdkVersion は 36
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -22,14 +34,15 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.bannzai.medicalarm.medicalarm"
+        applicationId = "com.bannzai.medicalarm"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // Firebase Emulator の Auth は http で待ち受ける。Android は既定で http を止めるため、Emulator に接続するビルドだけで許す
+        manifestPlaceholders["usesCleartextTraffic"] = usesFirebaseEmulator.toString()
     }
 
     buildTypes {

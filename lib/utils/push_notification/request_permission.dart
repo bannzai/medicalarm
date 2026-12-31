@@ -30,6 +30,9 @@ Future<void> requestNotificationPermissions(RegisterRemotePushNotificationToken 
     registerRemotePushNotificationToken(fcmToken: 'debug_mode', apnsToken: apnsToken);
   } else {
     // 本番モードではFCMトークンを取得する
+    // 移行先の register() が返すのは FCM トークンではなく Firebase Installation ID で、Functions は fcmTokens の FCM トークンへ送信する
+    // https://pub.dev/documentation/firebase_messaging/17.2.0/firebase_messaging/FirebaseMessaging/register.html
+    // ignore: deprecated_member_use
     final fcmToken = await FirebaseMessaging.instance.getToken();
     registerRemotePushNotificationToken(fcmToken: fcmToken, apnsToken: apnsToken);
   }
