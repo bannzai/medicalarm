@@ -1862,6 +1862,22 @@ void main() {
       expect(inAppReview.requestReviewCallCount, 0);
     }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
+    testWidgets('アプリが前面でない時にチェックし、判定を待つ間に前面に戻っても求めない', (tester) async {
+      final pendingMedicationHistories = Completer<List<MedicationHistory>>();
+      final medicationHistories = await recentMedicationHistoriesFetch.call(recordedSinceDateTime: now());
+      when(recentMedicationHistoriesFetch.call(recordedSinceDateTime: anyNamed('recordedSinceDateTime')))
+          .thenAnswer((_) => pendingMedicationHistories.future);
+      await pumpScheduleRow(tester, scheduleRow: buildUncheckedScheduleRow(), inAppReview: inAppReview);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      pendingMedicationHistories.complete(medicationHistories);
+      await tester.pumpAndSettle();
+
+      expect(inAppReview.requestReviewCallCount, 0);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
     testWidgets('タブの中の行で服薬を記録すると求める', (tester) async {
       final tabController = TabController(length: 2, vsync: tester);
       addTearDown(tabController.dispose);

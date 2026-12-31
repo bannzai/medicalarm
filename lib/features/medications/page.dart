@@ -297,13 +297,9 @@ class MedicineTileScheduleRow extends HookConsumerWidget {
     // チェックボックスの操作(チェック・アンチェック)の世代。操作のたびに進める。
     // 待機明けの古い間隔チェック(takeWithIntervalCheck)の継続が最新の操作を追い越して記録しないよう、待機の前に取った世代と照合する (#81)
     final checkboxOperationGeneration = useRef(0);
-    // アプリが最後に前面から外れた時刻。チェックした後に一度でも前面から外れたら、戻った後に評価を頼まないように照合する (#723)
-    final appLeftForegroundDateTime = useRef<DateTime?>(null);
-    useOnAppLifecycleStateChange((previous, current) {
-      if (current != AppLifecycleState.resumed) {
-        appLeftForegroundDateTime.value = DateTime.now();
-      }
-    });
+    // アプリが前面から外れた・前面に戻った最後の時刻。チェックした時から前面にあり続けた時だけ評価を頼むように照合する (#723)
+    final appLifecycleStateChangedDateTime = useRef<DateTime?>(null);
+    useOnAppLifecycleStateChange((previous, current) => appLifecycleStateChangedDateTime.value = DateTime.now());
     // 最後に始めた取消の結果。取消の書き込みの完了で、取消対象の take が有効な記録として残ったら false、残らなかったら true で完了する。
     // 取消の書き込み中のチェックし直しは結果を待ってから受け付ける。取消が失敗すると元の take が有効なまま残るため、
     // 待たずに新しい take を追記すると記録が重複する (#443)。ローカルの snapshot は書き込みの Future より先に届くため
@@ -492,7 +488,7 @@ class MedicineTileScheduleRow extends HookConsumerWidget {
                   // ホームのタブを切り替えると、TabBarView の横スクロールが終わるまでこの行は破棄されない
                   !(Scrollable.maybeOf(context, axis: Axis.horizontal)?.position.isScrollingNotifier.value ?? false) &&
                   // 取消や服用間隔の取得を待ってから記録する時があるため、記録の開始ではなくチェックした時刻から見る
-                  (appLeftForegroundDateTime.value?.isBefore(checkedDateTime) ?? true) &&
+                  (appLifecycleStateChangedDateTime.value?.isBefore(checkedDateTime) ?? true) &&
                   WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed,
             ),
           );
