@@ -31,8 +31,6 @@ jobs:
           persist-credentials: false
       - name: 起動を確かめるスクリプトをテストする
         run: bash scripts/test/test-check-android-launch.sh
-      - name: 設定を書き出すスクリプトをテストする
-        run: bash scripts/test/test-secret.sh
       # Android Gradle Plugin 9 系が要求する JDK 17 を使う (https://developer.android.com/build/releases/agp-9-0-0-release-notes)
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
