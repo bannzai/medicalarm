@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:medicalarm/components/calendar/const.dart';
@@ -10,6 +11,7 @@ import 'package:medicalarm/entity/medication_history.dart';
 import 'package:medicalarm/features/calendar/components/day_detail_sheet.dart';
 import 'package:medicalarm/features/calendar/page.dart';
 import 'package:medicalarm/features/localization/l.dart';
+import 'package:medicalarm/features/medications_histories/page.dart';
 import 'package:medicalarm/l10n/app_localizations.dart';
 import 'package:medicalarm/main.dart';
 import 'package:medicalarm/provider/diary.dart';
@@ -221,10 +223,16 @@ void main() {
             moreOrLessEquals(tester.getRect(find.text(L.diary)).left, epsilon: 0.01),
           );
           expect(_editButtonFinder, findsNothing);
-          expect(
-            find.text(locale == 'ja' ? 'この日の服薬の記録はありません' : 'There are no medication records for this day'),
-            findsOneWidget,
-          );
+          final emptyText = find.text(locale == 'ja' ? 'この日の服薬の記録はありません' : 'There are no medication records for this day');
+          expect(emptyText, findsOneWidget);
+          final emptyRect = tester.getRect(find.byType(MedicationHistoryEmpty));
+          // 読み込み中の表示と同じ高さ 120 を空け、文がそれに入らない時だけ伸びる。日本語の文は倍率 3.0 でも 2 行で、120 に入る
+          expect(emptyRect.height, locale == 'en' && textScaleFactor == 3 ? greaterThan(120) : 120);
+          // 高さを制限されて切れた文は描画の例外を出さないため、折り返した全部の行の高さと比べる
+          final emptyParagraph = tester.renderObject<RenderParagraph>(emptyText);
+          expect(emptyParagraph.size.height, greaterThanOrEqualTo(emptyParagraph.getMaxIntrinsicHeight(emptyParagraph.constraints.maxWidth) - 0.01));
+          expect(tester.getRect(emptyText).top, greaterThanOrEqualTo(emptyRect.top));
+          expect(tester.getRect(emptyText).bottom, lessThanOrEqualTo(emptyRect.bottom));
         });
 
         testWidgets('$locale・文字の倍率 $textScaleFactor: 日記がある日は、中身の右端が画面の右端から 16 の「編集」のボタンが出る', (tester) async {
