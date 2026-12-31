@@ -34,7 +34,7 @@ Future<void> showInvitationCodeDialog(
             ),
             const SizedBox(height: 16),
             Text(
-              L.invitationCodeExpiresAt(DateFormat('yyyy/MM/dd HH:mm').format(expiresDateTime)),
+              L.invitationCodeExpiresAt(DateFormat('yyyy/MM/dd HH:mm').format(expiresDateTime.toLocal())),
               style: const TextStyle(fontSize: 12, color: TextColor.gray),
             ),
           ],
