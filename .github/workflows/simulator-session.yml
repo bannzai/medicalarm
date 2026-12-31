@@ -80,7 +80,8 @@ jobs:
             build/ios
             .dart_tool
             ~/Library/Developer/Xcode/DerivedData
-          key-prefix: medicalarm-flutter-debug
+          # ライブラリの版が違う成果物の上にビルドすると、その成果物を復元した次のビルドが失敗することがあるため、版が変わったら最初からビルドする (#753)
+          key-prefix: medicalarm-flutter-debug-${{ hashFiles('pubspec.lock') }}
       - run: flutter pub get
       - run: flutter build ios --simulator --debug
       - name: ビルドキャッシュを保存
