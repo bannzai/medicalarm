@@ -1,6 +1,6 @@
 .PHONY: secret
 secret:
-	@echo $(FILE_FIREBASE_IOS) | base64 -D > ios/Firebase/GoogleService-Info.plist
+	@echo $(FILE_FIREBASE_IOS) | base64 --decode > ios/Firebase/GoogleService-Info.plist
 	./scripts/secret.sh
 
 
