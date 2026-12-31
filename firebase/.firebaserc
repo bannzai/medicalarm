@@ -1,5 +1,6 @@
 {
   "projects": {
-    "default": "medicalarm-prod"
+    "prod": "medicalarm-prod",
+    "dev": "medicalarm-dev"
   }
 }

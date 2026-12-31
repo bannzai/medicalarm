@@ -7,9 +7,7 @@ import 'package:medicalarm/features/resolver/database.dart';
 import 'package:medicalarm/provider/app_user.dart';
 import 'package:medicalarm/provider/remote_config_parameter.dart';
 import 'package:medicalarm/provider/start_promotion.dart';
-import 'package:medicalarm/secret/secret.dart';
 import 'package:medicalarm/utils/purchase/purchase.dart';
-import 'package:purchases_flutter/purchases_flutter.dart';
 
 class PromotionStartResolver extends HookConsumerWidget {
   final AppUser appUser;
@@ -41,7 +39,7 @@ class PromotionStartResolver extends HookConsumerWidget {
           await ref.read(startPromotionProvider).call(promotionDayCount: remoteConfigParameter.promotionDayCount);
           // サーバーからcustomerInfoを再取得して、promotionの状態を反映させる。しかし、FlutterのRevenueCatのSDKでlistenerを設定し直しても(ref.invalidate)、内部のキャッシュが返ってくる
           // なので、configureを呼び出して、キャッシュを更新する。エラーは無視する
-          await Purchases.configure(PurchasesConfiguration(Secret.revenueCatPublicAPIKey)..appUserID = appUserID);
+          await reconfigurePurchase(appUserID: appUserID, isSDKEnabled: isPurchaseSDKEnabled);
           ref.invalidate(customerInfoProvider);
 
           promotionStartPageIsPresented.value = false;

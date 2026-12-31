@@ -34,6 +34,10 @@ xcrun simctl addmedia <UDID> scripts/e2e/fixtures/*.png
 bash scripts/e2e/generate_medicines_from_image.sh
 ```
 
+このスクリプトは `ios/Firebase/GoogleService-Info.plist` の API キーで匿名認証し、既定では本番 (`medicalarm-prod`) の Functions を呼ぶ。本番の plist で `make secret` した状態で実行する。dev の plist (手元の動作確認用。ルートの `QA.md`「起動方法」) のままでは、認証先 (dev) と接続先 (本番) が食い違って失敗する。`PROJECT_ID=medicalarm-dev` を付けて接続先を dev に揃えても、dev の Functions には OpenAI の本物のキーが無いため抽出は成功しない。本番に対して実行するたびに、新しい匿名ユーザーが 1 人でき、Functions がプレミアムの判定で RevenueCat に問い合わせるため、ダッシュボードの新規顧客数が 1 件増える (#597)。
+
+スクリプトが終わったら (失敗した時も)、dev の plist で `make secret` を実行し直して `ios/Firebase/GoogleService-Info.plist` を dev に戻す (手順はルートの `QA.md`「起動方法」)。本番の plist を残したまま Simulator のビルドを起動すると、その起動が本番につながり、グループの作成のたびに新規顧客数が増える。
+
 抽出結果は AI の出力のため毎回完全一致するとは限らない。薬名の表記ゆれ（規格の有無等）は許容し、薬の件数・服用時刻・服用量が期待結果と一致することを見る。
 
 ---

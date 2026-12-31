@@ -66,7 +66,7 @@ void main() async {
     await (
       // Android では広告を出さず、AdMob のアプリ ID を持たない (#716)
       Platform.isIOS ? _bootStep('MobileAds.initialize', MobileAds.instance.initialize()) : Future<void>.value(),
-      // emulator 接続時は本番プロジェクト(GoogleService-Info.plist)に触れないよう demo プロジェクト ID で初期化する。
+      // emulator 接続時は GoogleService-Info.plist のプロジェクトに触れないよう demo プロジェクト ID で初期化する。
       // demo-* プレフィックスは Firebase Emulator の完全オフラインモードで、非エミュレート API への到達を Emulator 側が遮断する。
       _bootStep(
         'Firebase.initializeApp',
@@ -91,7 +91,7 @@ void main() async {
     }
 
     // ローカルの Firebase Emulator に接続する開発用ゲート。
-    // `--dart-define=USE_FIREBASE_EMULATOR=true` を付けたビルドのみ有効で、デフォルト(未指定)では本番に接続する。
+    // `--dart-define=USE_FIREBASE_EMULATOR=true` を付けたビルドのみ有効で、デフォルト(未指定)では ios/Firebase/GoogleService-Info.plist のプロジェクトに接続する。
     // Cloud Functions は instanceFor(region:) が (app, region) 単位でインスタンスをキャッシュするため、
     // ここで接続したインスタンスは utils/functions/firebase_functions.dart のグローバル functions と同一で、そちらにも効く。
     if (const bool.fromEnvironment('USE_FIREBASE_EMULATOR')) {
@@ -155,7 +155,8 @@ void main() async {
         // emulator 環境では RevenueCat の実キー(lib/secret/secret.dart)が無くても動かせるよう、
         // customerInfo に無課金状態の fake を流す。実キー無しだと customerInfo が永遠に emit されず
         // MedicationsPage(groupAsyncValues2 で customerInfo を待つ)が表示できないため。
-        if (const bool.fromEnvironment('USE_FIREBASE_EMULATOR'))
+        // RevenueCat の SDK を使わないビルド (debug。#597) も SDK から customerInfo が届かないため、同じ fake を流す。
+        if (!isPurchaseSDKEnabled || const bool.fromEnvironment('USE_FIREBASE_EMULATOR'))
           customerInfoProvider.overrideWith(
             (ref) => Stream.value(CustomerInfo.fromJson({
               'entitlements': {'all': <String, dynamic>{}, 'active': <String, dynamic>{}, 'verification': 'FAILED'},
@@ -169,6 +170,9 @@ void main() async {
               'requestDate': '2026-01-01T00:00:00Z',
             })),
           ),
+        // RevenueCat の SDK を使わないビルドでは料金プランを取得できない。プレミアム紹介シートは読み込みの失敗の画面 (閉じる・再試行) を出す (#597)
+        if (!isPurchaseSDKEnabled)
+          offeringsProvider.overrideWith((ref) => Future<Offerings>.error(StateError('debug ビルドは RevenueCat に接続しないため料金プランを表示できません'))),
       ],
       child: const App(),
     ));

@@ -8,7 +8,6 @@ import 'package:medicalarm/features/localization/l.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/shared_preferences/keys.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:medicalarm/entity/app_user.dart';
 import 'package:medicalarm/features/resolver/database.dart';
@@ -45,10 +44,7 @@ Future<String> debugInfo(String separator) async {
     package = await PackageInfo.fromPlatform();
   } catch (_) {}
 
-  CustomerInfo? customerInfo;
-  try {
-    customerInfo = await Purchases.getCustomerInfo();
-  } catch (_) {}
+  final customerInfo = await currentCustomerInfoOrNull(isSDKEnabled: isPurchaseSDKEnabled);
 
   final appName = package?.appName;
   final buildNumber = package?.buildNumber;

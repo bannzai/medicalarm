@@ -29,12 +29,12 @@ jobs:
         run: flutter pub get
       - name: ビルド用の設定を復元する
         env:
-          FILE_FIREBASE_IOS: ${{ secrets.FILE_FIREBASE_IOS }}
+          GOOGLE_SERVICE_INFO_PLIST_DEV_BASE64: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_DEV_BASE64 }}
           REVENUE_CAT_PUBLIC_API_KEY: ${{ secrets.REVENUE_CAT_PUBLIC_API_KEY }}
         run: |
-          [ -n "$FILE_FIREBASE_IOS" ] || { echo "FILE_FIREBASE_IOS が空です" >&2; exit 1; }
+          [ -n "$GOOGLE_SERVICE_INFO_PLIST_DEV_BASE64" ] || { echo "GOOGLE_SERVICE_INFO_PLIST_DEV_BASE64 が空です" >&2; exit 1; }
           [ -n "$REVENUE_CAT_PUBLIC_API_KEY" ] || { echo "REVENUE_CAT_PUBLIC_API_KEY が空です" >&2; exit 1; }
-          printf '%s' "$FILE_FIREBASE_IOS" | base64 -d > ios/Firebase/GoogleService-Info.plist
+          printf '%s' "$GOOGLE_SERVICE_INFO_PLIST_DEV_BASE64" | base64 -d > ios/Firebase/GoogleService-Info.plist
           [ -s ios/Firebase/GoogleService-Info.plist ] || { echo "設定の復元に失敗しました" >&2; exit 1; }
           sed -e "s|\[REVENUE_CAT_PUBLIC_API_KEY\]|$REVENUE_CAT_PUBLIC_API_KEY|g" lib/secret/secret.dart.sample > lib/secret/secret.dart
       # flavor・entrypoint・--dart-define を使うプロジェクトではビルド引数が変わるため、コマンド全体を変数にする。
