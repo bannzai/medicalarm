@@ -36,6 +36,7 @@ import 'package:medicalarm/provider/group_member_notification_settings.dart';
 import 'package:medicalarm/provider/medication_history.dart';
 import 'package:medicalarm/provider/medicine.dart';
 import 'package:medicalarm/provider/onboarding_medication_plan.dart';
+import 'package:medicalarm/provider/store_review.dart';
 import 'package:medicalarm/style/color.dart';
 import 'package:medicalarm/utils/analytics/analytics.dart';
 import 'package:medicalarm/utils/analytics/error.dart';
@@ -296,6 +297,9 @@ class MedicineTileScheduleRow extends HookConsumerWidget {
     // チェックボックスの操作(チェック・アンチェック)の世代。操作のたびに進める。
     // 待機明けの古い間隔チェック(takeWithIntervalCheck)の継続が最新の操作を追い越して記録しないよう、待機の前に取った世代と照合する (#81)
     final checkboxOperationGeneration = useRef(0);
+    // アプリが前面から外れた・前面に戻った最後の時刻。チェックした時から前面にあり続けた時だけ評価を頼むように照合する (#723)
+    final appLifecycleStateChangedDateTime = useRef<DateTime?>(null);
+    useOnAppLifecycleStateChange((previous, current) => appLifecycleStateChangedDateTime.value = DateTime.now());
     // 最後に始めた取消の結果。取消の書き込みの完了で、取消対象の take が有効な記録として残ったら false、残らなかったら true で完了する。
     // 取消の書き込み中のチェックし直しは結果を待ってから受け付ける。取消が失敗すると元の take が有効なまま残るため、
     // 待たずに新しい take を追記すると記録が重複する (#443)。ローカルの snapshot は書き込みの Future より先に届くため
@@ -353,6 +357,7 @@ class MedicineTileScheduleRow extends HookConsumerWidget {
     final medicationHistoryRevert = ref.watch(medicationHistoryRevertProvider);
     final recentMedicationHistoriesFetch = ref.watch(recentMedicationHistoriesFetchProvider);
     final registerReminderLocalNotification = ref.watch(registerReminderLocalNotificationProvider);
+    final storeReviewRequest = ref.watch(storeReviewRequestProvider);
     // 他メンバーが記録した行に「誰が記録したか」を添えるための表示名。自分の記録・不明の場合は null
     final recorderName = scheduleRow.medicationHistory == null ? null : operatorMemberDisplayName(ref: ref, history: scheduleRow.medicationHistory!);
 
@@ -393,6 +398,8 @@ class MedicineTileScheduleRow extends HookConsumerWidget {
     /// Focus 連携の起動の失敗は呼び出し元へ投げる。
     /// [checkedDateTime] はユーザーがチェックした時刻で、新しい take の服用時刻にする (取消の結果を待った後でも、待ち明けの時刻にしない)
     Future<void> take({required MedicationHistory? medicationHistory, required DateTime checkedDateTime}) async {
+      // 評価の判定を待つ間に取り消してチェックし直された時、前の回の判定が後の回のチェックを見て頼まないように照合する
+      final operationGeneration = checkboxOperationGeneration.value;
       // 最初の await より前に登録する。memberSettings の取得待ちの間のアンチェックも、この take の結果を取消対象にするため。
       // 既存記録の再書き込みは書き込み先が行に表示中の記録と同じで、アンチェックは行の記録を取り消せばよいため登録しない
       final takeWrite = Completer<MedicationHistory?>();
@@ -467,6 +474,24 @@ class MedicineTileScheduleRow extends HookConsumerWidget {
         if (focusConnectScheduleID != null) {
           launchedFocusConnectScheduleID.value = focusConnectScheduleID;
           await launchUrl(focusConnectScheduleUnlockURL(focusConnectScheduleID: focusConnectScheduleID, authCode: focusConnectAuthCode));
+        } else {
+          // Focus を開く時は画面が切り替わるため頼まず、次の記録に回す
+          unawaited(
+            storeReviewRequest.call(
+              checkedDateTime: checkedDateTime,
+              isCheckedRowShown: () =>
+                  context.mounted &&
+                  isChecked.value &&
+                  checkboxOperationGeneration.value == operationGeneration &&
+                  // 画面の情報を取れない時は表示中と確かめられないため、頼まない側にする
+                  (ModalRoute.of(context)?.isCurrent ?? false) &&
+                  // ホームのタブを切り替えると、TabBarView の横スクロールが終わるまでこの行は破棄されない
+                  !(Scrollable.maybeOf(context, axis: Axis.horizontal)?.position.isScrollingNotifier.value ?? false) &&
+                  // 取消や服用間隔の取得を待ってから記録する時があるため、記録の開始ではなくチェックした時刻から見る
+                  (appLifecycleStateChangedDateTime.value?.isBefore(checkedDateTime) ?? true) &&
+                  WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed,
+            ),
+          );
         }
       } finally {
         // memberSettings の取得や書き込みに失敗して記録が無い時も、待っているアンチェックを止めない。
