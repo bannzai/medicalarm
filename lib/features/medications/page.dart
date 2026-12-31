@@ -297,11 +297,11 @@ class MedicineTileScheduleRow extends HookConsumerWidget {
     // チェックボックスの操作(チェック・アンチェック)の世代。操作のたびに進める。
     // 待機明けの古い間隔チェック(takeWithIntervalCheck)の継続が最新の操作を追い越して記録しないよう、待機の前に取った世代と照合する (#81)
     final checkboxOperationGeneration = useRef(0);
-    // アプリが前面から外れた回数。評価の判定を待つ間に一度でも前面から外れたら、戻った後に頼まないように照合する (#723)
-    final appLeftForegroundCount = useRef(0);
+    // アプリが最後に前面から外れた時刻。チェックした後に一度でも前面から外れたら、戻った後に評価を頼まないように照合する (#723)
+    final appLeftForegroundDateTime = useRef<DateTime?>(null);
     useOnAppLifecycleStateChange((previous, current) {
       if (current != AppLifecycleState.resumed) {
-        appLeftForegroundCount.value += 1;
+        appLeftForegroundDateTime.value = DateTime.now();
       }
     });
     // 最後に始めた取消の結果。取消の書き込みの完了で、取消対象の take が有効な記録として残ったら false、残らなかったら true で完了する。
@@ -404,7 +404,6 @@ class MedicineTileScheduleRow extends HookConsumerWidget {
     Future<void> take({required MedicationHistory? medicationHistory, required DateTime checkedDateTime}) async {
       // 評価の判定を待つ間に取り消してチェックし直された時、前の回の判定が後の回のチェックを見て頼まないように照合する
       final operationGeneration = checkboxOperationGeneration.value;
-      final startedAppLeftForegroundCount = appLeftForegroundCount.value;
       // 最初の await より前に登録する。memberSettings の取得待ちの間のアンチェックも、この take の結果を取消対象にするため。
       // 既存記録の再書き込みは書き込み先が行に表示中の記録と同じで、アンチェックは行の記録を取り消せばよいため登録しない
       final takeWrite = Completer<MedicationHistory?>();
@@ -492,7 +491,8 @@ class MedicineTileScheduleRow extends HookConsumerWidget {
                   (ModalRoute.of(context)?.isCurrent ?? false) &&
                   // ホームのタブを切り替えると、TabBarView の横スクロールが終わるまでこの行は破棄されない
                   !(Scrollable.maybeOf(context, axis: Axis.horizontal)?.position.isScrollingNotifier.value ?? false) &&
-                  appLeftForegroundCount.value == startedAppLeftForegroundCount &&
+                  // 取消や服用間隔の取得を待ってから記録する時があるため、記録の開始ではなくチェックした時刻から見る
+                  (appLeftForegroundDateTime.value?.isBefore(checkedDateTime) ?? true) &&
                   WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed,
             ),
           );

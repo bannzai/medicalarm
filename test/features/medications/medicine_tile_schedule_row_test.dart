@@ -1817,6 +1817,51 @@ void main() {
       expect(inAppReview.requestReviewCallCount, 1);
     }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
+    testWidgets('チェックし直しが取消の完了を待つ間にアプリが背面に移って前面に戻ったら、記録しても求めない', (tester) async {
+      final revertCompleter = Completer<MedicationHistory>();
+      when(medicationHistoryRevert.call(takeMedicationHistory: anyNamed('takeMedicationHistory'))).thenAnswer((_) => revertCompleter.future);
+      await pumpScheduleRow(tester, scheduleRow: buildCheckedScheduleRow(), inAppReview: inAppReview);
+      await tester.tap(find.byType(Checkbox));
+      await tester.pump();
+      await tester.tap(find.byType(Checkbox));
+      await tester.pump();
+      for (final appLifecycleState in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(appLifecycleState);
+      }
+      revertCompleter.complete(buildRevertMedicationHistory());
+      await tester.pumpAndSettle();
+
+      verify(medicationHistoryTake.call(
+        medicationHistory: anyNamed('medicationHistory'),
+        newMedicationHistoryID: anyNamed('newMedicationHistoryID'),
+        recordedDateTime: anyNamed('recordedDateTime'),
+        scheduledRecordedDate: anyNamed('scheduledRecordedDate'),
+        medicine: anyNamed('medicine'),
+        medicationSchedule: anyNamed('medicationSchedule'),
+        memberSettings: anyNamed('memberSettings'),
+      )).called(1);
+      expect(inAppReview.requestReviewCallCount, 0);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+    // 通知センターを重ねた時などは、行が見えていて操作もできるが前面ではない (inactive)
+    testWidgets('アプリが前面でない時にチェックしたら求めない', (tester) async {
+      await pumpScheduleRow(tester, scheduleRow: buildUncheckedScheduleRow(), inAppReview: inAppReview);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      addTearDown(() => tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed));
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+
+      expect(tester.widget<Checkbox>(find.byType(Checkbox)).value, true);
+      expect(inAppReview.requestReviewCallCount, 0);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
     testWidgets('タブの中の行で服薬を記録すると求める', (tester) async {
       final tabController = TabController(length: 2, vsync: tester);
       addTearDown(tabController.dispose);
