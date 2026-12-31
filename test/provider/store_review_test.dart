@@ -62,11 +62,15 @@ class _FakeRecentMedicationHistoriesFetch implements RecentMedicationHistoriesFe
   /// [call] が投げる例外。null なら成功する
   Object? errorToThrow;
 
+  /// [call] が呼ばれた時に実行する処理。取得を待つ間の変化の再現に使う
+  void Function()? onCall;
+
   @override
   GroupDatabase get database => throw UnimplementedError();
 
   @override
   Future<List<MedicationHistory>> call({required DateTime recordedSinceDateTime}) async {
+    onCall?.call();
     final errorToThrow = this.errorToThrow;
     if (errorToThrow != null) {
       throw errorToThrow;
@@ -81,6 +85,20 @@ class _FailingSharedPreferencesStore extends InMemorySharedPreferencesStore {
 
   @override
   Future<bool> setValue(String valueType, String key, Object value) async => false;
+}
+
+/// 値を書き込む時に [onSetValue] を実行する SharedPreferences の保存先。保存を待つ間の変化の再現に使う
+class _CallbackSharedPreferencesStore extends InMemorySharedPreferencesStore {
+  /// 値の書き込みの途中で実行する処理
+  final void Function() onSetValue;
+
+  _CallbackSharedPreferencesStore({required this.onSetValue}) : super.empty();
+
+  @override
+  Future<bool> setValue(String valueType, String key, Object value) async {
+    onSetValue();
+    return super.setValue(valueType, key, value);
+  }
 }
 
 void main() {
@@ -107,13 +125,13 @@ void main() {
   });
 
   /// 服薬の記録の直後の判定を 1 回行う。既定は、書き込みがすぐ終わり、チェックした行が表示されたままのリリースビルド
-  Future<void> request({bool isReleaseMode = true, DateTime? checkedDateTime, bool isCheckedRowShown = true}) {
+  Future<void> request({bool isReleaseMode = true, DateTime? checkedDateTime, bool Function()? isCheckedRowShown}) {
     return StoreReviewRequest(
       recentMedicationHistoriesFetch: recentMedicationHistoriesFetch,
       userID: 'user-a',
       isReleaseMode: isReleaseMode,
       inAppReview: inAppReview,
-    ).call(checkedDateTime: checkedDateTime ?? _now, isCheckedRowShown: () => isCheckedRowShown);
+    ).call(checkedDateTime: checkedDateTime ?? _now, isCheckedRowShown: isCheckedRowShown ?? () => true);
   }
 
   group('頼む回数', () {
@@ -281,11 +299,30 @@ void main() {
     });
 
     test('チェックした行が隠れているか取り消されていると頼まず、次の記録で頼む', () async {
-      await request(isCheckedRowShown: false);
+      await request(isCheckedRowShown: () => false);
       expect(inAppReview.requestReviewCallCount, 0);
 
       await request();
       expect(inAppReview.requestReviewCallCount, 1);
+    });
+
+    test('保存を待つ間にチェックした行が隠れたら頼まず、同じバージョンの次の記録で頼む', () async {
+      var isCheckedRowShown = true;
+      SharedPreferencesStorePlatform.instance = _CallbackSharedPreferencesStore(onSetValue: () => isCheckedRowShown = false);
+      await request(isCheckedRowShown: () => isCheckedRowShown);
+      expect(inAppReview.requestReviewCallCount, 0);
+
+      await request();
+      expect(inAppReview.requestReviewCallCount, 1);
+    });
+
+    test('服薬記録の取得を待つ間に日付が変わったら頼まない', () async {
+      final checkedDateTime = DateTime(2026, 12, 29, 23, 59, 59);
+      fixedNowForTesting = checkedDateTime;
+      recentMedicationHistoriesFetch.onCall = () => fixedNowForTesting = DateTime(2026, 12, 30, 0, 0, 1);
+      await request(checkedDateTime: checkedDateTime);
+
+      expect(inAppReview.requestReviewCallCount, 0);
     });
 
     test('チェックしてから 10 秒までは頼み、過ぎていたら頼まず次の記録に回す', () async {

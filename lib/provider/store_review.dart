@@ -41,7 +41,7 @@ class StoreReviewRequest {
   /// 服薬の記録の書き込みが成功した直後に呼ぶ。条件を満たさない時は何もしない。失敗は記録するだけで、呼び出し元へ投げない。
   /// 頼んだバージョンを保存できない時は、記録のたびに頼み直すのを避けるため頼まない。求める処理が失敗した時も、同じバージョンではもう頼まない。
   /// [checkedDateTime] は利用者が服薬をチェックした時刻。
-  /// [isCheckedRowShown] は、アプリが前面にあり、チェックした行が、取り消されずチェック済みのまま、別の画面やダイアログに覆われずに表示されているかを返す。
+  /// [isCheckedRowShown] は、チェックしてからアプリが前面にあり続け、チェックした行が、取り消されずチェック済みのまま、別の画面・ダイアログ・タブに切り替わらずに表示されているかを返す。
   /// 判定の待ち時間の間に変わるため、値ではなく関数で受け取って求める直前に確かめる
   Future<void> call({required DateTime checkedDateTime, required bool Function() isCheckedRowShown}) async {
     if (!isReleaseMode || defaultTargetPlatform != TargetPlatform.iOS) {
@@ -67,12 +67,21 @@ class StoreReviewRequest {
         }
       }
 
-      // 続けて記録した時は複数の判定が並んで走る。取得を待つ間に別の判定が頼んでいたら、ここで止める
-      if (isRequested() || !isCheckedRowShown() || now().difference(checkedDateTime) > _storeReviewRequestTimeLimit) {
+      // 続けて記録した時は複数の判定が並んで走る。取得を待つ間に別の判定が頼んでいたら、ここで止める。
+      // 取得を待つ間に日付が変わった時は、確かめた 3 日に今日が含まれないため、次の記録に回す
+      if (isRequested() ||
+          !isSameDay(today(), firstRequiredDate.addDays(_requiredConsecutiveRecordedDays - 1)) ||
+          !isCheckedRowShown() ||
+          now().difference(checkedDateTime) > _storeReviewRequestTimeLimit) {
         return;
       }
       if (!await sharedPreferences.setString(StringKey.storeReviewRequestedVersion, appVersion)) {
         throw StateError('ストアの評価を頼んだバージョンを保存できませんでした');
+      }
+      // 保存を待つ間に行が隠れた時は求めず、次の記録で頼めるように保存した値を消す
+      if (!isCheckedRowShown()) {
+        await sharedPreferences.remove(StringKey.storeReviewRequestedVersion);
+        return;
       }
       await inAppReview.requestReview();
     } catch (e, st) {

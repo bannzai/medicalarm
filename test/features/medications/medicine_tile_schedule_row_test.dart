@@ -178,6 +178,7 @@ void main() {
     Stream<GroupMemberNotificationSettings?> Function()? groupMemberNotificationSettings,
     GroupMemberNotificationSettingsUpdate? groupMemberNotificationSettingsUpdate,
     RecordingInAppReview? inAppReview,
+    TabController? tabController,
   }) async {
     if (inAppReview != null) {
       // テストの既定では前面・背面の状態が未設定のため、アプリが前面にある状態にする
@@ -209,7 +210,13 @@ void main() {
         ],
         child: MaterialApp(
           home: Scaffold(
-            body: MedicineTileScheduleRow(scheduleRow: scheduleRow),
+            // ホームと同じく、行をタブの中に置く
+            body: tabController == null
+                ? MedicineTileScheduleRow(scheduleRow: scheduleRow)
+                : TabBarView(
+                    controller: tabController,
+                    children: [MedicineTileScheduleRow(scheduleRow: scheduleRow), const SizedBox.shrink()],
+                  ),
           ),
         ),
       ),
@@ -1779,6 +1786,65 @@ void main() {
       await tester.tap(find.byType(Checkbox));
       await tester.pumpAndSettle();
       expect(inAppReview.requestReviewCallCount, 1);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+    testWidgets('判定を待つ間にアプリが背面に移って前面に戻ったら求めず、次の記録で求める', (tester) async {
+      final pendingMedicationHistories = Completer<List<MedicationHistory>>();
+      final medicationHistories = await recentMedicationHistoriesFetch.call(recordedSinceDateTime: now());
+      when(recentMedicationHistoriesFetch.call(recordedSinceDateTime: anyNamed('recordedSinceDateTime')))
+          .thenAnswer((_) => pendingMedicationHistories.future);
+      await pumpScheduleRow(tester, scheduleRow: buildUncheckedScheduleRow(), inAppReview: inAppReview);
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+      for (final appLifecycleState in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(appLifecycleState);
+      }
+      pendingMedicationHistories.complete(medicationHistories);
+      await tester.pumpAndSettle();
+      expect(inAppReview.requestReviewCallCount, 0);
+
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+      expect(inAppReview.requestReviewCallCount, 1);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+    testWidgets('タブの中の行で服薬を記録すると求める', (tester) async {
+      final tabController = TabController(length: 2, vsync: tester);
+      addTearDown(tabController.dispose);
+      await pumpScheduleRow(tester, scheduleRow: buildUncheckedScheduleRow(), inAppReview: inAppReview, tabController: tabController);
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+
+      expect(inAppReview.requestReviewCallCount, 1);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+    testWidgets('判定を待つ間に別のタブへ切り替え始めたら、切り替えの途中でも求めない', (tester) async {
+      final tabController = TabController(length: 2, vsync: tester);
+      addTearDown(tabController.dispose);
+      final pendingMedicationHistories = Completer<List<MedicationHistory>>();
+      final medicationHistories = await recentMedicationHistoriesFetch.call(recordedSinceDateTime: now());
+      when(recentMedicationHistoriesFetch.call(recordedSinceDateTime: anyNamed('recordedSinceDateTime')))
+          .thenAnswer((_) => pendingMedicationHistories.future);
+      await pumpScheduleRow(tester, scheduleRow: buildUncheckedScheduleRow(), inAppReview: inAppReview, tabController: tabController);
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+      tabController.animateTo(1);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.byType(MedicineTileScheduleRow), findsOneWidget);
+      pendingMedicationHistories.complete(medicationHistories);
+      await tester.pumpAndSettle();
+
+      expect(inAppReview.requestReviewCallCount, 0);
     }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
     testWidgets('判定を待つ間に他メンバーの取消で行が未チェックに戻ったら求めない', (tester) async {
